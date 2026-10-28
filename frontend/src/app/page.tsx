@@ -24,9 +24,23 @@ const BENEFITS = [
 export default function HomePage() {
   return (
     <>
-      <section className="bg-black text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
-          <div>
+      <section className="relative isolate overflow-hidden bg-black text-white">
+        <Image
+          src={heroPhoto}
+          alt="Caissière encaissant un client sur une caisse tactile dans un commerce"
+          fill
+          preload
+          sizes="100vw"
+          className="-z-20 object-cover object-[75%_center]"
+        />
+        {/* Voile sombre : garantit la lisibilité du texte blanc sur la photo
+            (uniforme sur mobile, dégradé gauche → droite sur grand écran). */}
+        <div
+          className="absolute inset-0 -z-10 bg-black/75 lg:bg-transparent lg:bg-linear-to-r lg:from-black/95 lg:via-black/75 lg:to-black/20"
+          aria-hidden
+        />
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+          <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-widest text-primary-500">Matériel d&apos;encaissement professionnel</p>
             <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
               {SITE_NAME}, la solution idéale pour gérer votre point de vente
@@ -43,13 +57,6 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <Image
-            src={heroPhoto}
-            alt="Caissière encaissant un client sur une caisse tactile dans un commerce"
-            preload
-            sizes="(min-width: 1024px) 520px, 100vw"
-            className="mx-auto w-full max-w-[520px] rounded-2xl ring-1 ring-white/10"
-          />
         </div>
       </section>
 
