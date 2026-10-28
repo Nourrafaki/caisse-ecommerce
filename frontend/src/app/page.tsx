@@ -5,7 +5,7 @@ import { ProductGrid } from "@/components/ProductCard";
 import { getCategories, getProducts } from "@/lib/api";
 import { SITE_NAME } from "@/lib/site";
 
-import logo from "../../public/images/logo.jpeg";
+import heroPhoto from "../../public/images/hero-caisse.jpeg";
 
 const SECTORS = [
   ["Restaurants & cafés", "Prise de commande et tickets cuisine"],
@@ -24,7 +24,6 @@ const BENEFITS = [
 export default function HomePage() {
   return (
     <>
-      {/* Fond noir pur : identique au fond du logo, qui s'y fond sans bordure visible. */}
       <section className="bg-black text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
           <div>
@@ -45,11 +44,11 @@ export default function HomePage() {
             </div>
           </div>
           <Image
-            src={logo}
-            alt={`Logo ${SITE_NAME}`}
+            src={heroPhoto}
+            alt="Caissière encaissant un client sur une caisse tactile dans un commerce"
             preload
-            sizes="(min-width: 1024px) 480px, 80vw"
-            className="mx-auto w-full max-w-[280px] sm:max-w-sm lg:max-w-[480px]"
+            sizes="(min-width: 1024px) 520px, 100vw"
+            className="mx-auto w-full max-w-[520px] rounded-2xl ring-1 ring-white/10"
           />
         </div>
       </section>
