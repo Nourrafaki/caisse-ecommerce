@@ -23,7 +23,7 @@ type CartContextValue = {
   clear: () => void;
 };
 
-const STORAGE_KEY = "caisse-pro-cart";
+const STORAGE_KEY = "leader-caisse-cart";
 const MAX_QUANTITY = 99;
 
 const CartContext = createContext<CartContextValue | null>(null);

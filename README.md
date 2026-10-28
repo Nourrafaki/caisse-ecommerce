@@ -1,4 +1,4 @@
-# Caisse Pro — E-commerce de matériel POS (Maroc)
+# Leader Caisse — E-commerce de matériel POS (Maroc)
 
 Boutique en ligne de caisses enregistreuses et de matériel d'encaissement : caisses tactiles, terminaux POS, imprimantes thermiques, lecteurs de codes-barres, tiroirs-caisses et accessoires. Le site est en français et les prix sont en dirhams (MAD).
 
