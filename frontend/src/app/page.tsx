@@ -1,3 +1,4 @@
+import { Coffee, Croissant, Pill, ShoppingCart, Store } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -8,10 +9,11 @@ import { SITE_NAME } from "@/lib/site";
 import heroPhoto from "../../public/images/hero-caisse.jpeg";
 
 const SECTORS = [
-  ["Restaurants & cafés", "Prise de commande et tickets cuisine"],
-  ["Commerces de détail", "Gestion du stock et codes-barres"],
-  ["Supérettes", "Encaissement rapide à fort débit"],
-  ["Boulangeries", "Ventes au poids et à l'unité"],
+  { title: "Restaurants & cafés", text: "Prise de commande et tickets cuisine", Icon: Coffee },
+  { title: "Commerces de détail", text: "Gestion du stock et codes-barres", Icon: Store },
+  { title: "Supérettes", text: "Encaissement rapide à fort débit", Icon: ShoppingCart },
+  { title: "Boulangeries", text: "Ventes au poids et à l'unité", Icon: Croissant },
+  { title: "Pharmacies", text: "Suivi des lots et des dates de péremption", Icon: Pill },
 ];
 
 const BENEFITS = [
@@ -62,11 +64,16 @@ export default function HomePage() {
 
       <section className="border-b border-ink-200 bg-ink-50">
         <h2 className="sr-only">Pour chaque activité</h2>
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-4 sm:px-6 lg:grid-cols-4">
-          {SECTORS.map(([title, text]) => (
-            <div key={title} className="border-l-2 border-primary-600 py-6 pl-4">
-              <dt className="font-semibold text-ink-950">{title}</dt>
-              <dd className="mt-1 text-sm text-ink-500">{text}</dd>
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:grid-cols-5">
+          {SECTORS.map(({ title, text, Icon }) => (
+            <div key={title} className="flex flex-col gap-3 last:col-span-2 sm:last:col-span-1">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+                <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
+              </span>
+              <div>
+                <dt className="font-semibold text-ink-950">{title}</dt>
+                <dd className="mt-1 text-sm text-ink-500">{text}</dd>
+              </div>
             </div>
           ))}
         </dl>
