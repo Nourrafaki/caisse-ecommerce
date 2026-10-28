@@ -39,7 +39,7 @@ export function CartView() {
             </div>
             <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <Link href={`/produits/${line.slug}`} className="font-semibold text-ink-900 hover:text-brand-700">
+                <Link href={`/produits/${line.slug}`} className="font-semibold text-ink-900 hover:text-primary-600">
                   {line.name}
                 </Link>
                 <p className="mt-1 text-sm text-ink-500">{formatMAD(line.price)} l&apos;unité</p>
@@ -62,7 +62,7 @@ export function CartView() {
       </ul>
 
       <aside className="h-fit rounded-2xl border border-ink-200 bg-white p-6">
-        <h2 className="text-lg font-bold text-brand-900">Récapitulatif</h2>
+        <h2 className="text-lg font-bold text-ink-950">Récapitulatif</h2>
         <dl className="mt-5 space-y-3 text-sm">
           <div className="flex justify-between">
             <dt className="text-ink-500">Sous-total</dt>
@@ -74,7 +74,7 @@ export function CartView() {
           </div>
           <div className="flex justify-between border-t border-ink-200 pt-3 text-base">
             <dt className="font-semibold">Total TTC</dt>
-            <dd className="font-bold text-brand-900">{formatMAD(subtotalCents + shippingCents)}</dd>
+            <dd className="font-bold text-ink-950">{formatMAD(subtotalCents + shippingCents)}</dd>
           </div>
         </dl>
         {shippingCents > 0 && (

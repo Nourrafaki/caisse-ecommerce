@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { Logo } from "@/components/Logo";
 import { PageHeader } from "@/components/PageHeader";
 import { CONTACT } from "@/lib/site";
 
@@ -29,7 +30,7 @@ export default function ContactPage() {
           {CHANNELS.map((channel) => (
             <div key={channel.label} className="rounded-2xl border border-ink-200 bg-white p-6">
               <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500">{channel.label}</dt>
-              <dd className="mt-2 font-semibold text-brand-900">
+              <dd className="mt-2 font-semibold text-ink-950">
                 {channel.href ? (
                   <a href={channel.href} className="hover:underline">
                     {channel.value}
@@ -41,13 +42,14 @@ export default function ContactPage() {
             </div>
           ))}
         </dl>
-        <div className="rounded-2xl bg-brand-700 p-8 text-white">
-          <h2 className="text-2xl font-bold">Un projet d&apos;équipement ?</h2>
-          <p className="mt-3 text-brand-100/85">
+        <div className="rounded-2xl bg-black p-8 text-white">
+          <Logo size={56} onDark />
+          <h2 className="mt-6 text-2xl font-bold">Un projet d&apos;équipement ?</h2>
+          <p className="mt-3 text-white/85">
             Pour recevoir une proposition chiffrée (matériel, installation, formation), le plus rapide est de remplir notre formulaire
             de devis : il nous donne toutes les informations utiles.
           </p>
-          <Link href="/devis" className="btn btn-accent mt-6">
+          <Link href="/devis" className="btn btn-primary mt-6">
             Demander un devis gratuit
           </Link>
         </div>

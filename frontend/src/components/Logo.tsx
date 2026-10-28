@@ -1,10 +1,26 @@
-export function Logo({ className = "h-8 w-8" }: { className?: string }) {
+import Image from "next/image";
+
+import logoMark from "../../public/images/logo-mark.png";
+
+type Props = {
+  size?: number;
+  /** Sur fond sombre, un liseré clair détache le carré noir du logo. */
+  onDark?: boolean;
+  className?: string;
+};
+
+/**
+ * Logo officiel affiché tel quel (fond noir d'origine). logo-mark.png est un
+ * simple recadrage carré de public/images/logo.jpeg, sans déformation.
+ */
+export function Logo({ size = 40, onDark = false, className = "" }: Props) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="8" className="fill-brand-700" />
-      <rect x="7" y="7" width="18" height="11" rx="2" fill="none" stroke="white" strokeWidth="2" />
-      <path d="M12 18v3h8v-3" fill="none" stroke="white" strokeWidth="2" />
-      <rect x="8" y="22" width="16" height="3" rx="1.5" className="fill-accent-400" />
-    </svg>
+    <Image
+      src={logoMark}
+      alt=""
+      width={size}
+      height={size}
+      className={`shrink-0 rounded-lg ${onDark ? "ring-1 ring-white/20" : ""} ${className}`}
+    />
   );
 }

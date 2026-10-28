@@ -44,13 +44,13 @@ async function ProductDetails({ params }: { params: PageProps<"/produits/[slug]"
       <nav aria-label="Fil d'Ariane" className="mb-6 text-sm text-ink-500">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
-            <Link href="/catalogue" className="hover:text-brand-700">
+            <Link href="/catalogue" className="hover:text-primary-600">
               Catalogue
             </Link>
           </li>
           <li aria-hidden>/</li>
           <li>
-            <Link href={`/catalogue?categorie=${product.category.slug}`} className="hover:text-brand-700">
+            <Link href={`/catalogue?categorie=${product.category.slug}`} className="hover:text-primary-600">
               {product.category.name}
             </Link>
           </li>
@@ -78,8 +78,8 @@ async function ProductDetails({ params }: { params: PageProps<"/produits/[slug]"
         </div>
 
         <div>
-          <p className="text-sm font-medium uppercase tracking-wider text-brand-600">{product.brand}</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">{product.name}</h1>
+          <p className="text-sm font-medium uppercase tracking-wider text-primary-600">{product.brand}</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink-950 sm:text-4xl">{product.name}</h1>
           <p className="mt-4 text-lg text-ink-500">{product.short_description}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -113,12 +113,12 @@ async function ProductDetails({ params }: { params: PageProps<"/produits/[slug]"
 
       <div className="mt-14 grid gap-10 lg:grid-cols-2">
         <section>
-          <h2 className="text-xl font-bold text-brand-900">Description</h2>
+          <h2 className="text-xl font-bold text-ink-950">Description</h2>
           <p className="mt-4 whitespace-pre-line leading-relaxed text-ink-700">{product.description}</p>
         </section>
         {specs.length > 0 && (
           <section>
-            <h2 className="text-xl font-bold text-brand-900">Caractéristiques techniques</h2>
+            <h2 className="text-xl font-bold text-ink-950">Caractéristiques techniques</h2>
             <dl className="mt-4 divide-y divide-ink-200 overflow-hidden rounded-2xl border border-ink-200 bg-white">
               {specs.map(([label, value]) => (
                 <div key={label} className="grid grid-cols-[40%_1fr] gap-4 px-5 py-3 text-sm">

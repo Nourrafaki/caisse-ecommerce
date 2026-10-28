@@ -55,7 +55,7 @@ async function CategoryFilter({ searchParams }: { searchParams: SearchParams }) 
   const active = single(params.categorie);
   const linkClass = (isActive: boolean) =>
     `flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${
-      isActive ? "bg-brand-700 font-semibold text-white" : "text-ink-700 hover:bg-white"
+      isActive ? "bg-ink-950 font-semibold text-white" : "text-ink-700 hover:bg-ink-100"
     }`;
 
   return (

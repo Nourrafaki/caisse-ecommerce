@@ -52,7 +52,7 @@ export function QuoteForm({ product }: Props) {
   if (status === "success") {
     return (
       <div className="rounded-2xl border border-success-600/30 bg-white p-10 text-center" role="status">
-        <p className="text-xl font-bold text-brand-900">Merci, votre demande a bien été envoyée !</p>
+        <p className="text-xl font-bold text-ink-950">Merci, votre demande a bien été envoyée !</p>
         <p className="mt-3 text-ink-500">Un conseiller vous contactera sous 24 h ouvrées.</p>
         <Link href="/catalogue" className="btn btn-primary mt-6">
           Retour au catalogue
@@ -75,7 +75,7 @@ export function QuoteForm({ product }: Props) {
   return (
     <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-ink-200 bg-white p-6 sm:p-8" noValidate>
       {product && (
-        <p className="rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-700">
+        <p className="rounded-lg bg-ink-100 px-4 py-3 text-sm text-primary-600">
           Produit concerné : <strong>{product.name}</strong>
         </p>
       )}

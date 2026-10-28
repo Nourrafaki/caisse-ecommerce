@@ -11,7 +11,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white transition-shadow hover:shadow-lg hover:shadow-ink-900/5">
       {onSale && (
-        <span className="absolute left-3 top-3 z-10 rounded-full bg-accent-400 px-2.5 py-1 text-xs font-bold text-brand-900">
+        <span className="absolute left-3 top-3 z-10 rounded-full bg-primary-600 px-2.5 py-1 text-xs font-bold text-white">
           Promo
         </span>
       )}
@@ -21,7 +21,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
       />
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <p className="text-xs font-medium uppercase tracking-wider text-brand-600">{product.category.name}</p>
+        <p className="text-xs font-medium uppercase tracking-wider text-primary-600">{product.category.name}</p>
         <h3 className="font-semibold leading-snug text-ink-900">
           <Link href={`/produits/${product.slug}`} className="after:absolute after:inset-0">
             {product.name}

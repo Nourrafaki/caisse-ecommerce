@@ -6,14 +6,14 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="mt-20 bg-brand-900 text-brand-100">
+    <footer className="mt-20 bg-black text-ink-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2.5 text-lg font-bold text-white">
-            <Logo />
+            <Logo onDark />
             {SITE_NAME}
           </div>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-100/80">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/80">
             Solutions d&apos;encaissement pour commerces, restaurants et entreprises partout au Maroc.
           </p>
         </div>
@@ -43,7 +43,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10 py-5 text-center text-xs text-brand-100/60">
+      <div className="border-t border-white/10 py-5 text-center text-xs text-white/60">
         © {SITE_NAME} — Prix affichés en dirhams marocains (MAD), TTC. Site de démonstration.
       </div>
     </footer>

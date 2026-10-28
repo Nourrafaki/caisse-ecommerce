@@ -17,12 +17,12 @@ from apps.inventory.models import StockMovement
 from apps.inventory.services import adjust_stock
 
 CATEGORIES = [
-    ("Caisses enregistreuses tactiles", "Systèmes de caisse tout-en-un à écran tactile pour commerces et restaurants.", "#1e3a5f"),
-    ("Terminaux POS", "Terminaux portables et fixes pour l'encaissement et la prise de commande.", "#0f766e"),
-    ("Imprimantes thermiques", "Imprimantes de tickets et d'étiquettes rapides et silencieuses.", "#7c2d12"),
-    ("Lecteurs codes-barres", "Scanners filaires, sans fil et de comptoir 1D/2D.", "#4338ca"),
-    ("Tiroirs-caisses", "Tiroirs robustes compatibles avec la plupart des imprimantes de tickets.", "#374151"),
-    ("Accessoires et consommables", "Rouleaux thermiques, afficheurs client, supports et câbles.", "#a16207"),
+    ("Caisses enregistreuses tactiles", "Systèmes de caisse tout-en-un à écran tactile pour commerces et restaurants."),
+    ("Terminaux POS", "Terminaux portables et fixes pour l'encaissement et la prise de commande."),
+    ("Imprimantes thermiques", "Imprimantes de tickets et d'étiquettes rapides et silencieuses."),
+    ("Lecteurs codes-barres", "Scanners filaires, sans fil et de comptoir 1D/2D."),
+    ("Tiroirs-caisses", "Tiroirs robustes compatibles avec la plupart des imprimantes de tickets."),
+    ("Accessoires et consommables", "Rouleaux thermiques, afficheurs client, supports et câbles."),
 ]
 
 # (catégorie, nom, sku, marque, prix, ancien prix, stock, vedette, résumé, specs)
@@ -73,17 +73,21 @@ DESCRIPTION = (
 )
 
 
-def placeholder_image(title, color):
-    img = Image.new("RGB", (800, 800), color)
+# Charte graphique du logo : gris clair, noir et rouge.
+BACKGROUND, INK, RED = "#f0f0f2", "#0a0a0a", "#d40006"
+
+
+def placeholder_image(title):
+    img = Image.new("RGB", (800, 800), BACKGROUND)
     draw = ImageDraw.Draw(img)
-    draw.rounded_rectangle((200, 230, 600, 520), radius=28, outline="white", width=10)
-    draw.rectangle((330, 520, 470, 590), fill="white")
-    draw.rounded_rectangle((250, 590, 550, 620), radius=12, fill="white")
+    draw.rounded_rectangle((200, 230, 600, 520), radius=28, outline=INK, width=12)
+    draw.rectangle((340, 520, 460, 590), fill=INK)
+    draw.rounded_rectangle((250, 590, 550, 620), radius=12, fill=RED)
     try:
         font = ImageFont.truetype("arial.ttf", 36)
     except OSError:
         font = ImageFont.load_default()
-    draw.text((400, 700), title, fill="white", font=font, anchor="mm")
+    draw.text((400, 700), title, fill=INK, font=font, anchor="mm")
     buffer = BytesIO()
     img.save(buffer, format="PNG", optimize=True)
     return ContentFile(buffer.getvalue())
@@ -92,18 +96,28 @@ def placeholder_image(title, color):
 class Command(BaseCommand):
     help = "Crée des catégories et produits de démonstration (idempotent)."
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--refresh-images", action="store_true",
+            help="Régénère les images des produits de démonstration (SKU DEMO-*).",
+        )
+
     @transaction.atomic
     def handle(self, *args, **options):
+        if options["refresh_images"]:
+            for image in ProductImage.objects.filter(product__sku__startswith="DEMO-"):
+                image.image.delete(save=False)
+                image.delete()
         categories = []
-        for position, (name, description, color) in enumerate(CATEGORIES):
+        for position, (name, description) in enumerate(CATEGORIES):
             category, _ = Category.objects.update_or_create(
                 name=name, defaults={"description": description, "position": position}
             )
-            categories.append((category, color))
+            categories.append(category)
 
         created = 0
         for cat_idx, name, sku, brand, price, old_price, stock, featured, summary, specs in PRODUCTS:
-            category, color = categories[cat_idx]
+            category = categories[cat_idx]
             product, is_new = Product.objects.update_or_create(
                 sku=sku,
                 defaults={
@@ -124,7 +138,7 @@ class Command(BaseCommand):
                     adjust_stock(product.pk, stock, StockMovement.Reason.RESTOCK, "seed_demo")
             if not product.images.exists():
                 image = ProductImage(product=product, alt_text=name)
-                image.image.save(f"{product.slug}.png", placeholder_image(brand, color), save=True)
+                image.image.save(f"{product.slug}.png", placeholder_image(brand), save=True)
 
         self.stdout.write(self.style.SUCCESS(
             f"{len(categories)} catégories, {len(PRODUCTS)} produits ({created} nouveaux)."
