@@ -30,7 +30,7 @@ export default function HomePage() {
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-primary-500">Matériel d&apos;encaissement professionnel</p>
             <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Caisses enregistreuses et solutions POS pour votre commerce
+              {SITE_NAME}, la solution idéale pour gérer votre point de vente
             </h1>
             <p className="mt-6 max-w-xl text-lg text-white/85">
               Caisses tactiles, terminaux, imprimantes de tickets et accessoires : tout pour encaisser plus vite, au meilleur prix en dirhams.
