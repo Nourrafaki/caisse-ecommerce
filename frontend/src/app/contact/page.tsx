@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { PageHeader } from "@/components/PageHeader";
+import { CONTACT } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Contactez nos conseillers pour toute question sur nos caisses enregistreuses et notre matériel POS au Maroc.",
+  alternates: { canonical: "/contact" },
+};
+
+const CHANNELS = [
+  { label: "Téléphone", value: CONTACT.phone, href: `tel:${CONTACT.phone.replace(/\s/g, "")}` },
+  { label: "E-mail", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  { label: "Adresse", value: CONTACT.address },
+  { label: "Horaires", value: CONTACT.hours },
+];
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHeader
+        title="Contactez-nous"
+        description="Une question sur un produit, une installation ou le service après-vente ? Notre équipe vous répond."
+      />
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2">
+        <dl className="grid gap-4 sm:grid-cols-2">
+          {CHANNELS.map((channel) => (
+            <div key={channel.label} className="rounded-2xl border border-ink-200 bg-white p-6">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500">{channel.label}</dt>
+              <dd className="mt-2 font-semibold text-brand-900">
+                {channel.href ? (
+                  <a href={channel.href} className="hover:underline">
+                    {channel.value}
+                  </a>
+                ) : (
+                  channel.value
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="rounded-2xl bg-brand-700 p-8 text-white">
+          <h2 className="text-2xl font-bold">Un projet d&apos;équipement ?</h2>
+          <p className="mt-3 text-brand-100/85">
+            Pour recevoir une proposition chiffrée (matériel, installation, formation), le plus rapide est de remplir notre formulaire
+            de devis : il nous donne toutes les informations utiles.
+          </p>
+          <Link href="/devis" className="btn btn-accent mt-6">
+            Demander un devis gratuit
+          </Link>
+        </div>
+      </div>
+    </>
+  );
+}
