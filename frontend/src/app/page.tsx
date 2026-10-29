@@ -6,7 +6,7 @@ import { ProductGrid } from "@/components/ProductCard";
 import { getCategories, getProducts } from "@/lib/api";
 import { SITE_NAME } from "@/lib/site";
 
-import heroLogo from "../../public/images/logo.jpeg";
+import heroPhoto from "../../public/images/hero-caisse.jpeg";
 
 const SECTORS = [
   { title: "Restaurants & cafés", text: "Prise de commande et tickets cuisine", Icon: Coffee },
@@ -27,19 +27,18 @@ export default function HomePage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-black text-white">
-        {/* Logo original sur fond noir : object-contain le garde entier et non déformé,
-            ses marges noires se fondent dans le fond de la section. */}
         <Image
-          src={heroLogo}
-          alt=""
+          src={heroPhoto}
+          alt="Caissière encaissant un client sur une caisse tactile dans un commerce"
           fill
           preload
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="-z-20 object-contain object-center opacity-30 lg:object-right lg:opacity-100"
+          sizes="100vw"
+          className="-z-20 object-cover object-[75%_center]"
         />
-        {/* Dégradé : garantit la lisibilité du texte blanc à gauche sur grand écran. */}
+        {/* Voile sombre : garantit la lisibilité du texte blanc sur la photo
+            (uniforme sur mobile, dégradé gauche → droite sur grand écran). */}
         <div
-          className="absolute inset-0 -z-10 hidden lg:block lg:bg-linear-to-r lg:from-black lg:via-black/80 lg:to-transparent"
+          className="absolute inset-0 -z-10 bg-black/75 lg:bg-transparent lg:bg-linear-to-r lg:from-black/95 lg:via-black/75 lg:to-black/20"
           aria-hidden
         />
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
