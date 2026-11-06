@@ -1,12 +1,24 @@
 import { Coffee, Croissant, Pill, ShoppingCart, Store } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
+import { HeroSlideshow, type Slide } from "@/components/HeroSlideshow";
 import { ProductGrid } from "@/components/ProductCard";
 import { getCategories, getProducts } from "@/lib/api";
 import { SITE_NAME } from "@/lib/site";
 
-import heroPhoto from "../../public/images/hero-caisse.jpeg";
+import heroBeaute from "../../public/images/hero-beaute.jpg";
+import heroBoutique from "../../public/images/hero-boutique.jpg";
+import heroCafe from "../../public/images/hero-cafe.jpg";
+import heroCaisse from "../../public/images/hero-caisse.jpeg";
+import heroParapharmacie from "../../public/images/hero-parapharmacie.jpg";
+
+const HERO_SLIDES: Slide[] = [
+  { src: heroCaisse, alt: "Caissière encaissant un client sur une caisse tactile dans un commerce", position: "75% center" },
+  { src: heroCafe, alt: "Barista souriante au comptoir d'un café", position: "70% center" },
+  { src: heroBoutique, alt: "Caisse dans une boutique de mode", position: "70% center" },
+  { src: heroParapharmacie, alt: "Encaissement souriant dans une parapharmacie", position: "70% center" },
+  { src: heroBeaute, alt: "Accueil d'un salon de beauté", position: "70% center" },
+];
 
 const SECTORS = [
   { title: "Restaurants & cafés", text: "Prise de commande et tickets cuisine", Icon: Coffee },
@@ -26,22 +38,8 @@ const BENEFITS = [
 export default function HomePage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-black text-white">
-        <Image
-          src={heroPhoto}
-          alt="Caissière encaissant un client sur une caisse tactile dans un commerce"
-          fill
-          preload
-          sizes="100vw"
-          className="-z-20 object-cover object-[75%_center]"
-        />
-        {/* Voile sombre : garantit la lisibilité du texte blanc sur la photo
-            (uniforme sur mobile, dégradé gauche → droite sur grand écran). */}
-        <div
-          className="absolute inset-0 -z-10 bg-black/75 lg:bg-transparent lg:bg-linear-to-r lg:from-black/95 lg:via-black/75 lg:to-black/20"
-          aria-hidden
-        />
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+      <HeroSlideshow slides={HERO_SLIDES}>
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-16 lg:py-28">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-widest text-primary-500">Matériel d&apos;encaissement professionnel</p>
             <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
@@ -60,7 +58,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroSlideshow>
 
       <section className="border-b border-ink-200 bg-ink-50">
         <h2 className="sr-only">Pour chaque activité</h2>
