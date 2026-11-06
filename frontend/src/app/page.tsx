@@ -1,8 +1,8 @@
-import { Coffee, Croissant, Pill, ShoppingCart, Store } from "lucide-react";
 import Link from "next/link";
 
 import { HeroSlideshow, type Slide } from "@/components/HeroSlideshow";
 import { ProductGrid } from "@/components/ProductCard";
+import { SectorsCarousel } from "@/components/SectorsCarousel";
 import { getCategories, getProducts } from "@/lib/api";
 import { SITE_NAME } from "@/lib/site";
 
@@ -18,14 +18,6 @@ const HERO_SLIDES: Slide[] = [
   { src: heroBoutique, alt: "Caisse dans une boutique de mode", position: "40% 45%" },
   { src: heroParapharmacie, alt: "Encaissement souriant dans une parapharmacie", position: "25% 60%" },
   { src: heroBeaute, alt: "Accueil d'un salon de beauté", position: "40% 60%" },
-];
-
-const SECTORS = [
-  { title: "Restaurants & cafés", text: "Prise de commande et tickets cuisine", Icon: Coffee },
-  { title: "Commerces de détail", text: "Gestion du stock et codes-barres", Icon: Store },
-  { title: "Supérettes", text: "Encaissement rapide à fort débit", Icon: ShoppingCart },
-  { title: "Boulangeries", text: "Ventes au poids et à l'unité", Icon: Croissant },
-  { title: "Pharmacies", text: "Suivi des lots et des dates de péremption", Icon: Pill },
 ];
 
 const BENEFITS = [
@@ -60,22 +52,7 @@ export default function HomePage() {
         </div>
       </HeroSlideshow>
 
-      <section className="border-b border-ink-200 bg-ink-50">
-        <h2 className="sr-only">Pour chaque activité</h2>
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:grid-cols-5">
-          {SECTORS.map(({ title, text, Icon }) => (
-            <div key={title} className="flex flex-col gap-3 last:col-span-2 sm:last:col-span-1">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
-                <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
-              </span>
-              <div>
-                <dt className="font-semibold text-ink-950">{title}</dt>
-                <dd className="mt-1 text-sm text-ink-500">{text}</dd>
-              </div>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <SectorsCarousel />
 
       <CategoriesSection />
       <FeaturedSection />
