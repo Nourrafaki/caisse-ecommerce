@@ -113,7 +113,7 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
       {/* Voile léger : assombrit seulement la zone du texte pour qu'il reste lisible,
           tout en laissant les photos bien visibles. */}
       <div
-        className="absolute inset-0 -z-10 bg-black/50 lg:bg-transparent lg:bg-linear-to-r lg:from-black/80 lg:via-black/35 lg:to-transparent"
+        className="absolute inset-0 -z-10 bg-black/45 lg:bg-transparent lg:bg-linear-to-r lg:from-black/70 lg:via-black/25 lg:to-transparent"
         aria-hidden
       />
 
