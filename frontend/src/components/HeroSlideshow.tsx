@@ -80,9 +80,8 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
     >
-      {/* Photos visibles en entier : au-dessus du texte sur mobile (format 3:2),
-          moitié droite de la bannière sur grand écran, sans voile par-dessus. */}
-      <div className="relative aspect-3/2 overflow-hidden sm:aspect-2/1 lg:absolute lg:inset-y-0 lg:left-1/2 lg:right-0 lg:aspect-auto">
+      {/* Photos en plein fond de la bannière. */}
+      <div className="absolute inset-0 -z-20 overflow-hidden">
         <div
           className={`absolute inset-0 flex ${dragOffset ? "" : "transition-transform duration-700 ease-out motion-reduce:transition-none"}`}
           style={{ transform: `translateX(calc(${-index * 100}% + ${dragOffset}px))` }}
@@ -101,7 +100,7 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
                 alt={slide.alt}
                 fill
                 preload={i === 0}
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                sizes="100vw"
                 draggable={false}
                 className="object-cover"
                 style={{ objectPosition: slide.position ?? "center" }}
@@ -109,43 +108,49 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
             </div>
           ))}
         </div>
-        {/* Fondu discret entre le fond noir du texte et la photo. */}
-        <div className="absolute inset-y-0 left-0 hidden w-24 bg-linear-to-r from-black to-transparent lg:block" aria-hidden />
-        {count > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Photo précédente"
-              className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-primary-600 hover:ring-primary-600 sm:flex"
-            >
-              <ChevronLeft className="h-6 w-6" aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Photo suivante"
-              className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-primary-600 hover:ring-primary-600 sm:flex"
-            >
-              <ChevronRight className="h-6 w-6" aria-hidden />
-            </button>
-            <div className="absolute inset-x-0 bottom-5 flex justify-center gap-2">
-              {slides.map((slide, i) => (
-                <button
-                  key={slide.src.src}
-                  type="button"
-                  onClick={() => goTo(i)}
-                  aria-label={`Afficher la photo ${i + 1}`}
-                  aria-current={i === index}
-                  className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-primary-600" : "w-2.5 bg-white/60 hover:bg-white"}`}
-                />
-              ))}
-            </div>
-          </>
-        )}
       </div>
 
+      {/* Voile léger : assombrit seulement la zone du texte pour qu'il reste lisible,
+          tout en laissant les photos bien visibles. */}
+      <div
+        className="absolute inset-0 -z-10 bg-black/50 lg:bg-transparent lg:bg-linear-to-r lg:from-black/80 lg:via-black/35 lg:to-transparent"
+        aria-hidden
+      />
+
       {children}
+
+      {count > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Photo précédente"
+            className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-primary-600 hover:ring-primary-600 sm:flex"
+          >
+            <ChevronLeft className="h-6 w-6" aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Photo suivante"
+            className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-primary-600 hover:ring-primary-600 sm:flex"
+          >
+            <ChevronRight className="h-6 w-6" aria-hidden />
+          </button>
+          <div className="absolute inset-x-0 bottom-5 flex justify-center gap-2">
+            {slides.map((slide, i) => (
+              <button
+                key={slide.src.src}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={`Afficher la photo ${i + 1}`}
+                aria-current={i === index}
+                className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-primary-600" : "w-2.5 bg-white/60 hover:bg-white"}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 }
