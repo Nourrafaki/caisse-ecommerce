@@ -32,28 +32,61 @@ const SECTORS = [
 ];
 
 const AUTOPLAY_MS = 3500;
+const GAP_PX = 16;
+/** La liste est affichée 3 fois de suite pour une boucle sans fin. */
+const COPIES = [0, 1, 2];
+
+/** Largeur d'une copie complète de la liste. */
+function setWidth(el: HTMLElement) {
+  const first = el.children[0] as HTMLElement | undefined;
+  const nextCopy = el.children[SECTORS.length] as HTMLElement | undefined;
+  return first && nextCopy ? nextCopy.offsetLeft - first.offsetLeft : 0;
+}
+
+/** Garde la position dans la copie du milieu ; renvoie le décalage appliqué. */
+function recenter(el: HTMLElement) {
+  const width = setWidth(el);
+  if (!width) return 0;
+  let shift = 0;
+  if (el.scrollLeft < width * 0.5) shift = width;
+  else if (el.scrollLeft >= width * 1.5) shift = -width;
+  if (shift) el.scrollLeft += shift;
+  return shift;
+}
 
 /**
  * Bande des activités en carrousel : flèches, glisser à la souris ou au doigt,
- * molette / pavé tactile, flèches du clavier. Défilement automatique en boucle, en pause au survol.
+ * molette / pavé tactile, flèches du clavier. Boucle infinie (liste affichée 3 fois),
+ * défilement automatique en pause au survol.
  */
 export function SectorsCarousel() {
   const scroller = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; scroll: number } | null>(null);
   const [paused, setPaused] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const scrollTimer = useRef<number | undefined>(undefined);
 
   const step = useCallback((direction: 1 | -1) => {
     const el = scroller.current;
     if (!el) return;
+    recenter(el);
     const card = el.firstElementChild as HTMLElement | null;
-    const width = card ? card.offsetWidth + 16 : el.clientWidth;
-    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-    const atStart = el.scrollLeft <= 4;
-    if (direction === 1 && atEnd) el.scrollTo({ left: 0, behavior: "smooth" });
-    else if (direction === -1 && atStart) el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
-    else el.scrollBy({ left: direction * width, behavior: "smooth" });
+    el.scrollBy({ left: direction * (card ? card.offsetWidth + GAP_PX : el.clientWidth), behavior: "smooth" });
   }, []);
+
+  // Démarre sur la copie du milieu pour pouvoir défiler des deux côtés.
+  useEffect(() => {
+    const el = scroller.current;
+    if (el) el.scrollLeft = setWidth(el);
+  }, []);
+
+  function onScroll() {
+    // Une fois le défilement terminé, on se replace discrètement au milieu.
+    window.clearTimeout(scrollTimer.current);
+    scrollTimer.current = window.setTimeout(() => {
+      if (scroller.current && !drag.current) recenter(scroller.current);
+    }, 150);
+  }
 
   useEffect(() => {
     if (paused) return;
@@ -74,6 +107,7 @@ export function SectorsCarousel() {
     if (!drag.current) return;
     const delta = event.clientX - drag.current.x;
     event.currentTarget.scrollLeft = drag.current.scroll - delta;
+    drag.current.scroll += recenter(event.currentTarget);
   }
 
   function endDrag() {
@@ -104,6 +138,7 @@ export function SectorsCarousel() {
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
+          onScroll={onScroll}
           onKeyDown={(event) => {
             if (event.key === "ArrowLeft") step(-1);
             if (event.key === "ArrowRight") step(1);
@@ -111,20 +146,23 @@ export function SectorsCarousel() {
           tabIndex={0}
           aria-label="Liste des activités, faites défiler avec les flèches"
         >
-          {SECTORS.map(({ title, text, Icon }) => (
-            <div
-              key={title}
-              className="group flex w-[calc(50%-0.5rem)] shrink-0 snap-start select-none flex-col gap-3 rounded-2xl border border-ink-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-primary-600 hover:shadow-md sm:w-[calc(33.333%-0.667rem)] lg:w-[calc(20%-0.8rem)]"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-600 transition group-hover:bg-primary-600 group-hover:text-white">
-                <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
-              </span>
-              <div>
-                <h3 className="font-semibold text-ink-950">{title}</h3>
-                <p className="mt-1 text-sm text-ink-500">{text}</p>
+          {COPIES.flatMap((copy) =>
+            SECTORS.map(({ title, text, Icon }) => (
+              <div
+                key={`${copy}-${title}`}
+                aria-hidden={copy !== 1}
+                className="group flex w-[calc(50%-0.5rem)] shrink-0 snap-start select-none flex-col gap-3 rounded-2xl border border-ink-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-primary-600 hover:shadow-md sm:w-[calc(33.333%-0.667rem)] lg:w-[calc(20%-0.8rem)]"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-600 transition group-hover:bg-primary-600 group-hover:text-white">
+                  <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
+                </span>
+                <div>
+                  <h3 className="font-semibold text-ink-950">{title}</h3>
+                  <p className="mt-1 text-sm text-ink-500">{text}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            )),
+          )}
         </div>
 
         <ArrowButton label="Activités suivantes" onClick={() => step(1)}>
