@@ -13,11 +13,11 @@ import heroCaisse from "../../public/images/hero-caisse.jpeg";
 import heroParapharmacie from "../../public/images/hero-parapharmacie.jpg";
 
 const HERO_SLIDES: Slide[] = [
-  { src: heroCaisse, alt: "Caissière encaissant un client sur une caisse tactile dans un commerce", position: "75% center" },
-  { src: heroCafe, alt: "Barista souriante au comptoir d'un café", position: "70% center" },
+  { src: heroCaisse, alt: "Caissière encaissant un client sur une caisse tactile dans un commerce", position: "40% center" },
+  { src: heroCafe, alt: "Barista souriante au comptoir d'un café", position: "55% center" },
   { src: heroBoutique, alt: "Caisse dans une boutique de mode", position: "70% center" },
-  { src: heroParapharmacie, alt: "Encaissement souriant dans une parapharmacie", position: "70% center" },
-  { src: heroBeaute, alt: "Accueil d'un salon de beauté", position: "70% center" },
+  { src: heroParapharmacie, alt: "Encaissement souriant dans une parapharmacie", position: "30% center" },
+  { src: heroBeaute, alt: "Accueil d'un salon de beauté", position: "45% center" },
 ];
 
 const SECTORS = [
@@ -39,8 +39,8 @@ export default function HomePage() {
   return (
     <>
       <HeroSlideshow slides={HERO_SLIDES}>
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-16 lg:py-28">
-          <div className="max-w-2xl">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-20">
+          <div className="max-w-2xl lg:w-1/2 lg:pr-10">
             <p className="text-sm font-semibold uppercase tracking-widest text-primary-500">Matériel d&apos;encaissement professionnel</p>
             <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
               {SITE_NAME}, la solution idéale pour gérer votre point de vente
