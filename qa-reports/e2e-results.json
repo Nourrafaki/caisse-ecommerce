@@ -170,7 +170,7 @@
         {
           "title": "Accessibilité (axe-core, WCAG 2.1 A/AA)",
           "file": "a11y.spec.ts",
-          "line": 13,
+          "line": 33,
           "column": 6,
           "specs": [
             {
@@ -189,12 +189,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2786,
+                      "duration": 2290,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:11.623Z",
+                      "startTime": "2026-11-07T20:21:02.449Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -212,12 +212,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2962,
+                      "duration": 2219,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:41:51.333Z",
+                      "startTime": "2026-11-07T20:23:19.864Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -227,7 +227,7 @@
               ],
               "id": "aa3ad05f8c0e05077efb-a9576e6719f80a9ee149",
               "file": "a11y.spec.ts",
-              "line": 15,
+              "line": 35,
               "column": 5
             },
             {
@@ -246,12 +246,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2585,
+                      "duration": 2702,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:14.715Z",
+                      "startTime": "2026-11-07T20:21:04.962Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -269,12 +269,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2345,
+                      "duration": 2102,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:41:54.606Z",
+                      "startTime": "2026-11-07T20:23:22.312Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -284,7 +284,7 @@
               ],
               "id": "aa3ad05f8c0e05077efb-3394fc7a3b53a9ab5f81",
               "file": "a11y.spec.ts",
-              "line": 15,
+              "line": 35,
               "column": 5
             },
             {
@@ -303,12 +303,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1883,
+                      "duration": 1871,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:17.315Z",
+                      "startTime": "2026-11-07T20:21:07.677Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -326,12 +326,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1907,
+                      "duration": 1740,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:41:56.965Z",
+                      "startTime": "2026-11-07T20:23:24.430Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -341,7 +341,7 @@
               ],
               "id": "aa3ad05f8c0e05077efb-b4fbbcc33823155d8b7b",
               "file": "a11y.spec.ts",
-              "line": 15,
+              "line": 35,
               "column": 5
             },
             {
@@ -360,12 +360,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1735,
+                      "duration": 1824,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:19.211Z",
+                      "startTime": "2026-11-07T20:21:09.564Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -383,12 +383,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1818,
+                      "duration": 1761,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:41:58.889Z",
+                      "startTime": "2026-11-07T20:23:26.186Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -398,125 +398,11 @@
               ],
               "id": "aa3ad05f8c0e05077efb-241dd1252b1a4a40ed52",
               "file": "a11y.spec.ts",
-              "line": 15,
+              "line": 35,
               "column": 5
             },
             {
-              "title": "aucune violation critique ou grave : /devis",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 45000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "desktop",
-                  "projectName": "desktop",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1784,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-07T01:40:20.960Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 45000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "mobile",
-                  "projectName": "mobile",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1869,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-07T01:42:00.722Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "aa3ad05f8c0e05077efb-8bdda8795eccc3a702ac",
-              "file": "a11y.spec.ts",
-              "line": 15,
-              "column": 5
-            },
-            {
-              "title": "aucune violation critique ou grave : /contact",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 45000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "desktop",
-                  "projectName": "desktop",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1845,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-07T01:40:22.759Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 45000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "mobile",
-                  "projectName": "mobile",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1839,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-07T01:42:02.604Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "aa3ad05f8c0e05077efb-9fba993f425c2c5c333d",
-              "file": "a11y.spec.ts",
-              "line": 15,
-              "column": 5
-            },
-            {
-              "title": "aucune violation critique ou grave : /page-inexistante",
+              "title": "aucune violation critique ou grave : /commande",
               "ok": true,
               "tags": [],
               "tests": [
@@ -536,7 +422,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:24.618Z",
+                      "startTime": "2026-11-07T20:21:11.405Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -554,12 +440,240 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1815,
+                      "duration": 1746,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:04.458Z",
+                      "startTime": "2026-11-07T20:23:27.961Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-3aaf7870d938d5d43e2d",
+              "file": "a11y.spec.ts",
+              "line": 35,
+              "column": 5
+            },
+            {
+              "title": "aucune violation critique ou grave : /commande/confirmation?numero=CMD-A11Y0001",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1850,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:21:13.154Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1665,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:23:29.725Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-ae8c5feb72955912c88d",
+              "file": "a11y.spec.ts",
+              "line": 35,
+              "column": 5
+            },
+            {
+              "title": "aucune violation critique ou grave : /devis",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1930,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:21:15.019Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1804,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:23:31.406Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-8bdda8795eccc3a702ac",
+              "file": "a11y.spec.ts",
+              "line": 35,
+              "column": 5
+            },
+            {
+              "title": "aucune violation critique ou grave : /contact",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1774,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:21:16.964Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1595,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:23:33.225Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa3ad05f8c0e05077efb-9fba993f425c2c5c333d",
+              "file": "a11y.spec.ts",
+              "line": 35,
+              "column": 5
+            },
+            {
+              "title": "aucune violation critique ou grave : /page-inexistante",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1760,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:21:18.753Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1663,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:23:34.833Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -569,7 +683,7 @@
               ],
               "id": "aa3ad05f8c0e05077efb-68f6a2368ecdc4117f5b",
               "file": "a11y.spec.ts",
-              "line": 15,
+              "line": 35,
               "column": 5
             }
           ]
@@ -605,12 +719,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1040,
+                      "duration": 1171,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:26.396Z",
+                      "startTime": "2026-11-07T20:21:20.549Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -628,12 +742,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1244,
+                      "duration": 1068,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:06.321Z",
+                      "startTime": "2026-11-07T20:23:36.531Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -662,12 +776,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 794,
+                      "duration": 848,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:27.449Z",
+                      "startTime": "2026-11-07T20:21:21.742Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -685,12 +799,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 860,
+                      "duration": 734,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:07.578Z",
+                      "startTime": "2026-11-07T20:23:37.613Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -719,12 +833,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1083,
+                      "duration": 1205,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:28.258Z",
+                      "startTime": "2026-11-07T20:21:22.612Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -742,12 +856,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1137,
+                      "duration": 942,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:08.453Z",
+                      "startTime": "2026-11-07T20:23:38.364Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -761,7 +875,7 @@
               "column": 3
             },
             {
-              "title": "un prix modifié dans le navigateur n'est qu'indicatif (aucune commande possible)",
+              "title": "un prix falsifié dans le navigateur est remplacé par le prix serveur au checkout",
               "ok": true,
               "tags": [],
               "tests": [
@@ -776,12 +890,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 581,
+                      "duration": 787,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:29.356Z",
+                      "startTime": "2026-11-07T20:21:23.841Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -799,12 +913,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 639,
+                      "duration": 667,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:09.604Z",
+                      "startTime": "2026-11-07T20:23:39.322Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -812,7 +926,7 @@
                   "status": "expected"
                 }
               ],
-              "id": "1981448f0b79506fb670-8b49ff87f6135d2f402e",
+              "id": "1981448f0b79506fb670-2c5ec17684d628417793",
               "file": "cart.spec.ts",
               "line": 61,
               "column": 3
@@ -830,7 +944,7 @@
                       "description": "barre réservée au mobile",
                       "location": {
                         "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\cart.spec.ts",
-                        "line": 72,
+                        "line": 74,
                         "column": 10
                       }
                     }
@@ -843,19 +957,19 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 225,
+                      "duration": 273,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:29.950Z",
+                      "startTime": "2026-11-07T20:21:24.655Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "barre réservée au mobile",
                           "location": {
                             "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\cart.spec.ts",
-                            "line": 72,
+                            "line": 74,
                             "column": 10
                           }
                         }
@@ -876,12 +990,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1006,
+                      "duration": 986,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:10.255Z",
+                      "startTime": "2026-11-07T20:23:40.000Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -891,7 +1005,7 @@
               ],
               "id": "1981448f0b79506fb670-b30b00ecfe06bcc4fd6b",
               "file": "cart.spec.ts",
-              "line": 71,
+              "line": 73,
               "column": 3
             }
           ]
@@ -927,12 +1041,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 645,
+                      "duration": 741,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:30.200Z",
+                      "startTime": "2026-11-07T20:21:24.967Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -950,12 +1064,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 772,
+                      "duration": 677,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:11.286Z",
+                      "startTime": "2026-11-07T20:23:41.016Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -984,12 +1098,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 945,
+                      "duration": 1066,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:30.859Z",
+                      "startTime": "2026-11-07T20:21:25.731Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1007,12 +1121,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 893,
+                      "duration": 856,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:12.072Z",
+                      "startTime": "2026-11-07T20:23:41.709Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1041,12 +1155,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 836,
+                      "duration": 936,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:31.815Z",
+                      "startTime": "2026-11-07T20:21:26.839Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1064,12 +1178,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1295,
+                      "duration": 1187,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:12.979Z",
+                      "startTime": "2026-11-07T20:23:42.577Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1098,12 +1212,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1049,
+                      "duration": 1052,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:32.665Z",
+                      "startTime": "2026-11-07T20:21:27.804Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1121,12 +1235,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1335,
+                      "duration": 1334,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:14.286Z",
+                      "startTime": "2026-11-07T20:23:43.781Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1155,12 +1269,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 855,
+                      "duration": 942,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:33.727Z",
+                      "startTime": "2026-11-07T20:21:28.878Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1178,12 +1292,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 937,
+                      "duration": 775,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:15.634Z",
+                      "startTime": "2026-11-07T20:23:45.135Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1212,12 +1326,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 735,
+                      "duration": 807,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:34.596Z",
+                      "startTime": "2026-11-07T20:21:29.839Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1235,12 +1349,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 786,
+                      "duration": 716,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:16.583Z",
+                      "startTime": "2026-11-07T20:23:45.924Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1269,12 +1383,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 862,
+                      "duration": 977,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:35.345Z",
+                      "startTime": "2026-11-07T20:21:30.665Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1292,12 +1406,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 905,
+                      "duration": 954,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:17.384Z",
+                      "startTime": "2026-11-07T20:23:46.655Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1326,12 +1440,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1497,
+                      "duration": 1781,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:36.223Z",
+                      "startTime": "2026-11-07T20:21:31.676Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1349,12 +1463,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1357,
+                      "duration": 1391,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:18.304Z",
+                      "startTime": "2026-11-07T20:23:47.625Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1383,12 +1497,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 831,
+                      "duration": 911,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:37.734Z",
+                      "startTime": "2026-11-07T20:21:33.494Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1406,12 +1520,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 806,
+                      "duration": 872,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:19.676Z",
+                      "startTime": "2026-11-07T20:23:49.031Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1440,12 +1554,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1010,
+                      "duration": 1063,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:38.579Z",
+                      "startTime": "2026-11-07T20:21:34.433Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1463,12 +1577,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 704,
+                      "duration": 1186,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:20.498Z",
+                      "startTime": "2026-11-07T20:23:49.920Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1479,6 +1593,422 @@
               "id": "3e44262f2ef7343c525c-ac7c825aa6f7c6122a5c",
               "file": "catalogue.spec.ts",
               "line": 106,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "checkout.spec.ts",
+      "file": "checkout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Commande (paiement à la livraison)",
+          "file": "checkout.spec.ts",
+          "line": 28,
+          "column": 6,
+          "specs": [
+            {
+              "title": "parcours complet : recherche, fiche, panier, commande, confirmation, PostgreSQL, stock, e-mails",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3443,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:21:35.533Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3035,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:23:51.132Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25ab1bfc84c57e3e3a45-d1d5792260317e86b26e",
+              "file": "checkout.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "champs obligatoires et téléphone non marocain refusés",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1085,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:21:38.992Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1025,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:23:54.181Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25ab1bfc84c57e3e3a45-38ba96d64c1f79c64a0c",
+              "file": "checkout.spec.ts",
+              "line": 94,
+              "column": 3
+            },
+            {
+              "title": "stock insuffisant : confirmation bloquée, rien n'est commandé",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2400,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:21:40.091Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2551,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:23:55.218Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25ab1bfc84c57e3e3a45-ea00ed62470fe4d066ac",
+              "file": "checkout.spec.ts",
+              "line": 109,
+              "column": 3
+            },
+            {
+              "title": "rupture survenue pendant la saisie : message 409 et panier conservé",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2724,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:21:42.508Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2673,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:23:57.782Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25ab1bfc84c57e3e3a45-016da65c210e44934843",
+              "file": "checkout.spec.ts",
+              "line": 118,
+              "column": 3
+            },
+            {
+              "title": "double clic sur Confirmer : une seule commande",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2103,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:21:45.248Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1980,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:24:00.468Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25ab1bfc84c57e3e3a45-43562a54b60d4ae5de15",
+              "file": "checkout.spec.ts",
+              "line": 134,
+              "column": 3
+            },
+            {
+              "title": "panier vide : pas de formulaire de commande",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 526,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:21:47.367Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 599,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:24:02.462Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25ab1bfc84c57e3e3a45-be87f111fb9f464be505",
+              "file": "checkout.spec.ts",
+              "line": 147,
+              "column": 3
+            },
+            {
+              "title": "API : un prix envoyé par le navigateur est ignoré",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 116,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:21:47.915Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 109,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:24:03.078Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "25ab1bfc84c57e3e3a45-1afce615939770b5c654",
+              "file": "checkout.spec.ts",
+              "line": 153,
               "column": 3
             }
           ]
@@ -1514,12 +2044,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1377,
+                      "duration": 1451,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:39.619Z",
+                      "startTime": "2026-11-07T20:21:48.067Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1537,12 +2067,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1551,
+                      "duration": 1486,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:21.227Z",
+                      "startTime": "2026-11-07T20:24:03.222Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1571,12 +2101,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1458,
+                      "duration": 1870,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:41.011Z",
+                      "startTime": "2026-11-07T20:21:49.532Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1604,12 +2134,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 284,
+                      "duration": 259,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:22.793Z",
+                      "startTime": "2026-11-07T20:24:04.726Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1658,12 +2188,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 222,
+                      "duration": 257,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:42.482Z",
+                      "startTime": "2026-11-07T20:21:51.419Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1691,12 +2221,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2809,
+                      "duration": 2754,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:23.091Z",
+                      "startTime": "2026-11-07T20:24:05.000Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1735,12 +2265,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 212,
+                      "duration": 282,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:42.718Z",
+                      "startTime": "2026-11-07T20:21:51.698Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -1768,12 +2298,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1155,
+                      "duration": 1076,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:25.915Z",
+                      "startTime": "2026-11-07T20:24:07.776Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1802,12 +2332,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1034,
+                      "duration": 1042,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:42.948Z",
+                      "startTime": "2026-11-07T20:21:51.998Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1825,12 +2355,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1095,
+                      "duration": 755,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:27.085Z",
+                      "startTime": "2026-11-07T20:24:08.864Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1859,12 +2389,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 575,
+                      "duration": 624,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:43.995Z",
+                      "startTime": "2026-11-07T20:21:53.062Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1882,12 +2412,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 600,
+                      "duration": 599,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:28.194Z",
+                      "startTime": "2026-11-07T20:24:09.631Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1897,7 +2427,7 @@
               ],
               "id": "5d2868f7d23420c27cca-4b7afd6f2a3f196de3c3",
               "file": "navigation.spec.ts",
-              "line": 88,
+              "line": 91,
               "column": 3
             },
             {
@@ -1916,12 +2446,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 649,
+                      "duration": 700,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:44.586Z",
+                      "startTime": "2026-11-07T20:21:53.709Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1939,12 +2469,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 669,
+                      "duration": 577,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:28.808Z",
+                      "startTime": "2026-11-07T20:24:10.241Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1954,104 +2484,64 @@
               ],
               "id": "5d2868f7d23420c27cca-12056001372f39f16728",
               "file": "navigation.spec.ts",
-              "line": 95,
+              "line": 98,
               "column": 3
             },
             {
-              "title": "produit inexistant : code HTTP 404 dès la première visite",
+              "title": "produit inexistant : code HTTP 404 dès la première visite (BUG-008)",
               "ok": true,
               "tags": [],
               "tests": [
                 {
                   "timeout": 45000,
-                  "annotations": [
-                    {
-                      "type": "fixme",
-                      "description": "BUG-008 (P3) : la 1re visite d'une URL produit inconnue est servie en streaming (HTTP 200 + noindex), les suivantes en 404 — comportement « fallback shell » de Next.js 16. Voir qa-reports/BUG_REPORT.md.",
-                      "location": {
-                        "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\navigation.spec.ts",
-                        "line": 102,
-                        "column": 10
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
+                  "annotations": [],
+                  "expectedStatus": "passed",
                   "projectId": "desktop",
                   "projectName": "desktop",
                   "results": [
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 225,
+                      "status": "passed",
+                      "duration": 1168,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:45.247Z",
-                      "annotations": [
-                        {
-                          "type": "fixme",
-                          "description": "BUG-008 (P3) : la 1re visite d'une URL produit inconnue est servie en streaming (HTTP 200 + noindex), les suivantes en 404 — comportement « fallback shell » de Next.js 16. Voir qa-reports/BUG_REPORT.md.",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\navigation.spec.ts",
-                            "line": 102,
-                            "column": 10
-                          }
-                        }
-                      ],
+                      "startTime": "2026-11-07T20:21:54.429Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 },
                 {
                   "timeout": 45000,
-                  "annotations": [
-                    {
-                      "type": "fixme",
-                      "description": "BUG-008 (P3) : la 1re visite d'une URL produit inconnue est servie en streaming (HTTP 200 + noindex), les suivantes en 404 — comportement « fallback shell » de Next.js 16. Voir qa-reports/BUG_REPORT.md.",
-                      "location": {
-                        "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\navigation.spec.ts",
-                        "line": 102,
-                        "column": 10
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
+                  "annotations": [],
+                  "expectedStatus": "passed",
                   "projectId": "mobile",
                   "projectName": "mobile",
                   "results": [
                     {
                       "workerIndex": 1,
                       "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 256,
+                      "status": "passed",
+                      "duration": 1009,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:29.491Z",
-                      "annotations": [
-                        {
-                          "type": "fixme",
-                          "description": "BUG-008 (P3) : la 1re visite d'une URL produit inconnue est servie en streaming (HTTP 200 + noindex), les suivantes en 404 — comportement « fallback shell » de Next.js 16. Voir qa-reports/BUG_REPORT.md.",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\navigation.spec.ts",
-                            "line": 102,
-                            "column": 10
-                          }
-                        }
-                      ],
+                      "startTime": "2026-11-07T20:24:10.836Z",
+                      "annotations": [],
                       "attachments": []
                     }
                   ],
-                  "status": "skipped"
+                  "status": "expected"
                 }
               ],
-              "id": "5d2868f7d23420c27cca-b5f581ff8118ce10de00",
+              "id": "5d2868f7d23420c27cca-b95649ab269bc2e8b0fe",
               "file": "navigation.spec.ts",
-              "line": 101,
+              "line": 104,
               "column": 3
             },
             {
@@ -2070,12 +2560,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2165,
+                      "duration": 2757,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:45.484Z",
+                      "startTime": "2026-11-07T20:21:55.621Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2090,7 +2580,7 @@
                       "description": "exploration faite une fois (desktop)",
                       "location": {
                         "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\navigation.spec.ts",
-                        "line": 112,
+                        "line": 118,
                         "column": 10
                       }
                     }
@@ -2103,19 +2593,19 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 275,
+                      "duration": 298,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:29.762Z",
+                      "startTime": "2026-11-07T20:24:11.862Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "exploration faite une fois (desktop)",
                           "location": {
                             "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\navigation.spec.ts",
-                            "line": 112,
+                            "line": 118,
                             "column": 10
                           }
                         }
@@ -2128,7 +2618,7 @@
               ],
               "id": "5d2868f7d23420c27cca-e998225029e670a6d810",
               "file": "navigation.spec.ts",
-              "line": 111,
+              "line": 117,
               "column": 3
             },
             {
@@ -2147,12 +2637,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 53,
+                      "duration": 47,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:47.664Z",
+                      "startTime": "2026-11-07T20:21:58.396Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2170,12 +2660,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 69,
+                      "duration": 68,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:30.052Z",
+                      "startTime": "2026-11-07T20:24:12.180Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2185,7 +2675,7 @@
               ],
               "id": "5d2868f7d23420c27cca-e769098e5334e0224692",
               "file": "navigation.spec.ts",
-              "line": 128,
+              "line": 134,
               "column": 3
             }
           ]
@@ -2221,12 +2711,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 645,
+                      "duration": 577,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:47.735Z",
+                      "startTime": "2026-11-07T20:21:58.456Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2244,12 +2734,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 736,
+                      "duration": 732,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:30.137Z",
+                      "startTime": "2026-11-07T20:24:12.263Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2278,12 +2768,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 725,
+                      "duration": 822,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:48.392Z",
+                      "startTime": "2026-11-07T20:21:59.051Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2301,12 +2791,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 783,
+                      "duration": 976,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:30.886Z",
+                      "startTime": "2026-11-07T20:24:13.010Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2335,12 +2825,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 667,
+                      "duration": 715,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:49.132Z",
+                      "startTime": "2026-11-07T20:21:59.887Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2358,12 +2848,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 696,
+                      "duration": 671,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:31.681Z",
+                      "startTime": "2026-11-07T20:24:14.003Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2392,12 +2882,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2592,
+                      "duration": 2148,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:40:49.813Z",
+                      "startTime": "2026-11-07T20:22:00.619Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2415,12 +2905,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2478,
+                      "duration": 1892,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:32.391Z",
+                      "startTime": "2026-11-07T20:24:14.688Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2431,111 +2921,6 @@
               "id": "9056fc4f94c24a29ec09-0e8c76267d65bd09e758",
               "file": "quote.spec.ts",
               "line": 36,
-              "column": 3
-            }
-          ]
-        },
-        {
-          "title": "Commande",
-          "file": "quote.spec.ts",
-          "line": 60,
-          "column": 6,
-          "specs": [
-            {
-              "title": "passer une commande de test, confirmation, enregistrement et stock",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 45000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Non implémenté : aucune API de commande ni page de paiement (bouton « Commander » désactivé).",
-                      "location": {
-                        "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\quote.spec.ts",
-                        "line": 61,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "desktop",
-                  "projectName": "desktop",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-07T01:40:52.421Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Non implémenté : aucune API de commande ni page de paiement (bouton « Commander » désactivé).",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\quote.spec.ts",
-                            "line": 61,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 45000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "Non implémenté : aucune API de commande ni page de paiement (bouton « Commander » désactivé).",
-                      "location": {
-                        "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\quote.spec.ts",
-                        "line": 61,
-                        "column": 8
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "mobile",
-                  "projectName": "mobile",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.883Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "Non implémenté : aucune API de commande ni page de paiement (bouton « Commander » désactivé).",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\quote.spec.ts",
-                            "line": 61,
-                            "column": 8
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "9056fc4f94c24a29ec09-5c7f723ab857b09926f9",
-              "file": "quote.spec.ts",
-              "line": 62,
               "column": 3
             }
           ]
@@ -2552,7 +2937,7 @@
         {
           "title": "Responsive",
           "file": "responsive.spec.ts",
-          "line": 35,
+          "line": 46,
           "column": 6,
           "specs": [
             {
@@ -2571,7 +2956,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5193,
+                      "duration": 6965,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2579,30 +2964,38 @@
                       "steps": [
                         {
                           "title": "accueil",
-                          "duration": 946
+                          "duration": 921
                         },
                         {
                           "title": "catalogue",
-                          "duration": 833
+                          "duration": 795
                         },
                         {
                           "title": "produit",
-                          "duration": 760
+                          "duration": 766
                         },
                         {
                           "title": "panier",
-                          "duration": 767
+                          "duration": 785
+                        },
+                        {
+                          "title": "commande",
+                          "duration": 845
+                        },
+                        {
+                          "title": "confirmation",
+                          "duration": 809
                         },
                         {
                           "title": "devis",
-                          "duration": 755
+                          "duration": 742
                         },
                         {
                           "title": "contact",
-                          "duration": 710
+                          "duration": 731
                         }
                       ],
-                      "startTime": "2026-11-07T01:40:52.435Z",
+                      "startTime": "2026-11-07T20:22:02.794Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2617,7 +3010,7 @@
                       "description": "exécuté une fois, résolutions explicites",
                       "location": {
                         "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                        "line": 41,
+                        "line": 52,
                         "column": 12
                       }
                     }
@@ -2635,14 +3028,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.892Z",
+                      "startTime": "2026-11-07T20:24:16.608Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "exécuté une fois, résolutions explicites",
                           "location": {
                             "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                            "line": 41,
+                            "line": 52,
                             "column": 12
                           }
                         }
@@ -2655,7 +3048,7 @@
               ],
               "id": "e0223b006feb3d306446-57e7a558978a7014613b",
               "file": "responsive.spec.ts",
-              "line": 39,
+              "line": 50,
               "column": 5
             },
             {
@@ -2674,7 +3067,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5460,
+                      "duration": 6982,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -2682,30 +3075,38 @@
                       "steps": [
                         {
                           "title": "accueil",
-                          "duration": 977
+                          "duration": 884
                         },
                         {
                           "title": "catalogue",
-                          "duration": 872
+                          "duration": 838
                         },
                         {
                           "title": "produit",
-                          "duration": 771
+                          "duration": 748
                         },
                         {
                           "title": "panier",
-                          "duration": 780
+                          "duration": 766
+                        },
+                        {
+                          "title": "commande",
+                          "duration": 856
+                        },
+                        {
+                          "title": "confirmation",
+                          "duration": 769
                         },
                         {
                           "title": "devis",
-                          "duration": 746
+                          "duration": 770
                         },
                         {
                           "title": "contact",
-                          "duration": 757
+                          "duration": 805
                         }
                       ],
-                      "startTime": "2026-11-07T01:40:57.642Z",
+                      "startTime": "2026-11-07T20:22:09.774Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -2720,7 +3121,7 @@
                       "description": "exécuté une fois, résolutions explicites",
                       "location": {
                         "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                        "line": 41,
+                        "line": 52,
                         "column": 12
                       }
                     }
@@ -2738,14 +3139,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.905Z",
+                      "startTime": "2026-11-07T20:24:16.621Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "exécuté une fois, résolutions explicites",
                           "location": {
                             "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                            "line": 41,
+                            "line": 52,
                             "column": 12
                           }
                         }
@@ -2758,11 +3159,233 @@
               ],
               "id": "e0223b006feb3d306446-80ec0100e74d6dc9f5c5",
               "file": "responsive.spec.ts",
-              "line": 39,
+              "line": 50,
               "column": 5
             },
             {
               "title": "375×812",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9341,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "accueil",
+                          "duration": 1487
+                        },
+                        {
+                          "title": "catalogue",
+                          "duration": 1059
+                        },
+                        {
+                          "title": "produit",
+                          "duration": 1020
+                        },
+                        {
+                          "title": "panier",
+                          "duration": 1015
+                        },
+                        {
+                          "title": "commande",
+                          "duration": 1101
+                        },
+                        {
+                          "title": "confirmation",
+                          "duration": 1092
+                        },
+                        {
+                          "title": "devis",
+                          "duration": 966
+                        },
+                        {
+                          "title": "contact",
+                          "duration": 960
+                        }
+                      ],
+                      "startTime": "2026-11-07T20:22:16.774Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "exécuté une fois, résolutions explicites",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
+                        "line": 52,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:24:16.633Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "exécuté une fois, résolutions explicites",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
+                            "line": 52,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "e0223b006feb3d306446-f7056f1f846f60c647fd",
+              "file": "responsive.spec.ts",
+              "line": 50,
+              "column": 5
+            },
+            {
+              "title": "390×844",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7314,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "accueil",
+                          "duration": 958
+                        },
+                        {
+                          "title": "catalogue",
+                          "duration": 869
+                        },
+                        {
+                          "title": "produit",
+                          "duration": 778
+                        },
+                        {
+                          "title": "panier",
+                          "duration": 828
+                        },
+                        {
+                          "title": "commande",
+                          "duration": 842
+                        },
+                        {
+                          "title": "confirmation",
+                          "duration": 817
+                        },
+                        {
+                          "title": "devis",
+                          "duration": 801
+                        },
+                        {
+                          "title": "contact",
+                          "duration": 789
+                        }
+                      ],
+                      "startTime": "2026-11-07T20:22:26.127Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "exécuté une fois, résolutions explicites",
+                      "location": {
+                        "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
+                        "line": 52,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-07T20:24:16.644Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "exécuté une fois, résolutions explicites",
+                          "location": {
+                            "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
+                            "line": 52,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "e0223b006feb3d306446-c283801601a23c4dbae0",
+              "file": "responsive.spec.ts",
+              "line": 50,
+              "column": 5
+            },
+            {
+              "title": "430×932",
               "ok": true,
               "tags": [],
               "tests": [
@@ -2785,236 +3408,38 @@
                       "steps": [
                         {
                           "title": "accueil",
-                          "duration": 1528
+                          "duration": 867
                         },
                         {
                           "title": "catalogue",
-                          "duration": 1077
+                          "duration": 841
                         },
                         {
                           "title": "produit",
-                          "duration": 988
-                        },
-                        {
-                          "title": "panier",
-                          "duration": 927
-                        },
-                        {
-                          "title": "devis",
-                          "duration": 903
-                        },
-                        {
-                          "title": "contact",
-                          "duration": 919
-                        }
-                      ],
-                      "startTime": "2026-11-07T01:41:03.122Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 45000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "exécuté une fois, résolutions explicites",
-                      "location": {
-                        "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                        "line": 41,
-                        "column": 12
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "mobile",
-                  "projectName": "mobile",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.918Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "exécuté une fois, résolutions explicites",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                            "line": 41,
-                            "column": 12
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "e0223b006feb3d306446-f7056f1f846f60c647fd",
-              "file": "responsive.spec.ts",
-              "line": 39,
-              "column": 5
-            },
-            {
-              "title": "390×844",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 45000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "desktop",
-                  "projectName": "desktop",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 5304,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "steps": [
-                        {
-                          "title": "accueil",
-                          "duration": 958
-                        },
-                        {
-                          "title": "catalogue",
-                          "duration": 845
-                        },
-                        {
-                          "title": "produit",
-                          "duration": 779
-                        },
-                        {
-                          "title": "panier",
-                          "duration": 753
-                        },
-                        {
-                          "title": "devis",
                           "duration": 747
                         },
                         {
-                          "title": "contact",
-                          "duration": 738
-                        }
-                      ],
-                      "startTime": "2026-11-07T01:41:10.051Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 45000,
-                  "annotations": [
-                    {
-                      "type": "skip",
-                      "description": "exécuté une fois, résolutions explicites",
-                      "location": {
-                        "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                        "line": 41,
-                        "column": 12
-                      }
-                    }
-                  ],
-                  "expectedStatus": "skipped",
-                  "projectId": "mobile",
-                  "projectName": "mobile",
-                  "results": [
-                    {
-                      "workerIndex": 1,
-                      "parallelIndex": 0,
-                      "status": "skipped",
-                      "duration": 0,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.930Z",
-                      "annotations": [
-                        {
-                          "type": "skip",
-                          "description": "exécuté une fois, résolutions explicites",
-                          "location": {
-                            "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                            "line": 41,
-                            "column": 12
-                          }
-                        }
-                      ],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "skipped"
-                }
-              ],
-              "id": "e0223b006feb3d306446-c283801601a23c4dbae0",
-              "file": "responsive.spec.ts",
-              "line": 39,
-              "column": 5
-            },
-            {
-              "title": "430×932",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 45000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "desktop",
-                  "projectName": "desktop",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 5321,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "steps": [
-                        {
-                          "title": "accueil",
-                          "duration": 964
-                        },
-                        {
-                          "title": "catalogue",
-                          "duration": 873
-                        },
-                        {
-                          "title": "produit",
-                          "duration": 790
-                        },
-                        {
                           "title": "panier",
-                          "duration": 759
+                          "duration": 770
+                        },
+                        {
+                          "title": "commande",
+                          "duration": 829
+                        },
+                        {
+                          "title": "confirmation",
+                          "duration": 771
                         },
                         {
                           "title": "devis",
-                          "duration": 726
+                          "duration": 766
                         },
                         {
                           "title": "contact",
-                          "duration": 727
+                          "duration": 767
                         }
                       ],
-                      "startTime": "2026-11-07T01:41:15.370Z",
+                      "startTime": "2026-11-07T20:22:33.455Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3029,7 +3454,7 @@
                       "description": "exécuté une fois, résolutions explicites",
                       "location": {
                         "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                        "line": 41,
+                        "line": 52,
                         "column": 12
                       }
                     }
@@ -3047,14 +3472,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.936Z",
+                      "startTime": "2026-11-07T20:24:16.656Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "exécuté une fois, résolutions explicites",
                           "location": {
                             "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                            "line": 41,
+                            "line": 52,
                             "column": 12
                           }
                         }
@@ -3067,7 +3492,7 @@
               ],
               "id": "e0223b006feb3d306446-d9bb38ce37285a048a2b",
               "file": "responsive.spec.ts",
-              "line": 39,
+              "line": 50,
               "column": 5
             },
             {
@@ -3086,7 +3511,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6372,
+                      "duration": 8030,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -3094,30 +3519,38 @@
                       "steps": [
                         {
                           "title": "accueil",
-                          "duration": 1329
+                          "duration": 1186
                         },
                         {
                           "title": "catalogue",
-                          "duration": 1102
+                          "duration": 942
                         },
                         {
                           "title": "produit",
-                          "duration": 873
+                          "duration": 837
                         },
                         {
                           "title": "panier",
-                          "duration": 871
+                          "duration": 923
+                        },
+                        {
+                          "title": "commande",
+                          "duration": 952
+                        },
+                        {
+                          "title": "confirmation",
+                          "duration": 889
                         },
                         {
                           "title": "devis",
-                          "duration": 814
+                          "duration": 896
                         },
                         {
                           "title": "contact",
-                          "duration": 843
+                          "duration": 821
                         }
                       ],
-                      "startTime": "2026-11-07T01:41:20.704Z",
+                      "startTime": "2026-11-07T20:22:40.378Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3132,7 +3565,7 @@
                       "description": "exécuté une fois, résolutions explicites",
                       "location": {
                         "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                        "line": 41,
+                        "line": 52,
                         "column": 12
                       }
                     }
@@ -3150,14 +3583,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.944Z",
+                      "startTime": "2026-11-07T20:24:16.671Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "exécuté une fois, résolutions explicites",
                           "location": {
                             "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                            "line": 41,
+                            "line": 52,
                             "column": 12
                           }
                         }
@@ -3170,7 +3603,7 @@
               ],
               "id": "e0223b006feb3d306446-b7ada560727b46b5366d",
               "file": "responsive.spec.ts",
-              "line": 39,
+              "line": 50,
               "column": 5
             },
             {
@@ -3189,7 +3622,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5389,
+                      "duration": 6877,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -3197,30 +3630,38 @@
                       "steps": [
                         {
                           "title": "accueil",
-                          "duration": 1023
+                          "duration": 869
                         },
                         {
                           "title": "catalogue",
-                          "duration": 854
+                          "duration": 802
                         },
                         {
                           "title": "produit",
-                          "duration": 753
+                          "duration": 750
                         },
                         {
                           "title": "panier",
-                          "duration": 726
+                          "duration": 738
+                        },
+                        {
+                          "title": "commande",
+                          "duration": 792
+                        },
+                        {
+                          "title": "confirmation",
+                          "duration": 777
                         },
                         {
                           "title": "devis",
-                          "duration": 741
+                          "duration": 767
                         },
                         {
                           "title": "contact",
-                          "duration": 733
+                          "duration": 799
                         }
                       ],
-                      "startTime": "2026-11-07T01:41:27.090Z",
+                      "startTime": "2026-11-07T20:22:48.422Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3235,7 +3676,7 @@
                       "description": "exécuté une fois, résolutions explicites",
                       "location": {
                         "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                        "line": 41,
+                        "line": 52,
                         "column": 12
                       }
                     }
@@ -3248,19 +3689,19 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 0,
+                      "duration": 1,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.951Z",
+                      "startTime": "2026-11-07T20:24:16.681Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "exécuté une fois, résolutions explicites",
                           "location": {
                             "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                            "line": 41,
+                            "line": 52,
                             "column": 12
                           }
                         }
@@ -3273,7 +3714,7 @@
               ],
               "id": "e0223b006feb3d306446-c466597fe066b0847066",
               "file": "responsive.spec.ts",
-              "line": 39,
+              "line": 50,
               "column": 5
             },
             {
@@ -3292,7 +3733,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5189,
+                      "duration": 6789,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -3300,30 +3741,38 @@
                       "steps": [
                         {
                           "title": "accueil",
-                          "duration": 961
+                          "duration": 879
                         },
                         {
                           "title": "catalogue",
-                          "duration": 807
+                          "duration": 834
                         },
                         {
                           "title": "produit",
-                          "duration": 763
+                          "duration": 722
                         },
                         {
                           "title": "panier",
-                          "duration": 759
+                          "duration": 767
+                        },
+                        {
+                          "title": "commande",
+                          "duration": 843
+                        },
+                        {
+                          "title": "confirmation",
+                          "duration": 753
                         },
                         {
                           "title": "devis",
-                          "duration": 737
+                          "duration": 784
                         },
                         {
                           "title": "contact",
-                          "duration": 720
+                          "duration": 724
                         }
                       ],
-                      "startTime": "2026-11-07T01:41:32.492Z",
+                      "startTime": "2026-11-07T20:22:55.318Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3338,7 +3787,7 @@
                       "description": "exécuté une fois, résolutions explicites",
                       "location": {
                         "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                        "line": 41,
+                        "line": 52,
                         "column": 12
                       }
                     }
@@ -3351,19 +3800,19 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 0,
+                      "duration": 1,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.957Z",
+                      "startTime": "2026-11-07T20:24:16.696Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "exécuté une fois, résolutions explicites",
                           "location": {
                             "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                            "line": 41,
+                            "line": 52,
                             "column": 12
                           }
                         }
@@ -3376,7 +3825,7 @@
               ],
               "id": "e0223b006feb3d306446-02bce0314059ac3898be",
               "file": "responsive.spec.ts",
-              "line": 39,
+              "line": 50,
               "column": 5
             },
             {
@@ -3395,7 +3844,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6305,
+                      "duration": 8450,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -3403,30 +3852,38 @@
                       "steps": [
                         {
                           "title": "accueil",
-                          "duration": 1481
+                          "duration": 1398
                         },
                         {
                           "title": "catalogue",
-                          "duration": 993
+                          "duration": 984
                         },
                         {
                           "title": "produit",
-                          "duration": 886
+                          "duration": 934
                         },
                         {
                           "title": "panier",
-                          "duration": 833
+                          "duration": 934
+                        },
+                        {
+                          "title": "commande",
+                          "duration": 964
+                        },
+                        {
+                          "title": "confirmation",
+                          "duration": 914
                         },
                         {
                           "title": "devis",
-                          "duration": 833
+                          "duration": 878
                         },
                         {
                           "title": "contact",
-                          "duration": 822
+                          "duration": 879
                         }
                       ],
-                      "startTime": "2026-11-07T01:41:37.695Z",
+                      "startTime": "2026-11-07T20:23:02.124Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3441,7 +3898,7 @@
                       "description": "exécuté une fois, résolutions explicites",
                       "location": {
                         "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                        "line": 41,
+                        "line": 52,
                         "column": 12
                       }
                     }
@@ -3454,19 +3911,19 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 0,
+                      "duration": 1,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.963Z",
+                      "startTime": "2026-11-07T20:24:16.711Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "exécuté une fois, résolutions explicites",
                           "location": {
                             "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                            "line": 41,
+                            "line": 52,
                             "column": 12
                           }
                         }
@@ -3479,7 +3936,7 @@
               ],
               "id": "e0223b006feb3d306446-eb57a63f0f2adc2cef97",
               "file": "responsive.spec.ts",
-              "line": 39,
+              "line": 50,
               "column": 5
             },
             {
@@ -3498,7 +3955,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5260,
+                      "duration": 7075,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
@@ -3506,30 +3963,38 @@
                       "steps": [
                         {
                           "title": "accueil",
-                          "duration": 975
+                          "duration": 886
                         },
                         {
                           "title": "catalogue",
-                          "duration": 878
+                          "duration": 1061
                         },
                         {
                           "title": "produit",
-                          "duration": 753
-                        },
-                        {
-                          "title": "panier",
                           "duration": 751
                         },
                         {
+                          "title": "panier",
+                          "duration": 766
+                        },
+                        {
+                          "title": "commande",
+                          "duration": 755
+                        },
+                        {
+                          "title": "confirmation",
+                          "duration": 824
+                        },
+                        {
                           "title": "devis",
-                          "duration": 727
+                          "duration": 758
                         },
                         {
                           "title": "contact",
-                          "duration": 723
+                          "duration": 722
                         }
                       ],
-                      "startTime": "2026-11-07T01:41:44.014Z",
+                      "startTime": "2026-11-07T20:23:10.586Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3544,7 +4009,7 @@
                       "description": "exécuté une fois, résolutions explicites",
                       "location": {
                         "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                        "line": 41,
+                        "line": 52,
                         "column": 12
                       }
                     }
@@ -3562,14 +4027,14 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.972Z",
+                      "startTime": "2026-11-07T20:24:16.726Z",
                       "annotations": [
                         {
                           "type": "skip",
                           "description": "exécuté une fois, résolutions explicites",
                           "location": {
                             "file": "C:\\Users\\DELL\\caisse-ecommerce\\frontend\\e2e\\responsive.spec.ts",
-                            "line": 41,
+                            "line": 52,
                             "column": 12
                           }
                         }
@@ -3582,7 +4047,7 @@
               ],
               "id": "e0223b006feb3d306446-d1c3a1487229275d9dc2",
               "file": "responsive.spec.ts",
-              "line": 39,
+              "line": 50,
               "column": 5
             }
           ]
@@ -3618,12 +4083,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 101,
+                      "duration": 140,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:41:49.299Z",
+                      "startTime": "2026-11-07T20:23:17.681Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3651,12 +4116,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 0,
+                      "duration": 1,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.984Z",
+                      "startTime": "2026-11-07T20:24:16.747Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3695,12 +4160,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 67,
+                      "duration": 54,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:41:49.412Z",
+                      "startTime": "2026-11-07T20:23:17.832Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3728,12 +4193,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 0,
+                      "duration": 1,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:34.993Z",
+                      "startTime": "2026-11-07T20:24:16.775Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3772,12 +4237,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 65,
+                      "duration": 120,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:41:49.489Z",
+                      "startTime": "2026-11-07T20:23:17.898Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3805,12 +4270,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 0,
+                      "duration": 1,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:35.005Z",
+                      "startTime": "2026-11-07T20:24:16.797Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3849,12 +4314,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 27,
+                      "duration": 22,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:41:49.567Z",
+                      "startTime": "2026-11-07T20:23:18.037Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3882,12 +4347,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 0,
+                      "duration": 1,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:35.019Z",
+                      "startTime": "2026-11-07T20:24:16.819Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3926,12 +4391,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 571,
+                      "duration": 474,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:41:49.604Z",
+                      "startTime": "2026-11-07T20:23:18.071Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -3959,12 +4424,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "skipped",
-                      "duration": 0,
+                      "duration": 1,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-07T01:42:35.027Z",
+                      "startTime": "2026-11-07T20:24:16.839Z",
                       "annotations": [
                         {
                           "type": "skip",
@@ -3994,10 +4459,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-07T01:39:52.458Z",
-    "duration": 163667.847,
-    "expected": 80,
-    "skipped": 24,
+    "startTime": "2026-11-07T20:20:42.008Z",
+    "duration": 215750.83899999998,
+    "expected": 100,
+    "skipped": 20,
     "unexpected": 0,
     "flaky": 0
   }

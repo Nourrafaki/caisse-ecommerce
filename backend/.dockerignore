@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+media/
+media-e2e/
+staticfiles/
+sent-emails/
+sent-emails-e2e/
+.coverage
+htmlcov/
+.pytest_cache/
+.env

@@ -58,14 +58,16 @@ test.describe("Panier", () => {
     await expect(page.getByRole("link", { name: "Panier, 1 article" })).toBeVisible();
   });
 
-  test("un prix modifié dans le navigateur n'est qu'indicatif (aucune commande possible)", async ({ page }) => {
+  test("un prix falsifié dans le navigateur est remplacé par le prix serveur au checkout", async ({ page }) => {
     await page.addInitScript((key) => {
       localStorage.setItem(key, JSON.stringify([{ slug: "caisse-tactile-atlas-duo", name: "Caisse", price: "1.00", image: null, quantity: 1 }]));
     }, CART_KEY);
     await page.goto("/panier");
-    await expect(summary(page)).toContainText("51,00 MAD"); // le prix falsifié n'est qu'affiché localement
-    // Le panier est local et indicatif : sans API de commande, rien n'est transmis au serveur.
-    await expect(page.getByRole("button", { name: /Commander/ })).toBeDisabled();
+    await expect(summary(page)).toContainText("51,00 MAD"); // affichage local seulement
+    await page.getByRole("link", { name: "Commander" }).click();
+    const recap = page.getByRole("complementary", { name: "Récapitulatif" });
+    await expect(recap).toContainText("8 900,00 MAD"); // prix réel, calculé par le serveur
+    await expect(recap).not.toContainText("51,00 MAD");
   });
 
   test("barre d'achat fixe (mobile) : apparaît au défilement et ne masque pas le contenu", async ({ page }, testInfo) => {

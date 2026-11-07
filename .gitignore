@@ -35,3 +35,10 @@ frontend/test-results/
 frontend/playwright-report/
 qa-reports/coverage/
 qa-reports/lighthouse/*.json
+
+# E-mails de développement (backend fichiers)
+backend/sent-emails/
+backend/sent-emails-e2e/
+
+# Secrets de production
+.env.production

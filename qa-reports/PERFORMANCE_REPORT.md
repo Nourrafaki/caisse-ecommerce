@@ -1,5 +1,11 @@
 # Rapport de performance — Leader Caisse
 
+> **Mise à jour du 7 novembre 2026 (phase de finalisation)** : **Lighthouse n'a pas été relancé** dans cette phase. Les scores ci-dessous sont ceux de la campagne précédente, et les pages `/commande` et `/commande/confirmation` n'ont pas encore été mesurées.
+>
+> Changements susceptibles d'influencer les mesures :
+> - **Fiches produit** : `proxy.ts` ajoute une requête HEAD vers l'API, avec un cache de 60 s. Le coût attendu est faible, mais il n'est pas mesuré.
+> - **Production** : l'optimiseur d'images Next.js y sera actif (API sur un domaine public), ce qui devrait améliorer le LCP mobile mesuré en local (2,9 à 3,4 s). À mesurer en préproduction.
+
 Lighthouse 13.6 (Chrome sans interface) sur le **build de production** (`next build` + `next start`, pile isolée `localhost:3100`). Les mesures sont locales, sans latence réseau réelle. Les rapports complets sont dans `lighthouse/*.report.html`.
 
 - Mobile : profil Lighthouse par défaut (Moto G Power, réseau 4G lent simulé, processeur ralenti ×4).

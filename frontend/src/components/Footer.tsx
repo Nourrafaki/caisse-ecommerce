@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { CONTACT, NAV_LINKS, SITE_NAME } from "@/lib/site";
+import { CONTACT, NAV_LINKS, SITE_NAME, telHref } from "@/lib/site";
 
 import { Logo } from "./Logo";
 
@@ -40,22 +40,31 @@ export function Footer() {
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Contact</h2>
           <ul className="mt-2 text-sm sm:mt-4 sm:space-y-2">
+            {CONTACT.phone && (
+              <li>
+                <a href={telHref(CONTACT.phone)} className={FOOTER_LINK}>
+                  {CONTACT.phone}
+                </a>
+              </li>
+            )}
+            {CONTACT.email && (
+              <li>
+                <a href={`mailto:${CONTACT.email}`} className={FOOTER_LINK}>
+                  {CONTACT.email}
+                </a>
+              </li>
+            )}
+            {CONTACT.hours && <li className="py-2 sm:py-0">{CONTACT.hours}</li>}
             <li>
-              <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`} className={FOOTER_LINK}>
-                {CONTACT.phone}
-              </a>
+              <Link href="/contact" className={FOOTER_LINK}>
+                Nous contacter
+              </Link>
             </li>
-            <li>
-              <a href={`mailto:${CONTACT.email}`} className={FOOTER_LINK}>
-                {CONTACT.email}
-              </a>
-            </li>
-            <li className="py-2 sm:py-0">{CONTACT.hours}</li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 text-center text-xs text-white/60">
-        © {SITE_NAME} — Prix affichés en dirhams marocains (MAD), TTC. Site de démonstration.
+        © {SITE_NAME} — Prix affichés en dirhams marocains (MAD), TTC. Paiement à la livraison.
       </div>
     </footer>
   );

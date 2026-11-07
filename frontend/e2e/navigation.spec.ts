@@ -81,8 +81,11 @@ test.describe("Navigation", () => {
     for (const label of ["Accueil", "Catalogue", "Demande de devis", "Contact", "Panier"]) {
       await expect(footer.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
-    await expect(footer.locator('a[href^="tel:"]')).toHaveCount(1);
-    await expect(footer.locator('a[href^="mailto:"]')).toHaveCount(1);
+    // Coordonnées configurées (valeurs de test de la pile E2E) : affichées et cliquables.
+    await expect(footer.locator('a[href="tel:+212522000001"]')).toHaveText("+212 5 22 00 00 01");
+    await expect(footer.locator('a[href="mailto:test-e2e@exemple.ma"]')).toBeVisible();
+    await page.goto("/contact");
+    await expect(page.getByText("Adresse de test E2E")).toBeVisible();
   });
 
   test("page 404 pour une URL inexistante", async ({ page }) => {
@@ -98,14 +101,17 @@ test.describe("Navigation", () => {
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
   });
 
-  test("produit inexistant : code HTTP 404 dès la première visite", async ({ page }) => {
-    test.fixme(
-      true,
-      "BUG-008 (P3) : la 1re visite d'une URL produit inconnue est servie en streaming (HTTP 200 + noindex), " +
-        "les suivantes en 404 — comportement « fallback shell » de Next.js 16. Voir qa-reports/BUG_REPORT.md.",
-    );
-    const res = await page.goto(`/produits/inexistant-${Date.now()}`);
-    expect(res?.status()).toBe(404);
+  test("produit inexistant : code HTTP 404 dès la première visite (BUG-008)", async ({ page, request }) => {
+    for (let i = 0; i < 3; i++) {
+      const slug = `inexistant-${Date.now()}-${i}`; // slug jamais visité
+      const res = await page.goto(`/produits/${slug}`);
+      expect(res?.status(), slug).toBe(404);
+      await expect(page).toHaveURL(`/produits/${slug}`); // l'adresse affichée ne change pas
+      await expect(page.getByRole("heading", { name: "Page introuvable" })).toBeVisible();
+    }
+    // Les vraies fiches restent en 200, y compris à la 1re visite.
+    expect((await request.get("/produits/caisse-tactile-atlas-15")).status()).toBe(200);
+    expect((await request.get("/produits/accessoire-de-test-e2e-07")).status()).toBe(200);
   });
 
   test("aucun lien interne cassé sur les pages principales", async ({ page, request }) => {

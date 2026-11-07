@@ -120,8 +120,9 @@ describe("CartView", () => {
     expect(screen.getByText("Votre panier est vide.")).toBeInTheDocument();
   });
 
-  it("n'active pas de bouton Commander sans paiement disponible", () => {
+  it("mène au checkout (paiement à la livraison)", () => {
     renderCart([{ ...CAISSE, quantity: 1 }]);
-    expect(screen.getByRole("button", { name: /Commander/ })).toBeDisabled();
+    expect(screen.getByRole("link", { name: "Commander" })).toHaveAttribute("href", "/commande");
+    expect(screen.getByText("Paiement à la livraison")).toBeInTheDocument();
   });
 });

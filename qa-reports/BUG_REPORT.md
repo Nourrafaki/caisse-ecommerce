@@ -1,102 +1,112 @@
 # Rapport de bugs — Leader Caisse
 
-Campagne QA du 7 novembre 2026. Chaque bug a été **reproduit par un test qui échouait**, puis corrigé, puis le test a été relancé avec succès (sauf BUG-008, partiellement corrigé).
+Mis à jour le 7 novembre 2026, à l'issue de la phase de finalisation (checkout, sécurité, production).
 
-Gravité : **P0** critique (perte de données / sécurité majeure) · **P1** fonctionnalité essentielle compromise · **P2** important mais contournable · **P3** mineur ou visuel.
+Chaque bug a d'abord été **reproduit par un test ou une mesure**, puis corrigé, puis le test a été relancé avec succès.
 
-| ID | Gravité | Problème | Statut | Test de non-régression |
-|---|---|---|---|---|
-| BUG-001 | P1 | Double envoi simultané d'un même panier → 2 commandes, stock décrémenté 2 fois | ✅ Corrigé | `ConcurrencyTests.test_double_submission_of_same_cart_creates_one_order` |
-| BUG-002 | P1 | Un produit non publié (ou d'une catégorie masquée) peut être commandé | ✅ Corrigé | `test_unpublished_product_cannot_be_ordered`, `test_product_in_hidden_category_cannot_be_ordered` |
-| BUG-003 | P2 | Authentification HTTP Basic active sur l'API (devinette de mots de passe sans limitation) | ✅ Corrigé | `test_http_basic_auth_is_disabled`, E2E `security.spec.ts` |
-| BUG-004 | P2 | Site Next.js sans en-têtes de sécurité (clickjacking possible) et `X-Powered-By: Next.js` exposé | ✅ Corrigé | E2E `security.spec.ts` |
-| BUG-005 | P3 | Production : pas de redirection HTTPS ni de HSTS (`check --deploy`) | ✅ Corrigé | `manage.py check --deploy` |
-| BUG-006 | P3 | Deux produits de même nom (ou catégories « Écrans » / « ecrans ») → erreur 500 (slug en double) | ✅ Corrigé | `SlugTests` |
-| BUG-007 | P3 | Contraste insuffisant de l'ancien prix barré (2,7:1, WCAG AA exige 4,5:1) | ✅ Corrigé | E2E `a11y.spec.ts` (axe-core) |
-| BUG-008 | P3 | Produit inexistant : HTTP 200 au lieu de 404 | ⚠️ Partiel | E2E `navigation.spec.ts` (test « fixme ») |
-| BUG-009 | P3 | Libellé de catégorie en 11 px sur les cartes produit mobiles | ✅ Corrigé | E2E `responsive.spec.ts` (textes ≥ 12 px) |
-| BUG-010 | P3 | Catalogue : titres non hiérarchiques (h1 → h3 sans h2) | ✅ Corrigé | Lighthouse accessibilité 99 → 100 |
-| BUG-011 | P3 | Image principale (LCP) de l'accueil sans priorité de chargement | ✅ Corrigé | Lighthouse |
+Gravité : **P0** critique · **P1** fonctionnalité essentielle compromise ou faille de sécurité exploitable · **P2** important mais contournable · **P3** mineur.
 
-**Bilan : 11 bugs détectés, 10 corrigés, 1 corrigé partiellement (BUG-008). Aucun P0.**
+## Synthèse
 
----
+| ID | Gravité | Problème | Statut |
+|---|---|---|---|
+| BUG-001 | P1 | Double envoi simultané d'un panier → 2 commandes | ✅ Corrigé (campagne 1) |
+| BUG-002 | P1 | Produit retiré de la vente commandable | ✅ Corrigé (campagne 1) |
+| BUG-003 | P2 | Authentification HTTP Basic active sur l'API | ✅ Corrigé (campagne 1) |
+| BUG-004 | P2 | En-têtes de sécurité absents sur le site | ✅ Corrigé (campagne 1) |
+| BUG-005 | P3 | HTTPS / HSTS non imposés en production | ✅ Corrigé, puis adapté (voir SECURITY_REPORT) |
+| BUG-006 | P3 | Slugs en double → erreur 500 | ✅ Corrigé (campagne 1) |
+| BUG-007 | P3 | Contraste de l'ancien prix | ✅ Corrigé (campagne 1) |
+| **BUG-008** | P3 | Produit inexistant : HTTP 200 à la 1re visite | ✅ **Corrigé** (partiel en campagne 1, complet maintenant) |
+| BUG-009 | P3 | Libellé de catégorie en 11 px | ✅ Corrigé (campagne 1) |
+| BUG-010 | P3 | Ordre des titres du catalogue | ✅ Corrigé (campagne 1) |
+| BUG-011 | P3 | Priorité de l'image LCP | ✅ Corrigé (campagne 1) |
+| **BUG-012** | **P1** | Limite anti-spam contournable en forgeant `X-Forwarded-For` | ✅ Corrigé |
+| **BUG-013** | **P1** | Admin : statut de commande modifiable librement (aucune règle, stock jamais restauré) | ✅ Corrigé |
+| **BUG-014** | P2 | `package-lock.json` incomplet pour Linux : `npm ci` échoue (Docker, serveur) | ✅ Corrigé |
+| **BUG-015** | P2 | Image non autorisée (tableau de Napoléon) sur le produit « Afficheur client VFD » | ✅ Corrigé |
+| **BUG-016** | P2 | Coordonnées commerciales fictives codées en dur et publiées sur le site | ✅ Corrigé |
 
-## BUG-001 — Commande dupliquée en cas de double envoi (P1)
+**Bilan : 16 bugs détectés, 16 corrigés, 0 restant dans le code.**
 
-- **Problème** : si le client clique deux fois sur « Commander » (ou si deux requêtes arrivent en même temps), deux commandes sont créées à partir du même panier et le stock est décrémenté deux fois.
-- **Cause** : `create_order_from_cart` lisait les articles du panier sans verrou. Les deux transactions voyaient le panier plein avant que la première ne le vide.
-- **Reproduction** : test de concurrence avec 2 threads et 2 connexions PostgreSQL réelles → résultat avant correction : `2 != 1 : [<Order: CMD-68A330AB>, <Order: CMD-784CE78A>]`.
-- **Correction** (`backend/apps/orders/services.py`) : verrou `SELECT … FOR UPDATE` sur le panier en début de transaction. La seconde transaction attend, puis trouve le panier vide (`EmptyCart`).
-- **Vérification** : test passé 5 fois de suite, ainsi que le test « dernier article vendu deux fois » (1 commande, 1 refus `InsufficientStock`, stock final 0).
-- **Impact actuel** : faible, car il n'existe pas encore d'API de commande. Critique dès que le paiement sera branché.
-
-## BUG-002 — Produit retiré de la vente commandable (P1)
-
-- **Problème** : un produit dépublié dans l'admin, ou rangé dans une catégorie masquée, restait commandable s'il était déjà dans un panier.
-- **Cause** : le service de commande ne vérifiait que le stock.
-- **Correction** : contrôle `is_active` du produit **et** de sa catégorie avant toute écriture ; nouvelle exception `ProductUnavailable` ; rien n'est modifié (ni commande, ni stock).
-
-## BUG-003 — HTTP Basic activé sur l'API (P2, sécurité)
-
-- **Cause** : réglage par défaut de Django REST Framework (Session + Basic).
-- **Risque** : un attaquant pouvait tester des couples identifiant/mot de passe via l'API, sans limitation de tentatives.
-- **Correction** (`config/settings.py`) : `DEFAULT_AUTHENTICATION_CLASSES = [SessionAuthentication]`. Aucune fonctionnalité n'utilisait Basic.
-
-## BUG-004 — En-têtes de sécurité absents côté Next.js (P2, sécurité)
-
-- **Constat** : `curl -I http://localhost:3000/` ne renvoyait que `X-Powered-By: Next.js`. L'API Django avait déjà ses protections.
-- **Correction** (`frontend/next.config.ts`) :
-  - en-têtes `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` ;
-  - CSP `frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'` ;
-  - `poweredByHeader: false`.
-- **Limite** : la CSP ne restreint pas encore les scripts (`script-src`). Cela demande des nonces avec Next.js. Voir SECURITY_REPORT.md.
-
-## BUG-005 — HTTPS non imposé en production (P3)
-
-- **Correction** : avec `DEBUG=False`, `SECURE_SSL_REDIRECT` et `SECURE_HSTS_SECONDS` sont activés. Ils restent réglables par `DJANGO_SECURE_SSL_REDIRECT` / `DJANGO_SECURE_HSTS_SECONDS`, documentés dans `.env.example`.
-- **Restent volontairement désactivés** : HSTS « sous-domaines » et « preload » (2 avertissements informatifs). Ces options sont difficiles à annuler : à décider une fois le domaine définitif en HTTPS.
-
-## BUG-006 — Slugs en double → erreur 500 (P3)
-
-- **Cause** : `slugify(name)` sans contrôle d'unicité, alors que le slug est `unique` en base.
-- **Correction** (`apps/catalog/models.py`) : fonction `unique_slug` qui ajoute un suffixe `-2`, `-3`… si nécessaire. Un slug saisi à la main est conservé.
-
-## BUG-007 / BUG-009 / BUG-010 / BUG-011 — Accessibilité et performance (P3)
-
-- **BUG-007** : ancien prix en `ink-400` (#9a9aa2) remplacé par `ink-500` (#6b6b73), contraste 5,3:1.
-- **BUG-009** : libellé de catégorie passé de 11 px à 12 px.
-- **BUG-010** : titre `<h2 class="sr-only">Produits</h2>` ajouté avant la grille.
-- **BUG-011** : `fetchPriority="high"` sur la première photo du diaporama.
-
-## BUG-008 — 404 « mou » pour un produit inexistant (P3, partiellement corrigé)
-
-- **Problème** : `/produits/n-importe-quoi` affichait la page « introuvable », mais avec un code HTTP 200.
-- **Cause** : avec Cache Components (Next.js 16), la page était entièrement rendue en streaming. Une fois le streaming commencé, le code HTTP ne peut plus changer. Next ajoute seulement `noindex`, ce qui est documenté.
-- **Correction appliquée** : vérification de l'existence du produit **avant** tout `<Suspense>` + `generateStaticParams`, comme le recommande la documentation de Next.js.
-- **Résultat mesuré** :
-
-  | Visite | Avant | Après |
-  |---|---|---|
-  | 1re visite d'une URL inconnue | 200 + `noindex` | 200 + `noindex` |
-  | Visites suivantes | 200 + `noindex` | **404** |
-
-- **Pourquoi c'est partiel** : la 1re visite passe par le « fallback shell » de Next.js 16.
-- **Impact** : faible. La page n'est jamais indexée (`noindex`) et le visiteur voit bien « Page introuvable ».
-- **Pour aller plus loin** (décision à prendre) :
-  - un `proxy` Next qui interroge l'API avant le rendu, au prix d'une requête de plus par visite de fiche ;
-  - ou `dynamicParams = false`, mais chaque nouveau produit exigerait alors un nouveau build.
+Restent des actions qui ne relèvent pas du code, toutes de votre ressort : voir PRODUCTION_READINESS.md.
 
 ---
 
-## Défauts constatés hors code (à traiter avant la production)
+## BUG-008 — Vrai 404 pour un produit inexistant (P3) — corrigé
 
-Ce ne sont pas des bugs de code, mais des risques réels :
+- **Avant** : la 1re visite d'une URL produit inconnue renvoyait HTTP 200 + `noindex`, à cause du « fallback shell » de Next.js 16. Les visites suivantes renvoyaient 404.
+- **Correction** (`frontend/src/proxy.ts`) :
+  - avant le rendu, le `proxy` de Next.js vérifie l'existence du produit auprès de l'API (`HEAD /api/products/<slug>/`, résultat gardé 60 s en cache) ;
+  - un slug inconnu est réécrit vers `/produit-introuvable`, une page statique qui appelle `notFound()` hors de tout `<Suspense>`, donc servie en vrai 404 ;
+  - l'URL affichée ne change pas ;
+  - si l'API ne répond pas, la requête continue normalement.
+- **Test** : `navigation.spec.ts`, « produit inexistant : code HTTP 404 dès la première visite ». Il vérifie 3 slugs jamais visités, en desktop et en mobile, et contrôle que les vraies fiches restent en 200. L'ancien test marqué « fixme » est remplacé par ce vrai test.
+- **Coût** : une requête HEAD vers l'API par fiche produit et par minute.
 
-| Gravité | Constat |
-|---|---|
-| **P0** | Compte administrateur `admin` avec un mot de passe faible (créé pour le développement local). À remplacer avant toute mise en ligne. |
-| P1 | Pas de parcours de commande : panier sans API de commande, sans paiement ni confirmation. Le bouton « Commander » est désactivé. |
-| P2 | Coordonnées de contact fictives (téléphone, e-mail, adresse). |
-| P2 | Le produit de démonstration « Afficheur client VFD » a pour photo un tableau de Napoléon (ajouté via l'admin). |
-| P3 | Aucune notification e-mail à la réception d'une demande de devis : il faut consulter l'admin. |
+## BUG-012 — Limitation anti-spam contournable (P1, sécurité) — corrigé
+
+- **Problème** : avec `NUM_PROXIES` non défini, Django REST Framework identifie le client par l'en-tête `X-Forwarded-For`, quelle que soit sa provenance. Un robot pouvait donc envoyer des demandes de devis (et, demain, des commandes) en illimité, en changeant cet en-tête à chaque requête.
+- **Preuve avant correction** : 3 requêtes d'un même client, avec 3 valeurs `X-Forwarded-For` forgées, étaient vues comme **3 identités différentes**. Après correction : **1 seule**, l'IP réelle.
+- **Correction** :
+  - `NUM_PROXIES = 0` ;
+  - nouveau middleware `config/middleware.py` (`TrustedProxyMiddleware`) : l'IP réelle n'est lue dans `X-Forwarded-For` que si la requête vient d'un proxy listé dans `DJANGO_TRUSTED_PROXIES` (en production, le réseau Docker de Nginx) ;
+  - Nginx **remplace** cet en-tête par l'IP qu'il voit, au lieu de le compléter.
+- **Tests** :
+  - `ThrottleTests` : 3 commandes avec de faux en-têtes → `[201, 201, 429]` ;
+  - `TrustedProxyTests` (4 cas) ;
+  - `LoginLockoutTests.test_forged_forwarded_for_does_not_escape_lockout`.
+
+## BUG-013 — Statuts de commande sans contrôle dans l'admin (P1) — corrigé
+
+- **Problème** : `list_editable = ("status",)` permettait de passer n'importe quelle commande à n'importe quel statut depuis la liste (par exemple « Livrée » → « En attente »). Une annulation ne remettait jamais le stock en vente.
+- **Correction** :
+  - transitions définies dans `Order.TRANSITIONS` :
+
+    | Statut | Statuts suivants autorisés |
+    |---|---|
+    | En attente | Confirmée ou Annulée |
+    | Confirmée | En préparation ou Annulée |
+    | En préparation | Expédiée ou Annulée |
+    | Expédiée | Livrée |
+    | Livrée | aucun (final) |
+    | Annulée | aucun (final) |
+
+  - statut en lecture seule dans l'admin, modifiable uniquement par des actions qui appellent `change_order_status` (verrou SQL + historique `OrderEvent`) ;
+  - annulation : stock restauré une seule fois (indicateur `stock_restored`, mouvement « Annulation de commande ») ;
+  - commandes impossibles à créer ou supprimer depuis l'admin.
+- **Tests** :
+  - `StatusWorkflowTests` (cycle complet, transitions interdites, restauration unique, produit supprimé) ;
+  - `OrderAdminTests` (actions, statut non modifiable par formulaire, droits de lecture seule).
+
+## BUG-014 — Fichier de verrouillage npm incomplet pour Linux (P2) — corrigé
+
+- **Découverte** : en construisant l'image Docker du site. `npm ci` échouait avec « Missing: @emnapi/runtime@1.11.3 from lock file ». Le fichier, généré sous Windows, ne listait pas ces dépendances optionnelles propres à Linux.
+- **Correction** : `npm install --package-lock-only` exécuté dans un conteneur `node:24-alpine`. Cela n'a apporté que des **ajouts**, et aucune version existante n'a changé.
+- **Vérification** : image Docker construite avec succès, et `npm ci --dry-run` toujours valide sous Windows.
+
+## BUG-015 — Image non autorisée sur un produit (P2) — corrigé
+
+- **Constat** : le produit « Afficheur client VFD » affichait `wp4170569-napoleon-bonaparte-wallpapers.jpg`, un fond d'écran sans rapport avec le produit et de droits inconnus.
+- **Correction** : l'image du produit pointe de nouveau vers son placeholder neutre d'origine (`afficheur-client-vfd.png`, généré par `seed_demo`).
+- **Aucun fichier supprimé** : l'ancien fichier reste dans `backend/media/products/2026/10/`, comme 2 autres fichiers non utilisés (`WhatsApp_Image_2026-09-07_at_04.44.17.jpeg`, `ajax-document-loader_1.png`). C'est à vous de décider de leur suppression.
+- **Prévention** : les uploads n'acceptent plus que JPG, PNG ou WebP de 5 Mo maximum. Le texte d'aide de l'admin rappelle d'utiliser uniquement des photos dont vous avez les droits.
+
+## BUG-016 — Coordonnées fictives publiées (P2) — corrigé
+
+- **Avant** : téléphone `+212 5 00 00 00 00`, `contact@exemple.ma` et une fausse adresse étaient codés en dur dans `frontend/src/lib/site.ts`, puis affichés dans le pied de page, le menu mobile et la page Contact.
+- **Correction** :
+  - les coordonnées viennent uniquement des variables `NEXT_PUBLIC_SHOP_PHONE`, `_EMAIL`, `_ADDRESS` et `_HOURS` ;
+  - une valeur absente n'est **pas affichée** ;
+  - la page Contact indique alors « Nos coordonnées seront bientôt publiées » ;
+  - le pied de page ne mentionne plus « Site de démonstration ».
+- **Tests** :
+  - `Footer.test.tsx` : aucune coordonnée inventée sans configuration ;
+  - E2E `navigation.spec.ts` : coordonnées de test affichées et cliquables quand elles sont configurées.
+- **⚠️ Action requise** : les vraies coordonnées ne sont pas connues. Voir PRODUCTION_READINESS.md.
+
+---
+
+## Détail des bugs de la campagne 1 (BUG-001 à BUG-011)
+
+Inchangé. Causes et corrections dans l'historique Git (commit `aba2597`). Tous les tests de non-régression correspondants passent toujours.

@@ -98,10 +98,12 @@ class CatalogRobustnessTests(APITestCase):
         self.assertIn("in_stock", item)
         self.assertNotIn("stock", item)
 
-    def test_no_order_or_cart_endpoint_is_exposed(self):
-        for url in ["/api/orders/", "/api/cart/", "/api/users/", "/api/accounts/"]:
+    def test_no_order_or_cart_data_can_be_read(self):
+        for url in ["/api/cart/", "/api/users/", "/api/accounts/", "/api/orders/CMD-00000000/"]:
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 404)
+        # /api/orders/ n'accepte que la création (POST) : aucune liste de commandes.
+        self.assertEqual(self.client.get("/api/orders/").status_code, 405)
 
     def test_write_methods_are_refused(self):
         product = Product.objects.first()

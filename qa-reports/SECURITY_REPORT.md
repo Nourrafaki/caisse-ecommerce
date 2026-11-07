@@ -1,54 +1,56 @@
 # Audit de sécurité — Leader Caisse
 
-Tests **locaux et non destructifs**, uniquement sur l'application du projet. Aucun scan d'un site public ou d'un service tiers. Aucun secret n'apparaît dans ce rapport.
+Mis à jour le 7 novembre 2026. Tous les tests sont **locaux et non destructifs**, menés uniquement sur l'application du projet. Aucun secret n'apparaît dans ce rapport.
 
 ## Synthèse
 
-| Domaine | Résultat | Détail |
+| Domaine | État | Détail |
 |---|---|---|
-| Injection SQL | ✅ Protégé | ORM Django partout, aucune requête brute. Charges `' OR 1=1 --` et `UNION SELECT` testées sur la recherche, les filtres et le formulaire de devis : 200 sans résultat, ou stockées comme du texte. |
-| XSS | ✅ Protégé | React échappe tout. JSON-LD protégé (`<` → `<`). HTML dans un devis échappé dans l'admin. `<img onerror>` dans la recherche affiché comme texte, sans exécution (E2E). |
-| CSRF | ✅ Protégé | Middleware CSRF actif. Un utilisateur connecté qui envoie un devis sans jeton reçoit 403. Le site public envoie ses devis sans cookie (anonyme). |
-| Contrôle d'accès / IDOR | ✅ Protégé | API catalogue en lecture seule. Devis en création seule (lecture, modification et suppression → 401/403/405). Aucune route n'expose de commandes, de paniers ni d'utilisateurs (404). Champs internes non modifiables. |
-| Authentification | ✅ Corrigé | **BUG-003** : HTTP Basic désactivé. Session Django uniquement. Mots de passe hachés (PBKDF2) avec validateurs de robustesse. |
-| Admin Django | ✅ Protégé · ⚠️ 1 risque | Anonyme → connexion. Client → refusé. Employé sans permission → 403. Permission « lecture » sans droit de modification. Stock modifiable uniquement par des mouvements tracés. **Risque P0 : mot de passe `admin` faible** (environnement local). |
-| Cookies | ✅ En production | `SESSION_COOKIE_SECURE` et `CSRF_COOKIE_SECURE` activés quand `DEBUG=False`. `HttpOnly` par défaut sur la session. |
-| HTTPS / HSTS | ✅ Corrigé | **BUG-005** : redirection HTTPS + HSTS 1 an en production. `SECURE_PROXY_SSL_HEADER` prévu pour un reverse proxy. |
-| En-têtes HTTP (site) | ✅ Corrigé | **BUG-004** : `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, CSP partielle, `X-Powered-By` supprimé. |
-| En-têtes HTTP (API) | ✅ Déjà présents | `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: same-origin`, `Cross-Origin-Opener-Policy`. |
-| CORS | ✅ Protégé | Seule l'origine du site est autorisée (testé : origine étrangère → aucun en-tête `Access-Control-Allow-Origin`). |
-| Secrets | ✅ Conforme | `.env` et `frontend/.env.local` ignorés par Git. Seuls les fichiers `.env.example` (valeurs factices) sont versionnés. Les vraies valeurs (clé secrète, mot de passe PostgreSQL) apparaissent **0 fois** dans tout l'historique Git. Aucun motif de clé (AWS, Stripe, clé privée) détecté. |
-| `DEBUG` | ✅ Conforme | `False` par défaut si la variable est absente. Pages d'erreur sans trace ni secret avec `DEBUG=False` (testé). En local, `.env` contient `DEBUG=True`, à passer à `False` en production. |
-| Anti-spam devis | ✅ Protégé | Champ piège, limite de 10 demandes par heure et par IP (testée), message de 3000 caractères maximum, quantité bornée. |
-| Uploads | ⚠️ Partiel | Images envoyées uniquement via l'admin. `ImageField` vérifie avec Pillow que le fichier est une image. **Pas de limite de taille**, à fixer au niveau du serveur web (ex. `client_max_body_size 5m` dans nginx). |
-| Dépendances Python | ✅ 0 vulnérabilité | `pip-audit -r requirements.txt` |
-| Dépendances npm (production) | ✅ 0 vulnérabilité | `npm audit --omit=dev` |
-| Dépendances npm (développement) | ⚠️ 8 modérées | Toutes via `minimatch` (déni de service par motif glob), utilisé seulement par ESLint, **jamais envoyé au navigateur**. Le correctif automatique (`--force`) imposerait un changement de version majeure de `eslint-config-next`, non appliqué sans ton accord. |
+| Comptes administrateurs | ⚠️ **Action requise** | 1 seul compte (`admin`, superutilisateur). Son mot de passe figure dans une liste de mots de passe faibles. Vérifié par `check_password`, sans jamais afficher le mot de passe. **Aucun compte créé, modifié ni supprimé.** |
+| Essais de mots de passe (admin) | ✅ Corrigé | django-axes 8.3 : 5 échecs depuis une IP → blocage 1 h (HTTP 429), même avec le bon mot de passe ensuite. Remise à zéro après un succès. S'y ajoute une limite Nginx de 10 requêtes/minute sur `/admin/login/`. |
+| IP réelle derrière Nginx | ✅ Corrigé (BUG-012) | Faille prouvée : un faux `X-Forwarded-For` contournait la limite anti-spam. Désormais :<br>• l'en-tête n'est lu que depuis les proxys de confiance (`DJANGO_TRUSTED_PROXIES`) ;<br>• Nginx le remplace par l'IP qu'il voit ;<br>• `NUM_PROXIES = 0` pour DRF. |
+| Limitation de débit | ✅ Production | Devis 10/h, commandes 20/h, aperçus 300/h par IP réelle (réglables). Le cache PostgreSQL est partagé entre les workers Gunicorn (`DJANGO_CACHE=db`). Limites Nginx en plus. |
+| Contrôle d'accès commandes (IDOR) | ✅ Protégé | Aucune API ne permet de lire une commande (GET → 405 ou 404). La page de confirmation affiche uniquement la réponse que le navigateur vient de recevoir, gardée dans l'onglet : impossible de consulter la commande d'un autre en devinant un numéro. |
+| Intégrité des prix | ✅ Protégé | Le serveur ignore tout prix, total, frais, statut ou état de paiement envoyé par le navigateur (testé). Prix relus en base sous verrou. |
+| Statuts et paiement | ✅ Corrigé (BUG-013) | Transitions contrôlées, statut non modifiable par formulaire. « Payée » uniquement par une action explicite, après expédition, jamais à la confirmation. |
+| CSRF | ✅ | Les endpoints publics (`/api/orders/`, `/api/quotes/`) n'utilisent ni session ni cookie : ils n'accordent aucun droit implicite, donc aucun CSRF n'est exploitable. Le navigateur les appelle avec `credentials: "omit"`. L'admin garde la protection CSRF de Django. |
+| CORS | ✅ | Seule l'origine du site est autorisée (testé). En production, site et API partagent le même domaine. |
+| Cookies | ✅ | En production : `Secure` pour la session et le CSRF, `HttpOnly` pour la session et le cookie CSRF, `SameSite=Lax`. |
+| HTTPS / HSTS | ✅ | Nginx redirige HTTP → HTTPS et envoie HSTS (aussi sur `/static` et `/media`). Django renvoie aussi HSTS. Voir la note sur W008 ci-dessous. |
+| En-têtes | ✅ | Site : `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, CSP partielle, sans `X-Powered-By`. Médias : `nosniff` + CSP `sandbox`. |
+| Uploads | ✅ Corrigé | JPG, PNG ou WebP uniquement, 5 Mo maximum (validateurs Django). Contenu vérifié par Pillow : un faux PNG est refusé (testé). Nginx limite les requêtes à 10 Mo. |
+| Injection SQL / XSS | ✅ | ORM partout, React échappe le contenu, e-mails HTML échappés par les gabarits Django (testé dans la campagne précédente, toujours au vert). |
+| Secrets | ✅ | `.env` et `.env.production` ignorés par Git. Identifiants SMTP uniquement en variables d'environnement. **0** occurrence des vraies valeurs dans l'historique Git. Aucun motif de clé détecté. Images Docker sans fichier `.env`. |
+| `DEBUG` | ✅ | `False` forcé dans `docker-compose.prod.yml`. Pages d'erreur sans trace (testé). |
+| Conteneurs | ✅ | API et site exécutés par des utilisateurs non-root (vérifié : uid 1000). Seul Nginx est exposé sur Internet. |
+| Dépendances | ✅ / ⚠️ | `pip-audit` : 0 vulnérabilité (django-axes et gunicorn compris). `npm audit --omit=dev` : 0. Outillage de développement : 8 alertes modérées (`minimatch` via ESLint), jamais livrées au navigateur. |
 
-## `python manage.py check --deploy` (avec `DEBUG=False`)
+## `manage.py check --deploy` (production simulée)
 
-- **Avant** : 2 avertissements, W004 (HSTS absent) et W008 (pas de redirection HTTPS).
-- **Après** : 2 avertissements informatifs restants, volontairement non activés pour l'instant :
-  - W005 : `SECURE_HSTS_INCLUDE_SUBDOMAINS` ;
-  - W021 : `SECURE_HSTS_PRELOAD`.
+Exécuté au démarrage de chaque conteneur API (vérifié lors du lancement de l'image) :
 
-  Ces deux options sont difficiles à annuler une fois publiées. Elles peuvent rendre inaccessibles des sous-domaines sans HTTPS. À activer quand le domaine définitif et tous ses sous-domaines seront en HTTPS.
-- Aucun avertissement sur la clé secrète (longueur et caractère aléatoire corrects), sur `ALLOWED_HOSTS`, ni sur les cookies.
-
-## Risques restants avant la production
-
-| Priorité | Risque | Recommandation |
+| Avertissement | Statut | Explication |
 |---|---|---|
-| **P0** | Compte `admin` avec un mot de passe faible | Créer un compte nominatif avec un mot de passe long et unique, supprimer ou changer `admin` |
-| P1 | Pas de limitation des tentatives de connexion à l'admin | Ajouter `django-axes` (verrouillage après N échecs) ou une limite au niveau du reverse proxy ; idéalement une 2FA pour l'admin |
-| P1 | Limitation des devis par IP fragile derrière un reverse proxy (toutes les requêtes semblent venir du proxy) et cache en mémoire par processus | Configurer `NUM_PROXIES`, et utiliser un cache partagé (Redis) avec plusieurs workers |
-| P2 | CSP sans `script-src` | Mettre en place une CSP à nonces via le `proxy` Next.js (documentation « Content Security Policy » de Next 16) |
-| P2 | Pas de limite de taille des uploads | `client_max_body_size` dans nginx, plus `DATA_UPLOAD_MAX_MEMORY_SIZE` |
-| P2 | Images de `/media/` servies par Django seulement en `DEBUG` | En production, servir `/media/` et `/static/` par nginx |
-| P3 | `DEBUG=True` dans le `.env` local | `.env` de production distinct, avec `DJANGO_DEBUG=False` et des `ALLOWED_HOSTS` précis |
-| P3 | Sauvegardes PostgreSQL non configurées | `pg_dump` quotidien chiffré, avec un test de restauration |
+| W005 | Volontaire | HSTS sur les sous-domaines : à activer quand tous les sous-domaines seront en HTTPS |
+| W021 | Volontaire | Préchargement HSTS : difficile à annuler, à décider plus tard |
+| W008 | Volontaire | `SECURE_SSL_REDIRECT=False` en production, parce que **Nginx** impose HTTPS aux visiteurs. Les appels internes (rendu Next.js → API, sondes Docker) passent en HTTP sur le réseau privé et ne doivent pas être redirigés. |
+
+## Recommandations restantes
+
+| Priorité | Recommandation |
+|---|---|
+| **P0** | Changer le mot de passe `admin` (`manage.py changepassword admin`). En production, créer un compte nominatif sur une base neuve. |
+| P1 | Activer la double authentification de l'admin (ex. `django-otp`) une fois en ligne |
+| P2 | CSP complète avec nonces (`script-src`) via le `proxy` Next.js |
+| P2 | Décider du sort des fichiers images non utilisés dans `media/` (dont l'image non autorisée), jamais supprimés automatiquement |
+| P3 | Dépendances de développement : suivre la mise à jour d'`eslint-config-next` qui corrigera `minimatch` |
 
 ## Méthode
 
-- Tests automatisés : `backend/apps/*/test*.py` (contrôle d'accès, CSRF, injections, validation) et `frontend/e2e/security.spec.ts`.
-- Outils : `manage.py check --deploy`, `pip-audit`, `npm audit`, `curl -I` (en-têtes), recherche de secrets dans l'historique Git (`git log --all -p`).
+- **Tests automatisés** :
+  - `apps/accounts/tests.py` (admin, axes, uploads, sonde) ;
+  - `apps/orders/test_checkout.py` (prix, IDOR, CSRF, anti-spam, proxys) ;
+  - `apps/quotes/test_validation.py` ;
+  - `apps/catalog/test_extra.py` ;
+  - `frontend/e2e/security.spec.ts`.
+- **Outils** : `check --deploy`, `pip-audit`, `npm audit`, recherche de secrets (`git log --all -p`), lancement de l'image Docker (`id`, `/api/health/`).

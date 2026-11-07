@@ -56,8 +56,3 @@ test.describe("Demande de devis", () => {
     expect(row.split("\n").pop()).toBe("caisse-tactile-atlas-15|3|supermarket|Marrakech|new");
   });
 });
-
-test.describe("Commande", () => {
-  test.skip(true, "Non implémenté : aucune API de commande ni page de paiement (bouton « Commander » désactivé).");
-  test("passer une commande de test, confirmation, enregistrement et stock", async () => {});
-});

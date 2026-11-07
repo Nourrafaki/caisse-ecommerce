@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from django.core.validators import MinValueValidator
+from django.core.validators import FileExtensionValidator, MinValueValidator
 from django.db import models
 from django.db.models import F, Q
 from django.utils.text import slugify
@@ -114,9 +114,21 @@ class Product(TimeStampedModel):
         return self.stock > 0
 
 
+def validate_image_size(file):
+    from django.conf import settings
+    from django.core.exceptions import ValidationError
+
+    if file.size > settings.MAX_UPLOAD_SIZE:
+        raise ValidationError(f"Image trop lourde : {file.size // 1024} Ko (5 Mo maximum).")
+
+
 class ProductImage(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="images")
-    image = models.ImageField(upload_to="products/%Y/%m/")
+    image = models.ImageField(
+        upload_to="products/%Y/%m/",
+        validators=[FileExtensionValidator(["jpg", "jpeg", "png", "webp"]), validate_image_size],
+        help_text="JPG, PNG ou WebP, 5 Mo maximum. Utilisez uniquement des photos dont vous avez les droits.",
+    )
     alt_text = models.CharField("texte alternatif", max_length=200, blank=True)
     position = models.PositiveIntegerField("ordre", default=0)
 

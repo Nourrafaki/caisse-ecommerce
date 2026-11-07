@@ -2,6 +2,15 @@ import type { NextConfig } from "next";
 
 const apiUrl = new URL(process.env.API_URL ?? "http://127.0.0.1:8000");
 const isLocalApi = ["localhost", "127.0.0.1"].includes(apiUrl.hostname);
+// En production, Django renvoie des URL d'images absolues sur le domaine public (DJANGO_MEDIA_URL).
+const mediaUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000");
+
+const mediaPattern = (url: URL) => ({
+  protocol: url.protocol.replace(":", "") as "http" | "https",
+  hostname: url.hostname,
+  port: url.port,
+  pathname: "/media/**",
+});
 
 // En-têtes de sécurité appliqués à toutes les pages. La CSP reste volontairement
 // limitée aux directives sans risque pour les scripts inline de Next.js.
@@ -31,14 +40,7 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: apiUrl.protocol.replace(":", "") as "http" | "https",
-        hostname: apiUrl.hostname,
-        port: apiUrl.port,
-        pathname: "/media/**",
-      },
-    ],
+    remotePatterns: [mediaPattern(apiUrl), mediaPattern(mediaUrl)],
     // L'optimiseur d'images de Next refuse les adresses locales (protection SSRF) :
     // en local on sert donc les images Django telles quelles.
     unoptimized: isLocalApi,

@@ -33,6 +33,7 @@ export function QuoteForm({ product }: Props) {
     try {
       const res = await fetch(`${API_URL}/api/quotes/`, {
         method: "POST",
+        credentials: "omit", // demande anonyme : aucun cookie envoyé
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ ...payload, product: product?.slug ?? null }),
       });

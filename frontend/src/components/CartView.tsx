@@ -80,9 +80,10 @@ export function CartView() {
             Livraison offerte dès {formatMAD(FREE_SHIPPING_THRESHOLD_CENTS)} d&apos;achat.
           </p>
         )}
-        <button type="button" className="btn btn-primary mt-6 min-h-11 w-full" disabled title="Bientôt disponible">
-          Commander (bientôt disponible)
-        </button>
+        <Link href="/commande" className="btn btn-primary mt-6 min-h-11 w-full">
+          Commander
+        </Link>
+        <p className="mt-2 text-center text-xs text-ink-500">Paiement à la livraison</p>
         <Link href="/devis" className="btn btn-outline mt-3 min-h-11 w-full">
           Demander un devis
         </Link>

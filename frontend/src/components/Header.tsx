@@ -5,7 +5,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { CONTACT, NAV_LINKS, SITE_NAME } from "@/lib/site";
+import { CONTACT, NAV_LINKS, SITE_NAME, telHref } from "@/lib/site";
 import type { CategoryRef } from "@/lib/types";
 import { useModalDialog } from "@/lib/useModalDialog";
 
@@ -177,13 +177,15 @@ export function Header({ categories }: { categories: CategoryRef[] }) {
             <Link href="/devis" onClick={close} className="btn btn-primary w-full py-3 text-base">
               Demander un devis gratuit
             </Link>
-            <a
-              href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
-              className="flex min-h-11 items-center justify-center gap-2 text-sm font-medium text-ink-700"
-            >
-              <Phone className="h-4 w-4" aria-hidden />
-              {CONTACT.phone}
-            </a>
+            {CONTACT.phone && (
+              <a
+                href={telHref(CONTACT.phone)}
+                className="flex min-h-11 items-center justify-center gap-2 text-sm font-medium text-ink-700"
+              >
+                <Phone className="h-4 w-4" aria-hidden />
+                {CONTACT.phone}
+              </a>
+            )}
           </div>
         </div>
       </dialog>

@@ -96,15 +96,27 @@ class QuoteValidationTests(APITestCase):
         self.assertIn(self.client.delete(URL).status_code, (401, 403, 405))
 
 
-class QuoteCsrfTests(APITestCase):
-    def test_logged_in_session_requires_csrf_token(self):
-        """Un utilisateur connecté (cookie de session) ne peut pas être piégé par un formulaire tiers."""
+class QuoteSessionTests(APITestCase):
+    def test_public_endpoint_ignores_session_cookies(self):
+        """Les demandes sont toujours anonymes : un cookie de session (admin connecté sur le même
+        domaine) n'apporte aucun droit, donc ni CSRF à exiger ni erreur 403 pour l'admin."""
         from apps.accounts.models import User
 
         cache.clear()
-        user = User.objects.create_user("u", "u@example.ma", "Motdepasse-Solide-42")
+        user = User.objects.create_superuser("chef", "chef@example.ma", "Motdepasse-Solide-42")
         client = APIClient(enforce_csrf_checks=True)
         client.force_login(user)
-        self.assertEqual(client.post(URL, VALID, format="json").status_code, 403)
-        # Un visiteur anonyme (cas du site public, sans cookie) peut envoyer sa demande.
+        self.assertEqual(client.post(URL, VALID, format="json").status_code, 201)
         self.assertEqual(APIClient(enforce_csrf_checks=True).post(URL, VALID, format="json").status_code, 201)
+
+    def test_quote_notification_email(self):
+        from django.core import mail
+        from django.test import override_settings
+
+        cache.clear()
+        with override_settings(SHOP_NOTIFICATION_EMAILS=["ventes@exemple.ma"]), self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.client.post(URL, VALID, format="json").status_code, 201)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["ventes@exemple.ma"])
+        self.assertIn("Client Test", mail.outbox[0].body)
+        self.assertIn("Besoin d'une caisse tactile.", mail.outbox[0].body)  # apostrophe non échappée

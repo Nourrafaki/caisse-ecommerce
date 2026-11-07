@@ -1,0 +1,15 @@
+{% autoescape off %}Nouvelle commande {{ order.number }} — à confirmer par téléphone.
+
+Client : {{ order.full_name }}{% if order.company_name %} ({{ order.company_name }}){% endif %}
+Téléphone : {{ order.phone }}
+E-mail : {{ order.email }}
+Adresse : {{ order.shipping_line1 }}{% if order.shipping_line2 %}, {{ order.shipping_line2 }}{% endif %}, {% if order.shipping_postal_code %}{{ order.shipping_postal_code }} {% endif %}{{ order.shipping_city }}
+{% if order.note %}Note du client : {{ order.note }}
+{% endif %}
+Articles :
+{% for item in items %}- {{ item.quantity }} × {{ item.product_name }} [{{ item.product_sku }}] = {{ item.line_total }} MAD
+{% endfor %}
+Total : {{ order.total }} MAD (livraison {{ order.shipping_cost }} MAD) — {{ order.get_payment_method_display }}, non payée.
+
+Gérer la commande : administration > Commandes > {{ order.number }}
+{% endautoescape %}

@@ -81,6 +81,9 @@ cd frontend; npm run dev
 | GET     | `/api/products/{slug}/`   | Fiche produit (caractéristiques, images, stock)                     |
 | GET     | `/api/categories/`        | Catégories actives et leur nombre de produits                       |
 | POST    | `/api/quotes/`            | Demande de devis, sans compte (limitée à 10 par heure et par IP, avec champ piège anti-spam) |
+| POST    | `/api/orders/preview/`    | Récapitulatif calculé par le serveur (prix, livraison, total, disponibilité) |
+| POST    | `/api/orders/`            | Commande, paiement à la livraison. Clé `idempotency_key` anti-doublon, prix jamais lus depuis le navigateur |
+| GET     | `/api/health/`            | Sonde de santé (application + base de données) |
 
 ## Tests et qualité
 
@@ -105,6 +108,8 @@ Le rapport QA complet est dans `qa-reports/QA_REPORT.md`.
 - **Utiliser `127.0.0.1` plutôt que `localhost` côté serveur.** Sous Windows, `localhost` tente d'abord IPv6, ce qui bloquait la connexion.
 - **Prix.** Ils sont stockés en `Decimal` et transmis en chaîne (`"6900.00"`) pour ne perdre aucune précision. Une commande copie le nom, le SKU et le prix de chaque produit dans `OrderItem`.
 - **Stock.** Il ne se modifie que par `inventory.services.adjust_stock`, qui verrouille la ligne et journalise chaque mouvement. Si un seul article manque, la création de commande est entièrement annulée.
-- **Panier.** Il est stocké pour l'instant dans le navigateur (localStorage). Le bouton « Commander » sera activé quand l'API de commande sera branchée.
-- **Données de démonstration.** Les produits, marques, prix et coordonnées sont **fictifs** et doivent être remplacés avant la mise en ligne (voir `frontend/src/lib/site.ts`).
+- **Panier et commande.** Le panier est stocké dans le navigateur (localStorage). La commande (`/commande`) est validée par le serveur : il relit les prix, vérifie le stock sous verrou, et la commande reste « non payée » jusqu'à l'encaissement à la livraison. Dans l'admin, les statuts se changent avec les actions de la liste des commandes (Confirmer → Préparer → Expédier → Livrer, ou Annuler, qui remet le stock en vente).
+- **E-mails en développement.** Ils sont écrits dans `backend/sent-emails/` et rien n'est envoyé.
+- **Données de démonstration.** Les produits, marques et prix sont **fictifs** et doivent être remplacés avant la mise en ligne. Les coordonnées affichées viennent des variables `NEXT_PUBLIC_SHOP_*` (`frontend/.env.local`). Sans valeur, rien n'est affiché.
+- **Mise en production.** Voir `DEPLOYMENT.md` et `qa-reports/PRODUCTION_READINESS.md`.
 - **Secrets.** Ils se trouvent uniquement dans `.env` et `frontend/.env.local`, que Git ignore.

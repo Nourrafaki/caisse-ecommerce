@@ -21,12 +21,23 @@ const PAGES = {
   catalogue: "/catalogue",
   produit: "/produits/caisse-tactile-atlas-duo",
   panier: "/panier",
+  commande: "/commande",
+  confirmation: "/commande/confirmation?numero=CMD-RESP0001",
   devis: "/devis",
   contact: "/contact",
 };
 // Captures pleine page conservées pour le rapport (mobile, tablette, desktop).
 const SCREENSHOT_WIDTHS = new Set([375, 768, 1440]);
 const SCREENSHOTS = path.resolve(__dirname, "../../qa-reports/screenshots");
+const LAST_ORDER = {
+  number: "CMD-RESP0001", status: "pending", status_label: "En attente", payment_method: "cod",
+  payment_method_label: "Paiement à la livraison", payment_status: "unpaid", payment_status_label: "Non payée",
+  full_name: "Mohamed Amine El Alaoui Ismaili", email: "adresse.electronique.tres.longue@entreprise-exemple.ma",
+  phone: "+212612345678", shipping_line1: "Résidence Les Jardins, immeuble 12, appartement 34, boulevard Mohammed V",
+  shipping_line2: "", shipping_city: "Casablanca", shipping_postal_code: "20250", created_at: "2026-11-07T10:00:00Z",
+  items: [{ product_name: "Caisse tactile Atlas Duo", product_sku: "DEMO", unit_price: "8900.00", quantity: 2, line_total: "17800.00" }],
+  subtotal: "17800.00", shipping_cost: "0.00", total: "17800.00",
+};
 const CART = [
   { slug: "caisse-tactile-atlas-duo", name: "Caisse tactile Atlas Duo", price: "8900.00", image: null, quantity: 2 },
   { slug: "rouleaux-thermiques-8080-lot-de-50", name: "Rouleaux thermiques 80×80 (lot de 50)", price: "390.00", image: null, quantity: 1 },
@@ -46,7 +57,13 @@ test.describe("Responsive", () => {
         deviceScaleFactor: mobile ? 2 : 1,
         locale: "fr-FR",
       });
-      await context.addInitScript(([key, cart]) => localStorage.setItem(key as string, cart as string), [CART_KEY, JSON.stringify(CART)]);
+      await context.addInitScript(
+        ([key, cart, order]) => {
+          localStorage.setItem(key as string, cart as string);
+          sessionStorage.setItem("leader-caisse-derniere-commande", order as string);
+        },
+        [CART_KEY, JSON.stringify(CART), JSON.stringify(LAST_ORDER)],
+      );
       const page = await context.newPage();
 
       for (const [name, url] of Object.entries(PAGES)) {

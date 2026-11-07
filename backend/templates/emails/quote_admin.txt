@@ -1,0 +1,15 @@
+{% autoescape off %}Nouvelle demande de devis.
+
+Nom : {{ quote.full_name }}{% if quote.company_name %} ({{ quote.company_name }}){% endif %}
+Téléphone : {{ quote.phone }}
+E-mail : {{ quote.email }}
+Ville : {{ quote.city }}
+Activité : {{ quote.get_business_type_display }}
+{% if quote.product %}Produit : {{ quote.product.name }}
+{% endif %}Quantité : {{ quote.quantity }}
+
+Besoin :
+{{ quote.message }}
+
+Traiter la demande : administration > Demandes de devis.
+{% endautoescape %}

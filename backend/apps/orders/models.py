@@ -17,6 +17,7 @@ class Order(models.Model):
     class Status(models.TextChoices):
         PENDING = "pending", "En attente"
         CONFIRMED = "confirmed", "Confirmée"
+        PREPARING = "preparing", "En préparation"
         SHIPPED = "shipped", "Expédiée"
         DELIVERED = "delivered", "Livrée"
         CANCELLED = "cancelled", "Annulée"
@@ -25,16 +26,41 @@ class Order(models.Model):
         CASH_ON_DELIVERY = "cod", "Paiement à la livraison"
         BANK_TRANSFER = "transfer", "Virement bancaire"
 
+    class PaymentStatus(models.TextChoices):
+        UNPAID = "unpaid", "Non payée"
+        PAID = "paid", "Payée"
+
+    # Transitions autorisées : une commande avance étape par étape ; l'annulation
+    # n'est possible qu'avant l'expédition ; livrée et annulée sont des états finaux.
+    TRANSITIONS = {
+        Status.PENDING: {Status.CONFIRMED, Status.CANCELLED},
+        Status.CONFIRMED: {Status.PREPARING, Status.CANCELLED},
+        Status.PREPARING: {Status.SHIPPED, Status.CANCELLED},
+        Status.SHIPPED: {Status.DELIVERED},
+        Status.DELIVERED: set(),
+        Status.CANCELLED: set(),
+    }
+
     number = models.CharField("numéro", max_length=20, unique=True, default=generate_order_number)
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
         related_name="orders",
     )
-    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
+    status = models.CharField("statut", max_length=20, choices=Status.choices, default=Status.PENDING)
     payment_method = models.CharField(
         "paiement", max_length=20, choices=PaymentMethod.choices,
         default=PaymentMethod.CASH_ON_DELIVERY,
     )
+    # Une commande n'est payée que lorsque l'encaissement est constaté (jamais à la confirmation).
+    payment_status = models.CharField(
+        "paiement reçu", max_length=20, choices=PaymentStatus.choices, default=PaymentStatus.UNPAID
+    )
+    paid_at = models.DateTimeField("payée le", null=True, blank=True)
+    # Clé envoyée par le navigateur : un double envoi renvoie la même commande au lieu d'en créer une 2e.
+    idempotency_key = models.UUIDField("clé anti-doublon", null=True, blank=True, unique=True, editable=False)
+    # Vrai une fois le stock remis en vente après annulation : empêche une double restauration.
+    stock_restored = models.BooleanField("stock restauré", default=False)
+    admin_note = models.TextField("note interne", blank=True)
     # Coordonnées et adresse figées au moment de la commande.
     email = models.EmailField()
     full_name = models.CharField("nom complet", max_length=150)
@@ -66,6 +92,28 @@ class Order(models.Model):
 
     def __str__(self):
         return self.number
+
+    def can_transition_to(self, status):
+        return status in self.TRANSITIONS.get(self.status, set())
+
+
+class OrderEvent(models.Model):
+    """Historique des changements de statut et de paiement (qui, quand, quoi)."""
+
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="events")
+    from_status = models.CharField("ancien statut", max_length=20, blank=True)
+    to_status = models.CharField("nouveau statut", max_length=20)
+    message = models.CharField(max_length=255, blank=True)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL)
+    created_at = models.DateTimeField("le", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "événement de commande"
+        verbose_name_plural = "historique"
+        ordering = ["created_at", "id"]
+
+    def __str__(self):
+        return f"{self.order} : {self.from_status or '—'} → {self.to_status}"
 
 
 class OrderItem(models.Model):

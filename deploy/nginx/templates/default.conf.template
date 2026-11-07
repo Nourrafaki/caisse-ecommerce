@@ -1,0 +1,89 @@
+# Nginx — reverse proxy Leader Caisse. ${DOMAIN} est remplacé au démarrage du conteneur.
+
+# Limitation de débit (en plus de celle de Django) : connexions admin et commandes.
+limit_req_zone $binary_remote_addr zone=login:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=orders:10m rate=30r/m;
+
+upstream backend { server backend:8000; }
+upstream frontend { server frontend:3000; }
+
+# HTTP : validation Let's Encrypt puis redirection permanente vers HTTPS.
+server {
+    listen 80;
+    server_name ${DOMAIN} www.${DOMAIN};
+
+    location /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location = /nginx-health { access_log off; return 200 "ok\n"; }
+    location / { return 301 https://${DOMAIN}$request_uri; }
+}
+
+# www → domaine principal.
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name www.${DOMAIN};
+    ssl_certificate /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    return 301 https://${DOMAIN}$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${DOMAIN};
+
+    ssl_certificate /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    server_tokens off;
+
+    # Images produits : 5 Mo maximum côté Django, marge pour le reste du formulaire admin.
+    client_max_body_size 10m;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # En-têtes transmis à Django. X-Forwarded-For est REMPLACÉ (pas complété) par l'IP vue
+    # par Nginx : un visiteur ne peut pas injecter une fausse adresse.
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 60s;
+
+    location = /admin/login/ {
+        limit_req zone=login burst=5 nodelay;
+        proxy_pass http://backend;
+    }
+    location = /api/orders/ {
+        limit_req zone=orders burst=10 nodelay;
+        proxy_pass http://backend;
+    }
+    location /api/ { proxy_pass http://backend; }
+    location /admin/ { proxy_pass http://backend; }
+
+    location /static/ {
+        alias /var/www/static/;
+        expires 30d;
+        # add_header dans un bloc location annule ceux du serveur : HSTS répété ici.
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header Cache-Control "public";
+    }
+    location /media/ {
+        alias /var/www/media/;
+        expires 7d;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header Cache-Control "public";
+        # Les fichiers envoyés ne sont jamais interprétés comme du HTML ou du script.
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox" always;
+    }
+
+    location = /nginx-health { access_log off; return 200 "ok\n"; }
+
+    # Pas de proxy_set_header dans les blocs location : ils annuleraient l'héritage de ceux ci-dessus.
+    location / { proxy_pass http://frontend; }
+}

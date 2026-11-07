@@ -10,6 +10,7 @@ class StockMovement(models.Model):
         SALE = "sale", "Vente"
         RETURN = "return", "Retour client"
         ADJUSTMENT = "adjustment", "Ajustement inventaire"
+        CANCELLATION = "cancellation", "Annulation de commande"
 
     product = models.ForeignKey(
         "catalog.Product", on_delete=models.CASCADE, related_name="stock_movements"

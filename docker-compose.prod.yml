@@ -1,0 +1,120 @@
+# Production Leader Caisse — VPS Ubuntu (2 vCPU / 8 Go).
+# Utilisation : voir DEPLOYMENT.md. Variables : fichier .env.production (jamais dans Git).
+#
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# Seul Nginx est exposé (ports 80/443). PostgreSQL, l'API et Next.js restent sur le réseau interne.
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [internal]
+    logging: *logging
+
+  backend:
+    build: ./backend
+    image: leadercaisse-backend:${APP_VERSION:-latest}
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      DJANGO_DEBUG: "False"
+      DJANGO_CACHE: db
+      DJANGO_TRUSTED_PROXIES: 172.28.0.0/16
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - static_files:/app/staticfiles
+      - media_files:/app/media
+    networks:
+      internal:
+        ipv4_address: 172.28.0.10
+    logging: *logging
+
+  frontend:
+    build: ./frontend
+    image: leadercaisse-frontend:${APP_VERSION:-latest}
+    restart: unless-stopped
+    environment:
+      API_URL: http://backend:8000
+      NEXT_PUBLIC_API_URL: https://${DOMAIN}
+      NEXT_PUBLIC_SITE_URL: https://${DOMAIN}
+      NEXT_PUBLIC_SHOP_PHONE: ${NEXT_PUBLIC_SHOP_PHONE:-}
+      NEXT_PUBLIC_SHOP_EMAIL: ${NEXT_PUBLIC_SHOP_EMAIL:-}
+      NEXT_PUBLIC_SHOP_ADDRESS: ${NEXT_PUBLIC_SHOP_ADDRESS:-}
+      NEXT_PUBLIC_SHOP_HOURS: ${NEXT_PUBLIC_SHOP_HOURS:-}
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [internal]
+    logging: *logging
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx/templates:/etc/nginx/templates:ro
+      - static_files:/var/www/static:ro
+      - media_files:/var/www/media:ro
+      - letsencrypt:/etc/letsencrypt:ro
+      - certbot_www:/var/www/certbot:ro
+    depends_on:
+      frontend:
+        condition: service_healthy
+    # Recharge la configuration toutes les 6 h pour prendre en compte les certificats renouvelés.
+    command: ["/bin/sh", "-c", "while :; do sleep 6h; nginx -s reload; done & exec /docker-entrypoint.sh nginx -g 'daemon off;'"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/nginx-health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [internal]
+    logging: *logging
+
+  certbot:
+    image: certbot/certbot:latest
+    restart: unless-stopped
+    volumes:
+      - letsencrypt:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+    # Renouvellement automatique (Let's Encrypt, gratuit) : vérification toutes les 12 h.
+    entrypoint: ["/bin/sh", "-c", "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"]
+    logging: *logging
+
+volumes:
+  postgres_data:
+  static_files:
+  media_files:
+  letsencrypt:
+  certbot_www:
+
+networks:
+  internal:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
