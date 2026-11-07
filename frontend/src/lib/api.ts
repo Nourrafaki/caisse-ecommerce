@@ -20,6 +20,9 @@ export type ProductQuery = {
   ordering?: string;
   page?: number;
   featured?: boolean;
+  inStock?: boolean;
+  minPrice?: number;
+  maxPrice?: number;
 };
 
 export async function getCategories(): Promise<Category[]> {
@@ -39,6 +42,9 @@ export async function getProducts(query: ProductQuery = {}): Promise<Paginated<P
   if (query.ordering) params.set("ordering", query.ordering);
   if (query.page && query.page > 1) params.set("page", String(query.page));
   if (query.featured) params.set("is_featured", "true");
+  if (query.inStock) params.set("in_stock", "true");
+  if (query.minPrice !== undefined) params.set("min_price", String(query.minPrice));
+  if (query.maxPrice !== undefined) params.set("max_price", String(query.maxPrice));
   const empty = { count: 0, next: null, previous: null, results: [] };
   // Une page hors limites renvoie 404 côté DRF : on l'affiche comme une liste vide.
   return (await apiGet<Paginated<ProductSummary>>(`/api/products/?${params}`)) ?? empty;

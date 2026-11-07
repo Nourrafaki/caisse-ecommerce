@@ -36,6 +36,11 @@ body {
   color: var(--color-ink-900);
 }
 
+html {
+  /* Pas de surbrillance grise au toucher sur mobile ; les états :active/:hover suffisent. */
+  -webkit-tap-highlight-color: transparent;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-primary-600);
   outline-offset: 2px;
@@ -59,8 +64,9 @@ body {
   .btn-ghost-light {
     @apply border border-white/30 text-white hover:bg-white/10;
   }
+  /* 16 px sur mobile : en dessous, iOS zoome automatiquement sur le champ au focus. */
   .field {
-    @apply w-full rounded-lg border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-ink-950 focus:outline-none focus:ring-2 focus:ring-ink-200;
+    @apply w-full rounded-lg border border-ink-200 bg-white px-3.5 py-2.5 text-base text-ink-900 sm:text-sm placeholder:text-ink-400 focus:border-ink-950 focus:outline-none focus:ring-2 focus:ring-ink-200;
   }
   .label {
     @apply mb-1.5 block text-sm font-medium text-ink-700;

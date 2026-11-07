@@ -51,10 +51,10 @@ export function QuoteForm({ product }: Props) {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-success-600/30 bg-white p-10 text-center" role="status">
+      <div className="rounded-2xl border border-success-600/30 bg-white p-6 text-center sm:p-10" role="status">
         <p className="text-xl font-bold text-ink-950">Merci, votre demande a bien été envoyée !</p>
         <p className="mt-3 text-ink-500">Un conseiller vous contactera sous 24 h ouvrées.</p>
-        <Link href="/catalogue" className="btn btn-primary mt-6">
+        <Link href="/catalogue" className="btn btn-primary mt-6 min-h-11">
           Retour au catalogue
         </Link>
       </div>
@@ -73,7 +73,7 @@ export function QuoteForm({ product }: Props) {
   });
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-ink-200 bg-white p-6 sm:p-8" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-ink-200 bg-white p-4 sm:p-8" noValidate>
       {product && (
         <p className="rounded-lg bg-ink-100 px-4 py-3 text-sm text-primary-600">
           Produit concerné : <strong>{product.name}</strong>
@@ -85,7 +85,7 @@ export function QuoteForm({ product }: Props) {
         </p>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <div>
           <label htmlFor="full_name" className="label">Nom complet *</label>
           <input id="full_name" name="full_name" required autoComplete="name" className="field" {...a11y("full_name")} />
@@ -103,7 +103,7 @@ export function QuoteForm({ product }: Props) {
         </div>
         <div>
           <label htmlFor="phone" className="label">Téléphone *</label>
-          <input id="phone" name="phone" type="tel" required autoComplete="tel" placeholder="+212 6 12 34 56 78" className="field" {...a11y("phone")} />
+          <input id="phone" name="phone" type="tel" inputMode="tel" required autoComplete="tel" placeholder="+212 6 12 34 56 78" className="field" {...a11y("phone")} />
           {fieldError("phone")}
         </div>
         <div>
@@ -122,7 +122,7 @@ export function QuoteForm({ product }: Props) {
         </div>
         <div>
           <label htmlFor="quantity" className="label">Nombre de postes / quantité</label>
-          <input id="quantity" name="quantity" type="number" min={1} defaultValue={1} className="field" {...a11y("quantity")} />
+          <input id="quantity" name="quantity" type="number" inputMode="numeric" min={1} defaultValue={1} className="field" {...a11y("quantity")} />
           {fieldError("quantity")}
         </div>
       </div>

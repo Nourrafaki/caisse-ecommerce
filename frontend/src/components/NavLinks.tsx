@@ -11,6 +11,8 @@ type Props = {
   activeClassName: string;
   inactiveClassName: string;
   onNavigate?: () => void;
+  /** Sous-ensemble des liens à afficher (tous par défaut). */
+  links?: readonly (typeof NAV_LINKS)[number][];
 };
 
 /**
@@ -30,10 +32,10 @@ function ActiveLinkList(props: Props) {
   return <LinkList {...props} pathname={usePathname()} />;
 }
 
-function LinkList({ className, activeClassName, inactiveClassName, onNavigate, pathname }: Props & { pathname: string | null }) {
+function LinkList({ className, activeClassName, inactiveClassName, onNavigate, links = NAV_LINKS, pathname }: Props & { pathname: string | null }) {
   const isActive = (href: string) =>
     pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  return NAV_LINKS.map((link) => (
+  return links.map((link) => (
     <Link
       key={link.href}
       href={link.href}

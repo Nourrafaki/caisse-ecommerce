@@ -19,7 +19,7 @@ export default function QuotePage({ searchParams }: PageProps<"/devis">) {
         title="Demande de devis gratuit"
         description="Décrivez votre activité et vos besoins : un conseiller vous répond sous 24 h ouvrées avec une proposition adaptée."
       />
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
         <Suspense fallback={<div className="h-[600px] animate-pulse rounded-2xl bg-ink-100" />}>
           <QuoteFormWithProduct searchParams={searchParams} />
         </Suspense>

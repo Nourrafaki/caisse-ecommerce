@@ -170,7 +170,8 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
           >
             <ChevronRight className="h-6 w-6" aria-hidden />
           </button>
-          <div className="absolute inset-x-0 bottom-5 flex justify-center gap-2">
+          {/* Zone tactile de 44 px autour de chaque point, le point visible reste petit. */}
+          <div className="absolute inset-x-0 bottom-1 flex justify-center">
             {slides.map((slide, i) => (
               <button
                 key={slide.src.src}
@@ -178,8 +179,13 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
                 onClick={() => goTo(i)}
                 aria-label={`Afficher la photo ${i + 1}`}
                 aria-current={i === index}
-                className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-primary-600" : "w-2.5 bg-white/60 hover:bg-white"}`}
-              />
+                className="group flex h-11 min-w-7 items-center justify-center px-1"
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-primary-600" : "w-2.5 bg-white/60 group-hover:bg-white"}`}
+                  aria-hidden
+                />
+              </button>
             ))}
           </div>
         </>

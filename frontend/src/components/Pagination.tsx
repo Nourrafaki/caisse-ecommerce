@@ -18,13 +18,13 @@ export function Pagination({ page, totalPages, params }: Props) {
   };
 
   return (
-    <nav className="mt-10 flex justify-center gap-1" aria-label="Pagination">
+    <nav className="mt-8 flex flex-wrap justify-center gap-1.5 sm:mt-10" aria-label="Pagination">
       {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
         <Link
           key={n}
           href={hrefFor(n)}
           aria-current={n === page ? "page" : undefined}
-          className={`flex h-10 min-w-10 items-center justify-center rounded-lg px-3 text-sm font-medium ${
+          className={`flex h-11 min-w-11 items-center justify-center rounded-lg px-3 text-sm font-medium ${
             n === page ? "bg-ink-950 text-white" : "border border-ink-200 bg-white text-ink-700 hover:border-ink-950"
           }`}
         >

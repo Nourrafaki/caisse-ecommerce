@@ -7,9 +7,11 @@ type Props = {
   count: number;
   search: string;
   sort: string;
+  /** Bouton du panneau de filtres mobile, placé à côté du tri. */
+  filters?: React.ReactNode;
 };
 
-export function CatalogToolbar({ count, search, sort }: Props) {
+export function CatalogToolbar({ count, search, sort, filters }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -27,10 +29,10 @@ export function CatalogToolbar({ count, search, sort }: Props) {
   }
 
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
       <form
         role="search"
-        className="flex w-full max-w-md gap-2"
+        className="flex w-full gap-2 sm:max-w-md"
         onSubmit={(event) => {
           event.preventDefault();
           const value = new FormData(event.currentTarget).get("q");
@@ -44,16 +46,19 @@ export function CatalogToolbar({ count, search, sort }: Props) {
           id="catalog-search"
           name="q"
           type="search"
+          enterKeyHint="search"
           defaultValue={search}
           placeholder="Rechercher : imprimante, scanner…"
-          className="field"
+          className="field min-h-11 sm:min-h-0"
         />
-        <button type="submit" className="btn btn-primary">
+        <button type="submit" className="btn btn-primary min-h-11 shrink-0 px-4 sm:min-h-0 sm:px-5">
           Rechercher
         </button>
       </form>
-      <div className="flex items-center gap-3 text-sm text-ink-500">
-        <span aria-live="polite" className={pending ? "opacity-50" : ""}>
+      <div className="flex items-center gap-2 text-sm text-ink-500 sm:gap-3">
+        {filters}
+        {/* Sous 400 px, le nombre de résultats reste annoncé aux lecteurs d'écran mais n'est pas affiché. */}
+        <span aria-live="polite" className={`sr-only whitespace-nowrap min-[400px]:not-sr-only ${pending ? "opacity-50" : ""}`}>
           {count} produit{count > 1 ? "s" : ""}
         </span>
         <label htmlFor="catalog-sort" className="sr-only">
@@ -63,7 +68,7 @@ export function CatalogToolbar({ count, search, sort }: Props) {
           id="catalog-sort"
           value={sort}
           onChange={(event) => update({ tri: event.target.value })}
-          className="field w-auto py-2"
+          className="field min-h-11 min-w-0 flex-1 py-2 sm:min-h-0 sm:w-auto sm:flex-none"
         >
           <option value="">Pertinence</option>
           <option value="prix-croissant">Prix croissant</option>

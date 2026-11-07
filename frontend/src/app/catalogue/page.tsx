@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import Form from "next/form";
+import { X } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
 import { CatalogToolbar } from "@/components/CatalogToolbar";
+import { MobileFiltersSheet } from "@/components/MobileFiltersSheet";
 import { PageHeader } from "@/components/PageHeader";
 import { Pagination } from "@/components/Pagination";
 import { ProductGrid, ProductGridSkeleton } from "@/components/ProductCard";
 import { getCategories, getProducts, PAGE_SIZE } from "@/lib/api";
+import type { Category } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Catalogue",
@@ -27,6 +31,52 @@ function single(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
+function parsePrice(value: string | undefined) {
+  const n = Number(value);
+  return value && Number.isFinite(n) && n >= 0 ? n : undefined;
+}
+
+type Filters = {
+  category?: string;
+  search?: string;
+  sort: string;
+  page: number;
+  inStock: boolean;
+  minPrice?: number;
+  maxPrice?: number;
+};
+
+function parseFilters(params: Awaited<SearchParams>): Filters {
+  return {
+    category: single(params.categorie),
+    search: single(params.q)?.trim() || undefined,
+    sort: single(params.tri) ?? "",
+    page: Math.max(1, Number(single(params.page)) || 1),
+    inStock: single(params.stock) === "1",
+    minPrice: parsePrice(single(params.prix_min)),
+    maxPrice: parsePrice(single(params.prix_max)),
+  };
+}
+
+/** Paramètres d'URL du catalogue hors pagination : liens de catégorie et pagination les conservent. */
+function filterParams(filters: Filters): Record<string, string | undefined> {
+  return {
+    categorie: filters.category,
+    q: filters.search,
+    tri: filters.sort || undefined,
+    stock: filters.inStock ? "1" : undefined,
+    prix_min: filters.minPrice?.toString(),
+    prix_max: filters.maxPrice?.toString(),
+  };
+}
+
+function catalogueHref(params: Record<string, string | undefined>) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) if (value) query.set(key, value);
+  const qs = query.toString();
+  return qs ? `/catalogue?${qs}` : "/catalogue";
+}
+
 export default function CataloguePage({ searchParams }: PageProps<"/catalogue">) {
   return (
     <>
@@ -34,13 +84,13 @@ export default function CataloguePage({ searchParams }: PageProps<"/catalogue">)
         title="Catalogue"
         description="Tout le matériel d'encaissement pour équiper votre point de vente : caisses, terminaux, imprimantes et accessoires."
       />
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[240px_1fr]">
-        <aside>
+      <div className="mx-auto grid max-w-7xl gap-5 px-4 py-6 sm:px-6 sm:py-10 lg:grid-cols-[240px_1fr] lg:gap-8">
+        <aside className="hidden lg:block">
           <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-ink-100" />}>
-            <CategoryFilter searchParams={searchParams} />
+            <CatalogFilters searchParams={searchParams} />
           </Suspense>
         </aside>
-        <div>
+        <div className="min-w-0">
           <Suspense fallback={<ProductGridSkeleton />}>
             <CatalogResults searchParams={searchParams} />
           </Suspense>
@@ -50,60 +100,162 @@ export default function CataloguePage({ searchParams }: PageProps<"/catalogue">)
   );
 }
 
-async function CategoryFilter({ searchParams }: { searchParams: SearchParams }) {
+/** Ordinateur : filtres dans la colonne latérale. */
+async function CatalogFilters({ searchParams }: { searchParams: SearchParams }) {
   const [categories, params] = await Promise.all([getCategories(), searchParams]);
-  const active = single(params.categorie);
+  return <FilterPanel categories={categories} filters={parseFilters(params)} idPrefix="d" />;
+}
+
+function FilterPanel({ categories, filters, idPrefix }: { categories: Category[]; filters: Filters; idPrefix: string }) {
+  const base = filterParams(filters);
+  const id = (name: string) => `${idPrefix}-${name}`;
   const linkClass = (isActive: boolean) =>
-    `flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors ${
+    `flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors lg:min-h-0 ${
       isActive ? "bg-ink-950 font-semibold text-white" : "text-ink-700 hover:bg-ink-100"
     }`;
 
   return (
-    <nav aria-label="Catégories">
-      <h2 className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-ink-500">Catégories</h2>
-      <ul className="flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
-        <li className="shrink-0">
-          <Link href="/catalogue" className={linkClass(!active)}>
-            Tous les produits
-          </Link>
-        </li>
-        {categories.map((category) => (
-          <li key={category.slug} className="shrink-0">
-            <Link href={`/catalogue?categorie=${category.slug}`} className={linkClass(active === category.slug)}>
-              <span>{category.name}</span>
-              <span className="ml-3 text-xs opacity-70">{category.product_count}</span>
+    <div className="space-y-6">
+      <nav aria-label="Catégories">
+        <h2 className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-ink-500">Catégories</h2>
+        <ul className="flex flex-col gap-1">
+          <li>
+            <Link href={catalogueHref({ ...base, categorie: undefined })} className={linkClass(!filters.category)}>
+              Tous les produits
             </Link>
           </li>
-        ))}
-      </ul>
-    </nav>
+          {categories.map((category) => (
+            <li key={category.slug}>
+              <Link
+                href={catalogueHref({ ...base, categorie: category.slug })}
+                className={linkClass(filters.category === category.slug)}
+                aria-current={filters.category === category.slug ? "true" : undefined}
+              >
+                <span>{category.name}</span>
+                <span className="ml-3 text-xs opacity-70">{category.product_count}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <Form action="/catalogue" className="space-y-4 border-t border-ink-200 px-3 pt-5">
+        {filters.category && <input type="hidden" name="categorie" value={filters.category} />}
+        {filters.search && <input type="hidden" name="q" value={filters.search} />}
+        {filters.sort && <input type="hidden" name="tri" value={filters.sort} />}
+
+        <fieldset>
+          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-500">Prix (MAD)</legend>
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label htmlFor={id("prix-min")} className="sr-only">
+                Prix minimum en MAD
+              </label>
+              <input
+                id={id("prix-min")}
+                name="prix_min"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                step={1}
+                placeholder="Min"
+                defaultValue={filters.minPrice}
+                className="field min-h-11 lg:min-h-0"
+              />
+            </div>
+            <div>
+              <label htmlFor={id("prix-max")} className="sr-only">
+                Prix maximum en MAD
+              </label>
+              <input
+                id={id("prix-max")}
+                name="prix_max"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                step={1}
+                placeholder="Max"
+                defaultValue={filters.maxPrice}
+                className="field min-h-11 lg:min-h-0"
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <label htmlFor={id("stock")} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-ink-700 lg:min-h-0">
+          <input
+            id={id("stock")}
+            name="stock"
+            type="checkbox"
+            value="1"
+            defaultChecked={filters.inStock}
+            className="h-5 w-5 accent-primary-600"
+          />
+          En stock uniquement
+        </label>
+
+        <div className="flex gap-2">
+          <button type="submit" className="btn btn-primary min-h-11 flex-1 lg:min-h-0">
+            Appliquer
+          </button>
+          <Link href="/catalogue" className="btn btn-outline min-h-11 lg:min-h-0">
+            Réinitialiser
+          </Link>
+        </div>
+      </Form>
+    </div>
   );
 }
 
 async function CatalogResults({ searchParams }: { searchParams: SearchParams }) {
-  const params = await searchParams;
-  const category = single(params.categorie);
-  const search = single(params.q)?.trim();
-  const sort = single(params.tri) ?? "";
-  const page = Math.max(1, Number(single(params.page)) || 1);
+  const filters = parseFilters(await searchParams);
+  const { category, search, sort, page, inStock, minPrice, maxPrice } = filters;
 
-  const data = await getProducts({ category, search, ordering: SORT_TO_ORDERING[sort], page });
+  const [data, categories] = await Promise.all([
+    getProducts({ category, search, ordering: SORT_TO_ORDERING[sort], page, inStock, minPrice, maxPrice }),
+    getCategories(),
+  ]);
   const totalPages = Math.max(1, Math.ceil(data.count / PAGE_SIZE));
+  const activeCategory = categories.find((c) => c.slug === category);
+  const hasPrice = minPrice !== undefined || maxPrice !== undefined;
+  const activeCount = (activeCategory ? 1 : 0) + (inStock ? 1 : 0) + (hasPrice ? 1 : 0);
 
   return (
     <>
-      <CatalogToolbar count={data.count} search={search ?? ""} sort={sort} />
+      <CatalogToolbar
+        count={data.count}
+        search={search ?? ""}
+        sort={sort}
+        filters={
+          // Mobile et tablette : panneau de filtres qui monte du bas de l'écran.
+          <MobileFiltersSheet activeCount={activeCount}>
+            <FilterPanel categories={categories} filters={filters} idPrefix="m" />
+          </MobileFiltersSheet>
+        }
+      />
+      {activeCategory && (
+        <div className="-mt-2 mb-4 lg:hidden">
+          <Link
+            href={catalogueHref({ ...filterParams(filters), categorie: undefined })}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ink-950 py-2 pl-4 pr-3 text-sm font-medium text-white"
+            aria-label={`Retirer le filtre ${activeCategory.name}`}
+          >
+            {activeCategory.name}
+            <X className="h-4 w-4" aria-hidden />
+          </Link>
+        </div>
+      )}
       {data.results.length > 0 ? (
         <ProductGrid products={data.results} />
       ) : (
-        <div className="rounded-2xl border border-dashed border-ink-200 bg-white p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-ink-200 bg-white p-8 text-center sm:p-12">
           <p className="font-semibold text-ink-900">Aucun produit ne correspond à votre recherche.</p>
-          <Link href="/catalogue" className="btn btn-outline mt-5">
+          <Link href="/catalogue" className="btn btn-outline mt-5 min-h-11">
             Réinitialiser les filtres
           </Link>
         </div>
       )}
-      <Pagination page={page} totalPages={totalPages} params={{ categorie: category, q: search, tri: sort || undefined }} />
+      <Pagination page={page} totalPages={totalPages} params={filterParams(filters)} />
     </>
   );
 }

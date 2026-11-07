@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 
 import { CartProvider } from "@/components/CartProvider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { getCategories } from "@/lib/api";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 import "./globals.css";
@@ -25,16 +26,28 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "fr_MA", siteName: SITE_NAME },
 };
 
+export const viewport: Viewport = {
+  // Le contenu s'étend sous l'encoche ; les marges de sécurité sont gérées en CSS (env(safe-area-inset-*)).
+  viewportFit: "cover",
+  themeColor: "#ffffff",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <CartProvider>
-          <Header />
+          <SiteHeader />
           <main className="flex-1">{children}</main>
           <Footer />
         </CartProvider>
       </body>
     </html>
   );
+}
+
+/** Le menu mobile liste les catégories : en cas d'API indisponible, il s'affiche sans elles. */
+async function SiteHeader() {
+  const categories = await getCategories().catch(() => []);
+  return <Header categories={categories.map(({ name, slug }) => ({ name, slug }))} />;
 }
