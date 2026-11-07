@@ -72,7 +72,7 @@ class CheckoutApiTests(CatalogMixin, APITestCase):
         res = self.client.post(URL, data, format="json")
         self.assertEqual(res.status_code, 201)
         order = Order.objects.get(number=res.json()["number"])
-        self.assertEqual((order.subtotal, order.shipping_cost, order.total), (Decimal("99.99"), Decimal("50.00"), Decimal("149.99")))
+        self.assertEqual((order.subtotal, order.shipping_cost, order.total), (Decimal("99.99"), Decimal("0.00"), Decimal("99.99")))
         self.assertEqual((order.status, order.payment_status), ("pending", "unpaid"))
 
     def test_duplicate_lines_are_merged(self):
@@ -155,7 +155,8 @@ class CheckoutApiTests(CatalogMixin, APITestCase):
         customer, internal = mail.outbox
         self.assertEqual(customer.to, ["salma@example.ma"])
         self.assertIn(number, customer.subject)
-        self.assertIn("149,99 MAD", customer.body)  # format français
+        self.assertIn("99,99 MAD", customer.body)  # format français
+        self.assertIn("Livraison : offerte", customer.body)
         self.assertIn("à régler en espèces au livreur", customer.body)
         self.assertEqual(customer.alternatives[0][1], "text/html")
         self.assertEqual(internal.to, ["ventes@exemple.ma"])
@@ -196,7 +197,7 @@ class PreviewApiTests(CatalogMixin, APITestCase):
         res = self.client.post(PREVIEW, {"items": [{"product": "papier", "quantity": 3, "price": "0.01"}]}, format="json")
         self.assertEqual(res.status_code, 200)
         body = res.json()
-        self.assertEqual((body["subtotal"], body["shipping_cost"], body["total"]), ("99.99", "50.00", "149.99"))
+        self.assertEqual((body["subtotal"], body["shipping_cost"], body["total"]), ("99.99", "0.00", "99.99"))
         self.assertEqual(body["items"][0]["unit_price"], "33.33")
         self.assertEqual(body["problems"], [])
         self.assertEqual(Order.objects.count(), 0)

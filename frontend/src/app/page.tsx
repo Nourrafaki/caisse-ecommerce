@@ -21,7 +21,7 @@ const HERO_SLIDES: Slide[] = [
 ];
 
 const BENEFITS = [
-  { title: "Livraison partout au Maroc", text: "Expédition rapide vers toutes les villes, offerte dès 2 000 MAD d'achat." },
+  { title: "Livraison gratuite partout au Maroc", text: "Expédition rapide vers toutes les villes, sans frais de livraison quel que soit le montant." },
   { title: "Installation et formation", text: "Mise en service de votre caisse et prise en main par votre équipe." },
   { title: "Garantie et SAV", text: "Matériel garanti et support technique réactif en français et en arabe." },
   { title: "Devis gratuit sous 24 h", text: "Une solution adaptée à votre activité : restaurant, commerce, supérette…" },

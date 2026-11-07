@@ -28,10 +28,10 @@ Ce qui reste bloquant ne relève plus du code. Les 7 actions à mener sont list�
 
 | Suite | Exécutés | Réussis | Échoués | Ignorés |
 |---|---|---|---|---|
-| Backend (pytest) | 131 (+61 sous-tests) | 131 | 0 | 0 |
+| Backend (pytest) | 130 (+65 sous-tests) | 130 | 0 | 0 |
 | Frontend unitaire (Vitest) | 46 | 46 | 0 | 0 |
 | E2E, accessibilité, responsive, sécurité (Playwright) | 120 | 100 | 0 | 20 |
-| **Total** | **297** | **277** | **0** | **20** |
+| **Total** | **296** | **276** | **0** | **20** |
 
 - 0 test instable.
 - Les 20 tests ignorés évitent des doublons entre desktop et mobile (détail dans TEST_COVERAGE.md).
@@ -42,7 +42,7 @@ Ce qui reste bloquant ne relève plus du code. Les 7 actions à mener sont list�
 
 | | Précédente | Actuelle |
 |---|---|---|
-| Tests | 229 | 297 |
+| Tests | 229 | 296 |
 | Tests ignorés | 24 | 20 |
 | Bugs corrigés | 10 / 11 | 16 / 16 |
 

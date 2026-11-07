@@ -18,5 +18,5 @@ export function formatMAD(value: string | number): string {
   return `${whole},${fraction} MAD`;
 }
 
-export const FREE_SHIPPING_THRESHOLD_CENTS = 200_000; // 2 000 MAD, identique au backend
-export const SHIPPING_COST_CENTS = 5_000;
+// Livraison gratuite sur toutes les commandes (identique au backend : compute_shipping).
+export const SHIPPING_COST_CENTS = 0;

@@ -4,10 +4,10 @@ Résultats de la **dernière exécution complète** (7 novembre 2026), sur le co
 
 | Suite | Outil | Exécutés | Réussis | Échoués | Ignorés |
 |---|---|---|---|---|---|
-| Backend | pytest + pytest-django + APIClient, PostgreSQL de test isolé | 131 (+61 sous-tests) | 131 | 0 | 0 |
+| Backend | pytest + pytest-django + APIClient, PostgreSQL de test isolé | 130 (+65 sous-tests) | 130 | 0 | 0 |
 | Frontend unitaire | Vitest 4 + React Testing Library (jsdom) | 46 | 46 | 0 | 0 |
 | Bout en bout | Playwright (Chrome desktop 1280×800 + Pixel 7) + axe-core | 120 | 100 | 0 | 20 |
-| **Total** | | **297** | **277** | **0** | **20** |
+| **Total** | | **296** | **276** | **0** | **20** |
 
 **Vérifications complémentaires, toutes réussies** :
 - ESLint, `tsc --noEmit`, `next build` ;

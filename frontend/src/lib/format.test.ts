@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatMAD, FREE_SHIPPING_THRESHOLD_CENTS, SHIPPING_COST_CENTS, toCents } from "./format";
+import { formatMAD, SHIPPING_COST_CENTS, toCents } from "./format";
 
 describe("toCents", () => {
   it.each([
@@ -38,8 +38,7 @@ describe("formatMAD", () => {
 });
 
 describe("règles de livraison", () => {
-  it("reprend exactement les valeurs du backend (2 000 MAD, 50 MAD)", () => {
-    expect(FREE_SHIPPING_THRESHOLD_CENTS).toBe(200_000);
-    expect(SHIPPING_COST_CENTS).toBe(5_000);
+  it("livraison gratuite, comme côté serveur", () => {
+    expect(SHIPPING_COST_CENTS).toBe(0);
   });
 });

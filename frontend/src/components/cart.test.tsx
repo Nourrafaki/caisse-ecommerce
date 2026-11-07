@@ -89,14 +89,15 @@ describe("CartView", () => {
     expect(screen.getByRole("link", { name: "Voir le catalogue" })).toHaveAttribute("href", "/catalogue");
   });
 
-  it("facture 50 MAD de livraison sous 2 000 MAD", () => {
-    renderCart([{ ...CAISSE, quantity: 1 }]);
+  it("livraison gratuite même pour une petite commande", () => {
+    renderCart([{ ...PAPIER, quantity: 1 }]);
     const summary = screen.getByRole("heading", { name: "Récapitulatif" }).parentElement!;
-    expect(within(summary).getByText("50,00 MAD")).toBeInTheDocument();
-    expect(within(summary).getByText("1 540,00 MAD")).toBeInTheDocument();
+    expect(within(summary).getByText("Offerte")).toBeInTheDocument();
+    expect(within(summary).getAllByText("33,33 MAD")).toHaveLength(2); // sous-total = total
+    expect(within(summary).getByText("Livraison gratuite partout au Maroc.")).toBeInTheDocument();
   });
 
-  it("offre la livraison à partir de 2 000 MAD", () => {
+  it("livraison gratuite pour une grosse commande", () => {
     renderCart([{ ...CAISSE, quantity: 2 }]);
     const summary = screen.getByRole("heading", { name: "Récapitulatif" }).parentElement!;
     expect(within(summary).getByText("Offerte")).toBeInTheDocument();

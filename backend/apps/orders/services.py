@@ -9,8 +9,9 @@ from apps.inventory.services import adjust_stock
 
 from .models import Order, OrderEvent, OrderItem
 
-FREE_SHIPPING_THRESHOLD = Decimal("2000.00")
-SHIPPING_COST = Decimal("50.00")
+# Livraison gratuite sur toutes les commandes. Pour réintroduire des frais,
+# modifier uniquement compute_shipping (le site affiche ce que le serveur calcule).
+SHIPPING_COST = Decimal("0.00")
 
 
 class EmptyCart(Exception):
@@ -30,7 +31,7 @@ class InvalidTransition(Exception):
 
 
 def compute_shipping(subtotal):
-    return Decimal("0.00") if subtotal >= FREE_SHIPPING_THRESHOLD else SHIPPING_COST
+    return SHIPPING_COST
 
 
 @transaction.atomic

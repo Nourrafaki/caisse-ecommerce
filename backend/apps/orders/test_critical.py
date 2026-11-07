@@ -47,19 +47,16 @@ class PricingTests(TestCase):
         product = make_product(self.category, "D1", "33.33", 10)
         order = self.order_for((product, 3))
         self.assertEqual(order.subtotal, Decimal("99.99"))
-        self.assertEqual(order.total, Decimal("149.99"))  # + 50 MAD de livraison
+        self.assertEqual(order.total, Decimal("99.99"))  # livraison gratuite
 
-    def test_free_shipping_exactly_at_threshold(self):
-        product = make_product(self.category, "S1", "2000.00", 5)
-        order = self.order_for((product, 1))
-        self.assertEqual(order.shipping_cost, Decimal("0.00"))
-        self.assertEqual(order.total, Decimal("2000.00"))
-
-    def test_shipping_charged_just_below_threshold(self):
-        product = make_product(self.category, "S2", "1999.99", 5)
-        order = self.order_for((product, 1))
-        self.assertEqual(order.shipping_cost, Decimal("50.00"))
-        self.assertEqual(order.total, Decimal("2049.99"))
+    def test_shipping_is_free_for_any_amount(self):
+        for sku, price in [("S1", "0.50"), ("S2", "1999.99"), ("S3", "2000.00"), ("S4", "45000.00")]:
+            with self.subTest(price=price):
+                cart = Cart.objects.create(session_key=f"free-{sku}")
+                CartItem.objects.create(cart=cart, product=make_product(self.category, sku, price, 5), quantity=1)
+                order = create_order_from_cart(cart, **CUSTOMER)
+                self.assertEqual(order.shipping_cost, Decimal("0.00"))
+                self.assertEqual(order.total, Decimal(price))
 
     def test_line_totals_match_order_subtotal(self):
         a = make_product(self.category, "L1", "1490.00", 5)

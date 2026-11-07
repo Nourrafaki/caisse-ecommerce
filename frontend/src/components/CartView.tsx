@@ -4,7 +4,7 @@ import { Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { formatMAD, FREE_SHIPPING_THRESHOLD_CENTS, SHIPPING_COST_CENTS, toCents } from "@/lib/format";
+import { formatMAD, SHIPPING_COST_CENTS, toCents } from "@/lib/format";
 
 import { QuantityInput } from "./AddToCart";
 import { useCart } from "./CartProvider";
@@ -28,7 +28,7 @@ export function CartView() {
     );
   }
 
-  const shippingCents = subtotalCents >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : SHIPPING_COST_CENTS;
+  const shippingCents = SHIPPING_COST_CENTS;
 
   return (
     <div className="grid gap-5 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
@@ -75,11 +75,7 @@ export function CartView() {
             <dd className="font-bold text-ink-950">{formatMAD(subtotalCents + shippingCents)}</dd>
           </div>
         </dl>
-        {shippingCents > 0 && (
-          <p className="mt-4 text-xs text-ink-500">
-            Livraison offerte dès {formatMAD(FREE_SHIPPING_THRESHOLD_CENTS)} d&apos;achat.
-          </p>
-        )}
+        <p className="mt-4 text-xs text-ink-500">Livraison gratuite partout au Maroc.</p>
         <Link href="/commande" className="btn btn-primary mt-6 min-h-11 w-full">
           Commander
         </Link>

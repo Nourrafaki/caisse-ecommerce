@@ -163,7 +163,8 @@ test.describe("Commande (paiement à la livraison)", () => {
     expect(res.status()).toBe(201);
     const order = await res.json();
     expect(order.subtotal).toBe("105.00");
-    expect(order.total).toBe("155.00");
+    expect(order.shipping_cost).toBe("0.00"); // livraison gratuite
+    expect(order.total).toBe("105.00");
     expect(order.payment_status).toBe("unpaid");
   });
 });

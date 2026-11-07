@@ -24,6 +24,7 @@ La mise en ligne dépend d'éléments que **vous seul** pouvez fournir ou décid
 | Panier (navigateur), quantités, recalcul | ✅ | ✅ unitaire + E2E |
 | **Checkout** : formulaire (prénom, nom, téléphone marocain, e-mail, société, adresse, complément, ville, code postal facultatif, notes) | ✅ | ✅ unitaire + API + E2E desktop/mobile |
 | Récapitulatif **calculé par le serveur** (prix, livraison, total, disponibilité) | ✅ | ✅ API + unitaire + E2E |
+| **Livraison gratuite** sur toutes les commandes (quel que soit le montant) | ✅ | ✅ API + unitaire + E2E |
 | **Paiement à la livraison** : commande « En attente », « Non payée » | ✅ | ✅ API + E2E (vérifié dans PostgreSQL) |
 | Prix et frais envoyés par le navigateur ignorés | ✅ | ✅ API + E2E |
 | Stock vérifié et décrémenté de façon transactionnelle, sans survente (concurrence) | ✅ | ✅ API (threads, PostgreSQL réel) + E2E |
@@ -78,10 +79,10 @@ La mise en ligne dépend d'éléments que **vous seul** pouvez fournir ou décid
 
 | Suite | Exécutés | Réussis | Échoués | Ignorés |
 |---|---|---|---|---|
-| Backend — pytest, PostgreSQL de test isolé | 131 (+61 sous-tests) | 131 | 0 | 0 |
+| Backend — pytest, PostgreSQL de test isolé | 130 (+65 sous-tests) | 130 | 0 | 0 |
 | Frontend — Vitest + Testing Library | 46 | 46 | 0 | 0 |
 | E2E — Playwright (Chrome desktop + mobile), axe-core | 120 | 100 | 0 | 20 |
-| **Total** | **297** | **277** | **0** | **20** |
+| **Total** | **296** | **276** | **0** | **20** |
 
 - **Les 20 tests ignorés** évitent des doublons entre les projets desktop et mobile : 10 tests responsive pilotent eux-mêmes les 10 résolutions, 5 tests serveur sont lancés une seule fois, 4 tests sont propres à un format, 1 exploration de liens est faite une seule fois.
 - **Aucun test désactivé pour masquer un échec.** L'ancien test « commande non implémentée » a été supprimé, car le parcours est maintenant testé dans `checkout.spec.ts`. Le test BUG-008 « fixme » a été remplacé par un vrai test qui passe.

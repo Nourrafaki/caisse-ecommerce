@@ -95,7 +95,7 @@ function ProductDetails({ product }: { product: ProductDetail }) {
 
           <ul className="mt-5 space-y-2 text-sm text-ink-700 sm:mt-6">
             <li>✓ Garantie {product.warranty_months} mois</li>
-            <li>✓ Livraison partout au Maroc</li>
+            <li>✓ Livraison gratuite partout au Maroc</li>
             <li>✓ Installation et formation sur demande</li>
           </ul>
         </div>

@@ -35,16 +35,17 @@ test.describe("Panier", () => {
     await expect(page.getByRole("banner").getByRole("link", { name: "Panier", exact: true })).toBeVisible();
   });
 
-  test("frais de livraison sous 2 000 MAD et total exact", async ({ page }) => {
+  test("livraison gratuite même pour une petite commande, total exact", async ({ page }) => {
     await page.goto(CHEAP);
     const price = (await page.locator("main span.text-3xl").textContent())!; // ex. "390,00 MAD"
     const cents = Number(price.replace(/[^\d,]/g, "").replace(",", ".")) * 100;
     await page.locator("main").getByRole("button", { name: "Ajouter au panier" }).click();
     await page.goto("/panier");
-    await expect(summary(page)).toContainText("50,00 MAD");
-    const total = (cents + 5000) / 100;
+    await expect(summary(page)).toContainText("Offerte");
+    await expect(summary(page)).toContainText("Livraison gratuite partout au Maroc.");
+    const total = cents / 100;
     const formatted = `${total.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, " ")} MAD`;
-    await expect(summary(page).getByText(formatted)).toBeVisible();
+    await expect(summary(page).getByText(formatted)).toHaveCount(2); // sous-total = total TTC
   });
 
   test("le panier persiste après rechargement et entre les pages", async ({ page }) => {
@@ -63,11 +64,11 @@ test.describe("Panier", () => {
       localStorage.setItem(key, JSON.stringify([{ slug: "caisse-tactile-atlas-duo", name: "Caisse", price: "1.00", image: null, quantity: 1 }]));
     }, CART_KEY);
     await page.goto("/panier");
-    await expect(summary(page)).toContainText("51,00 MAD"); // affichage local seulement
+    await expect(summary(page)).toContainText("1,00 MAD"); // affichage local seulement
     await page.getByRole("link", { name: "Commander" }).click();
     const recap = page.getByRole("complementary", { name: "Récapitulatif" });
     await expect(recap).toContainText("8 900,00 MAD"); // prix réel, calculé par le serveur
-    await expect(recap).not.toContainText("51,00 MAD");
+    await expect(recap).not.toContainText(" 1,00 MAD");
   });
 
   test("barre d'achat fixe (mobile) : apparaît au défilement et ne masque pas le contenu", async ({ page }, testInfo) => {

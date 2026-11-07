@@ -37,7 +37,7 @@ class CreateOrderTests(TestCase):
         order = create_order_from_cart(self.cart, **CUSTOMER)
 
         self.assertEqual(order.subtotal, Decimal("3025.50"))
-        self.assertEqual(order.shipping_cost, Decimal("0.00"))  # au-dessus du seuil
+        self.assertEqual(order.shipping_cost, Decimal("0.00"))  # livraison gratuite
         self.assertEqual(order.total, Decimal("3025.50"))
         self.terminal.refresh_from_db()
         self.assertEqual(self.terminal.stock, 3)
@@ -51,11 +51,11 @@ class CreateOrderTests(TestCase):
         self.assertEqual(item.unit_price, Decimal("1500.00"))
         self.assertEqual(item.line_total, Decimal("3000.00"))
 
-    def test_shipping_cost_below_threshold(self):
+    def test_small_order_has_free_shipping(self):
         CartItem.objects.create(cart=self.cart, product=self.paper, quantity=1)
         order = create_order_from_cart(self.cart, **CUSTOMER)
-        self.assertEqual(order.shipping_cost, Decimal("50.00"))
-        self.assertEqual(order.total, Decimal("75.50"))
+        self.assertEqual(order.shipping_cost, Decimal("0.00"))
+        self.assertEqual(order.total, Decimal("25.50"))
 
     def test_insufficient_stock_rolls_back_everything(self):
         CartItem.objects.create(cart=self.cart, product=self.terminal, quantity=1)
