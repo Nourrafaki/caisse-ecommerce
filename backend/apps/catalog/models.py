@@ -6,6 +6,18 @@ from django.db.models import F, Q
 from django.utils.text import slugify
 
 
+def unique_slug(instance, value, fallback):
+    """Slug dérivé de value, suffixé (-2, -3…) s'il est déjà pris par un autre objet."""
+    max_length = instance._meta.get_field("slug").max_length
+    base = (slugify(value) or fallback)[: max_length - 6]
+    others = type(instance).objects.exclude(pk=instance.pk)
+    slug, n = base, 2
+    while others.filter(slug=slug).exists():
+        slug = f"{base}-{n}"
+        n += 1
+    return slug
+
+
 class TimeStampedModel(models.Model):
     created_at = models.DateTimeField("créé le", auto_now_add=True)
     updated_at = models.DateTimeField("modifié le", auto_now=True)
@@ -34,7 +46,7 @@ class Category(TimeStampedModel):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.name)
+            self.slug = unique_slug(self, self.name, "categorie")
         super().save(*args, **kwargs)
 
 
@@ -94,7 +106,7 @@ class Product(TimeStampedModel):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.name)
+            self.slug = unique_slug(self, self.name, "produit")
         super().save(*args, **kwargs)
 
     @property

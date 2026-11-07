@@ -85,9 +85,19 @@ cd frontend; npm run dev
 ## Tests et qualité
 
 ```powershell
-backend\.venv\Scripts\python backend\manage.py test apps   # tests Django (base PostgreSQL de test)
-cd frontend; npm run lint; npm run build                   # le build exige que l'API tourne
+# Backend : pytest (base PostgreSQL de test créée puis supprimée automatiquement)
+cd backend; .venv\Scripts\python -m pytest
+.venv\Scripts\python -m pytest --cov=apps --cov=config      # avec couverture
+
+# Frontend
+cd frontend
+npm run lint; npm run typecheck
+npm test                 # tests unitaires (Vitest)
+npm run test:e2e         # Playwright : démarre seul une pile isolée (base caisse_e2e, ports 8001/3100)
 ```
+
+Avant le premier `test:e2e` : `docker exec caisse-postgres createdb -U caisse caisse_e2e`.
+Le rapport QA complet est dans `qa-reports/QA_REPORT.md`.
 
 ## Points importants
 

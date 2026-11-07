@@ -3,7 +3,23 @@ import type { NextConfig } from "next";
 const apiUrl = new URL(process.env.API_URL ?? "http://127.0.0.1:8000");
 const isLocalApi = ["localhost", "127.0.0.1"].includes(apiUrl.hostname);
 
+// En-têtes de sécurité appliqués à toutes les pages. La CSP reste volontairement
+// limitée aux directives sans risque pour les scripts inline de Next.js.
+const SECURITY_HEADERS = [
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+  },
+  // Dossier de build séparé pour les tests de bout en bout (NEXT_DIST_DIR=.next-e2e).
+  distDir: process.env.NEXT_DIST_DIR ?? ".next",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -133,6 +133,7 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
                 alt={slide.alt}
                 fill
                 preload={i === (count > 1 ? 1 : 0)}
+                fetchPriority={i === (count > 1 ? 1 : 0) ? "high" : "low"}
                 sizes="100vw"
                 draggable={false}
                 className="object-cover"

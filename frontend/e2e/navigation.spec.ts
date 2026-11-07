@@ -1,0 +1,135 @@
+import { expect, test } from "@playwright/test";
+
+import { isMobile, trackPageErrors } from "./helpers";
+
+test.describe("Navigation", () => {
+  test("la page d'accueil se charge sans erreur JavaScript", async ({ page }) => {
+    const errors = trackPageErrors(page);
+    const res = await page.goto("/");
+    expect(res?.status()).toBe(200);
+    await expect(page).toHaveTitle(/Leader Caisse/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("la solution idéale pour gérer votre point de vente");
+    await expect(page.getByRole("link", { name: "Leader Caisse — accueil" })).toBeVisible();
+    await expect(page.locator("footer")).toContainText("Leader Caisse");
+    await expect(page.getByRole("heading", { name: "Produits à la une" })).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expect(errors).toEqual([]);
+  });
+
+  test("menu desktop : chaque lien mène à la bonne page", async ({ page }, testInfo) => {
+    test.skip(isMobile(testInfo), "menu desktop masqué sur mobile");
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Navigation principale" });
+    for (const [label, path, heading] of [
+      ["Catalogue", "/catalogue", "Catalogue"],
+      ["Demande de devis", "/devis", "Demande de devis gratuit"],
+      ["Contact", "/contact", "Contactez-nous"],
+      ["Accueil", "/", "Leader Caisse, la solution idéale"],
+    ]) {
+      await nav.getByRole("link", { name: label }).click();
+      await expect(page).toHaveURL(path);
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(heading);
+      await expect(nav.getByRole("link", { name: label })).toHaveAttribute("aria-current", "page");
+    }
+  });
+
+  test("menu hamburger : ouverture, Échap, clic extérieur, focus et navigation", async ({ page }, testInfo) => {
+    test.skip(!isMobile(testInfo), "menu hamburger réservé au mobile");
+    await page.goto("/contact");
+    const burger = page.getByRole("button", { name: "Ouvrir le menu" });
+    const menu = page.getByRole("dialog", { name: "Menu" });
+
+    await burger.click();
+    await expect(menu).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("hidden");
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(burger).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
+
+    await burger.click();
+    const viewport = page.viewportSize()!;
+    await page.mouse.click(viewport.width - 10, viewport.height / 2); // fond assombri
+    await expect(menu).toBeHidden();
+
+    await burger.click();
+    await menu.getByText("Catégories").click();
+    await menu.getByRole("link", { name: "Terminaux POS" }).click();
+    await expect(page).toHaveURL(/\/catalogue\?categorie=terminaux-pos/);
+    await expect(menu).toBeHidden();
+
+    await burger.click();
+    await menu.getByRole("link", { name: "Demande de devis", exact: true }).click();
+    await expect(page).toHaveURL("/devis");
+  });
+
+  test("la recherche du header mobile mène au catalogue filtré", async ({ page }, testInfo) => {
+    test.skip(!isMobile(testInfo), "barre de recherche du header mobile");
+    await page.goto("/");
+    await page.getByRole("button", { name: "Rechercher un produit" }).click();
+    const field = page.locator("#header-search");
+    await expect(field).toBeFocused();
+    await field.fill("scanner");
+    await field.press("Enter");
+    await expect(page).toHaveURL(/\/catalogue\?q=scanner/);
+    await expect(page.locator("main article:visible")).toHaveCount(2);
+  });
+
+  test("pied de page : liens et coordonnées cliquables", async ({ page }) => {
+    await page.goto("/");
+    const footer = page.locator("footer");
+    for (const label of ["Accueil", "Catalogue", "Demande de devis", "Contact", "Panier"]) {
+      await expect(footer.getByRole("link", { name: label, exact: true })).toBeVisible();
+    }
+    await expect(footer.locator('a[href^="tel:"]')).toHaveCount(1);
+    await expect(footer.locator('a[href^="mailto:"]')).toHaveCount(1);
+  });
+
+  test("page 404 pour une URL inexistante", async ({ page }) => {
+    const res = await page.goto("/page-qui-n-existe-pas");
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: "Page introuvable" })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
+  });
+
+  test("produit inexistant : page introuvable non indexable", async ({ page }) => {
+    await page.goto(`/produits/inexistant-${Date.now()}`);
+    await expect(page.getByRole("heading", { name: "Page introuvable" })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
+  });
+
+  test("produit inexistant : code HTTP 404 dès la première visite", async ({ page }) => {
+    test.fixme(
+      true,
+      "BUG-008 (P3) : la 1re visite d'une URL produit inconnue est servie en streaming (HTTP 200 + noindex), " +
+        "les suivantes en 404 — comportement « fallback shell » de Next.js 16. Voir qa-reports/BUG_REPORT.md.",
+    );
+    const res = await page.goto(`/produits/inexistant-${Date.now()}`);
+    expect(res?.status()).toBe(404);
+  });
+
+  test("aucun lien interne cassé sur les pages principales", async ({ page, request }) => {
+    test.skip(isMobile(test.info()), "exploration faite une fois (desktop)");
+    const seen = new Set<string>();
+    for (const start of ["/", "/catalogue", "/produits/caisse-tactile-atlas-duo", "/contact", "/devis", "/panier"]) {
+      await page.goto(start);
+      const hrefs = await page.locator('a[href^="/"]').evaluateAll((links) => links.map((a) => a.getAttribute("href")!));
+      hrefs.forEach((h) => seen.add(h.split("#")[0]));
+    }
+    expect(seen.size).toBeGreaterThan(15);
+    const broken: string[] = [];
+    for (const href of seen) {
+      const res = await request.get(href);
+      if (res.status() >= 400) broken.push(`${href} → ${res.status()}`);
+    }
+    expect(broken).toEqual([]);
+  });
+
+  test("sitemap et robots.txt sont servis", async ({ request }) => {
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.ok()).toBeTruthy();
+    expect(await sitemap.text()).toContain("/produits/caisse-tactile-atlas-duo");
+    const robots = await request.get("/robots.txt");
+    expect(await robots.text()).toContain("Disallow: /panier");
+  });
+});

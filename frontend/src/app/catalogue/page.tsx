@@ -222,6 +222,7 @@ async function CatalogResults({ searchParams }: { searchParams: SearchParams }) 
 
   return (
     <>
+      <h2 className="sr-only">Produits</h2>
       <CatalogToolbar
         count={data.count}
         search={search ?? ""}

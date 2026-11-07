@@ -56,3 +56,13 @@ export async function getProduct(slug: string): Promise<ProductDetail | null> {
   cacheTag("catalog", `product-${slug}`);
   return apiGet<ProductDetail>(`/api/products/${encodeURIComponent(slug)}/`);
 }
+
+/** Slugs de tous les produits publiés (toutes les pages de l'API). */
+export async function getAllProductSlugs(): Promise<string[]> {
+  const slugs: string[] = [];
+  for (let page = 1; ; page++) {
+    const data = await getProducts({ page });
+    slugs.push(...data.results.map((p) => p.slug));
+    if (!data.next) return slugs;
+  }
+}

@@ -22,7 +22,7 @@ export function ProductCard({ product }: { product: ProductSummary }) {
         sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 360px) 50vw, 100vw"
       />
       <div className="flex flex-1 flex-col gap-1.5 p-3 sm:gap-2 sm:p-5">
-        <p className="truncate text-[11px] font-medium uppercase tracking-wider text-primary-600 sm:text-xs">{product.category.name}</p>
+        <p className="truncate text-xs font-medium uppercase tracking-wider text-primary-600">{product.category.name}</p>
         <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-ink-900 sm:text-base">
           <Link href={`/produits/${product.slug}`} className="after:absolute after:inset-0">
             {product.name}

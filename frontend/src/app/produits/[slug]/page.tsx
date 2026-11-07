@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { AddToCart } from "@/components/AddToCart";
 import { Price } from "@/components/Price";
 import { ProductGallery } from "@/components/ProductGallery";
 import { StockBadge } from "@/components/StockBadge";
 import { StickyBuyBar } from "@/components/StickyBuyBar";
-import { getProduct } from "@/lib/api";
+import { getAllProductSlugs, getProduct } from "@/lib/api";
 import { SITE_URL } from "@/lib/site";
 import type { ProductDetail } from "@/lib/types";
 
@@ -24,18 +23,22 @@ export async function generateMetadata({ params }: PageProps<"/produits/[slug]">
   };
 }
 
-export default function ProductPage({ params }: PageProps<"/produits/[slug]">) {
-  return (
-    <Suspense fallback={<ProductSkeleton />}>
-      <ProductDetails params={params} />
-    </Suspense>
-  );
+export async function generateStaticParams() {
+  return (await getAllProductSlugs()).map((slug) => ({ slug }));
 }
 
-async function ProductDetails({ params }: { params: PageProps<"/produits/[slug]">["params"] }) {
+/**
+ * Vérification d'existence avant tout <Suspense> : un produit inconnu renvoie un vrai
+ * HTTP 404 (après le début du streaming, Next.js ne pourrait plus renvoyer que 200 + noindex).
+ */
+export default async function ProductPage({ params }: PageProps<"/produits/[slug]">) {
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) notFound();
+  return <ProductDetails product={product} />;
+}
+
+function ProductDetails({ product }: { product: ProductDetail }) {
 
   const specs = Object.entries(product.specifications);
   const cartProduct = {
@@ -145,19 +148,5 @@ function ProductJsonLd({ product }: { product: ProductDetail }) {
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
-  );
-}
-
-function ProductSkeleton() {
-  return (
-    <div className="mx-auto grid max-w-7xl animate-pulse gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2" aria-busy="true">
-      <div className="aspect-square rounded-2xl bg-ink-100" />
-      <div className="space-y-4">
-        <div className="h-4 w-1/4 rounded bg-ink-100" />
-        <div className="h-9 w-3/4 rounded bg-ink-100" />
-        <div className="h-5 w-full rounded bg-ink-100" />
-        <div className="h-8 w-1/3 rounded bg-ink-100" />
-      </div>
-    </div>
   );
 }

@@ -27,3 +27,11 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# Tests (artefacts régénérés à chaque exécution)
+backend/media-e2e/
+frontend/.next-e2e/
+frontend/test-results/
+frontend/playwright-report/
+qa-reports/coverage/
+qa-reports/lighthouse/*.json
