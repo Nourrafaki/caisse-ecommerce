@@ -127,8 +127,14 @@ export function SectorsCarousel() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <h2 className="sr-only">Pour chaque activité</h2>
-      <div className="mx-auto flex max-w-7xl items-center gap-2 py-6 sm:px-4 sm:py-8">
+      {/* Sur mobile, un titre visible et une invitation à glisser : les flèches n'y sont pas affichées. */}
+      <div className="mx-auto flex max-w-7xl items-baseline justify-between px-4 pt-5 sm:sr-only">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-ink-950">Pour chaque activité</h2>
+        <p className="text-xs text-ink-500" aria-hidden>
+          Faites glisser →
+        </p>
+      </div>
+      <div className="mx-auto flex max-w-7xl items-center gap-2 pb-6 pt-3 sm:px-4 sm:py-8">
         <ArrowButton label="Activités précédentes" onClick={() => step(-1)}>
           <ChevronLeft className="h-5 w-5" aria-hidden />
         </ArrowButton>

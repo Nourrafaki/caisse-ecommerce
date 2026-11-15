@@ -147,28 +147,28 @@ class CheckoutApiTests(CatalogMixin, APITestCase):
         self.assertIsNone(Order.objects.get().user)  # commande anonyme, jamais rattachée à la session
 
     @override_settings(SHOP_NOTIFICATION_EMAILS=["ventes@exemple.ma"])
-    def test_confirmation_and_admin_emails(self):
+    def test_internal_notification_only_never_customer_email(self):
         with self.captureOnCommitCallbacks(execute=True):
             res = self.client.post(URL, payload(items=[{"product": "papier", "quantity": 3}]), format="json")
         number = res.json()["number"]
-        self.assertEqual(len(mail.outbox), 2)
-        customer, internal = mail.outbox
-        self.assertEqual(customer.to, ["salma@example.ma"])
-        self.assertIn(number, customer.subject)
-        self.assertIn("99,99 MAD", customer.body)  # format français
-        self.assertIn("Livraison : offerte", customer.body)
-        self.assertIn("à régler en espèces au livreur", customer.body)
-        self.assertEqual(customer.alternatives[0][1], "text/html")
+        # Un seul e-mail : la notification à la boutique. Jamais d'e-mail au client (rappel téléphonique).
+        self.assertEqual(len(mail.outbox), 1)
+        internal = mail.outbox[0]
         self.assertEqual(internal.to, ["ventes@exemple.ma"])
+        self.assertNotIn("salma@example.ma", internal.to)
+        self.assertIn(number, internal.subject)
         self.assertIn("+212612345678", internal.body)
 
     @override_settings(SHOP_NOTIFICATION_EMAILS=[])
-    def test_no_internal_email_without_configured_address(self):
+    def test_no_email_at_all_without_configured_address(self):
         with self.captureOnCommitCallbacks(execute=True):
-            self.client.post(URL, payload(), format="json")
-        self.assertEqual([m.to for m in mail.outbox], [["salma@example.ma"]])
+            res = self.client.post(URL, payload(), format="json")
+        self.assertEqual(res.status_code, 201)
+        self.assertEqual(mail.outbox, [])
 
-    @override_settings(EMAIL_BACKEND="apps.orders.test_checkout.FailingBackend")
+    @override_settings(
+        SHOP_NOTIFICATION_EMAILS=["ventes@exemple.ma"], EMAIL_BACKEND="apps.orders.test_checkout.FailingBackend"
+    )
     def test_email_failure_does_not_cancel_order(self):
         with self.assertLogs("apps.orders.notifications", "ERROR"), self.captureOnCommitCallbacks(execute=True):
             res = self.client.post(URL, payload(), format="json")

@@ -1,15 +1,2 @@
-from django.contrib import admin
-
-from .models import Cart, CartItem
-
-
-class CartItemInline(admin.TabularInline):
-    model = CartItem
-    extra = 0
-    autocomplete_fields = ["product"]
-
-
-@admin.register(Cart)
-class CartAdmin(admin.ModelAdmin):
-    list_display = ("id", "user", "session_key", "updated_at")
-    inlines = [CartItemInline]
+# Les paniers sont des objets techniques temporaires (créés puis supprimés au passage de la
+# commande) : ils ne sont pas affichés dans l'administration pour la garder simple.

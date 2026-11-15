@@ -44,7 +44,7 @@ class Order(models.Model):
     number = models.CharField("numéro", max_length=20, unique=True, default=generate_order_number)
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
-        related_name="orders",
+        related_name="orders", verbose_name="compte client",
     )
     status = models.CharField("statut", max_length=20, choices=Status.choices, default=Status.PENDING)
     payment_method = models.CharField(
@@ -77,7 +77,7 @@ class Order(models.Model):
     total = models.DecimalField("total (MAD)", max_digits=12, decimal_places=2, default=Decimal("0.00"))
 
     created_at = models.DateTimeField("passée le", auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    updated_at = models.DateTimeField("modifiée le", auto_now=True)
 
     class Meta:
         verbose_name = "commande"
@@ -104,7 +104,9 @@ class OrderEvent(models.Model):
     from_status = models.CharField("ancien statut", max_length=20, blank=True)
     to_status = models.CharField("nouveau statut", max_length=20)
     message = models.CharField(max_length=255, blank=True)
-    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, verbose_name="par"
+    )
     created_at = models.DateTimeField("le", auto_now_add=True)
 
     class Meta:

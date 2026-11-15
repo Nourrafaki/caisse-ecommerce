@@ -22,7 +22,7 @@ export function ProductGallery({ images, name }: Props) {
   if (images.length <= 1) {
     return (
       <div className="overflow-hidden rounded-2xl border border-ink-200">
-        <ProductImage image={images[0] ?? null} fallbackAlt={name} sizes="(min-width: 1024px) 50vw, 100vw" preload />
+        <ProductImage image={images[0] ?? null} fallbackAlt={name} aspect="aspect-[4/3] sm:aspect-square" fit="object-contain sm:object-cover" sizes="(min-width: 1024px) 50vw, 100vw" preload />
       </div>
     );
   }
@@ -52,7 +52,7 @@ export function ProductGallery({ images, name }: Props) {
               aria-roledescription="photo"
               aria-label={`${i + 1} sur ${images.length}`}
             >
-              <ProductImage image={image} fallbackAlt={name} sizes="(min-width: 1024px) 50vw, 100vw" preload={i === 0} />
+              <ProductImage image={image} fallbackAlt={name} aspect="aspect-[4/3] sm:aspect-square" fit="object-contain sm:object-cover" sizes="(min-width: 1024px) 50vw, 100vw" preload={i === 0} />
             </div>
           ))}
         </div>

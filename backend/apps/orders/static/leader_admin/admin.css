@@ -1,0 +1,162 @@
+/* Habillage de l'administration Leader Caisse : badges, tableau de bord, boutons d'action. */
+
+:root {
+  --lc-ok: #1e7b45; --lc-ok-bg: #e3f4ea;
+  --lc-warn: #8a5300; --lc-warn-bg: #fff1d6;
+  --lc-danger: #a3221b; --lc-danger-bg: #fde4e2;
+  --lc-info: #1b4f8a; --lc-info-bg: #e2edfb;
+  --lc-calm: #4b5563; --lc-calm-bg: #f1f3f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --lc-ok: #7ddca0; --lc-ok-bg: #173826;
+    --lc-warn: #f5c56b; --lc-warn-bg: #3d2c0b;
+    --lc-danger: #ff9a92; --lc-danger-bg: #461a17;
+    --lc-info: #9cc3f5; --lc-info-bg: #172d48;
+    --lc-calm: #c4cad2; --lc-calm-bg: #2a2f36;
+  }
+}
+:root[data-theme="dark"] {
+  --lc-ok: #7ddca0; --lc-ok-bg: #173826;
+  --lc-warn: #f5c56b; --lc-warn-bg: #3d2c0b;
+  --lc-danger: #ff9a92; --lc-danger-bg: #461a17;
+  --lc-info: #9cc3f5; --lc-info-bg: #172d48;
+  --lc-calm: #c4cad2; --lc-calm-bg: #2a2f36;
+}
+
+/* Badges de stock et de statut */
+.lc-badge, .lc-status {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.lc-badge--ok, .lc-status--delivered, .lc-status--paid { color: var(--lc-ok); background: var(--lc-ok-bg); }
+.lc-badge--low, .lc-status--pending, .lc-status--unpaid { color: var(--lc-warn); background: var(--lc-warn-bg); }
+.lc-badge--out, .lc-status--cancelled { color: var(--lc-danger); background: var(--lc-danger-bg); }
+.lc-status--confirmed, .lc-status--preparing, .lc-status--shipped { color: var(--lc-info); background: var(--lc-info-bg); }
+
+.lc-link { margin-left: 6px; font-weight: 600; }
+.lc-muted { color: var(--body-quiet-color); }
+.lc-qty--in { color: var(--lc-ok); font-weight: 600; }
+.lc-qty--out { color: var(--lc-danger); font-weight: 600; }
+
+/* Miniature dans la liste des produits */
+.lc-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; display: block; }
+.lc-thumb--empty {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--darkened-bg); color: var(--body-quiet-color);
+}
+
+/* Historique du stock */
+.lc-history { margin: 8px 0; width: 100%; max-width: 760px; }
+.lc-history th, .lc-history td { padding: 6px 10px; }
+a.button.lc-button, .lc-button { background: var(--default-button-bg); color: var(--button-fg); margin-left: 8px; }
+.lc-stock { max-width: 820px; }
+.lc-stock__current { font-size: 15px; margin: 0 0 16px; }
+.lc-stock ul { list-style: none; padding: 0; margin: 0; }
+.lc-stock ul li { list-style: none; margin: 4px 0; }
+.lc-stock input[type="number"] { width: 8em; }
+
+/* Boutons d'étape sur la fiche commande */
+.lc-inline-form { display: inline; margin: 0; }
+.object-tools .lc-tool {
+  display: block; border: 0; cursor: pointer; font: inherit; font-size: 11px; font-weight: 400;
+  text-transform: uppercase; letter-spacing: .5px; padding: 3px 12px; border-radius: 15px;
+  color: #fff; background: var(--lc-info);
+}
+.object-tools .lc-tool--ok { background: var(--lc-ok); }
+.object-tools .lc-tool--danger { background: var(--lc-danger); }
+.object-tools .lc-tool:hover { filter: brightness(1.1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .object-tools .lc-tool { color: #111; }
+}
+:root[data-theme="dark"] .object-tools .lc-tool { color: #111; }
+
+/* Tableau de bord de l'accueil */
+.lc-dashboard { margin-bottom: 24px; }
+.lc-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.lc-quick .button { margin: 0; }
+.lc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.lc-card {
+  display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 8px;
+  border: 1px solid var(--hairline-color); background: var(--lc-calm-bg); color: var(--lc-calm);
+  text-decoration: none;
+}
+a.lc-card:hover { text-decoration: none; filter: brightness(0.97); }
+.lc-card__value { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.lc-card__label { font-weight: 600; }
+.lc-card__hint { font-size: 12px; opacity: .85; }
+a.lc-card--warn, a.lc-card--warn:link, a.lc-card--warn:visited { background: var(--lc-warn-bg); color: var(--lc-warn); }
+a.lc-card--danger, a.lc-card--danger:link, a.lc-card--danger:visited { background: var(--lc-danger-bg); color: var(--lc-danger); }
+a.lc-card--info, a.lc-card--info:link, a.lc-card--info:visited { background: var(--lc-info-bg); color: var(--lc-info); }
+a.lc-card--calm, a.lc-card--calm:link, a.lc-card--calm:visited { color: var(--lc-calm); }
+.lc-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.lc-panel table { width: 100%; }
+.lc-panel td { vertical-align: middle; }
+.lc-empty { padding: 10px; color: var(--body-quiet-color); }
+
+/* Liste des produits : colonnes compactes pour que l'état du stock reste visible. */
+#result_list .field-price input { width: 7em; }
+#result_list .field-stock_status { white-space: nowrap; }
+#result_list .field-name { min-width: 140px; }
+
+/* ------------------------------------------------------------------
+   Identité Leader Caisse (rouge et noir du logo), en clair et en sombre.
+   ------------------------------------------------------------------ */
+:root,
+:root[data-theme="light"] {
+  --primary: #d40006;
+  --secondary: #a80005;
+  --accent: #ffffff;
+  --primary-fg: #ffffff;
+  --header-bg: #0a0a0a;
+  --header-color: #e2e2e6;
+  --header-branding-color: #ffffff;
+  --header-link-color: #ffffff;
+  --breadcrumbs-bg: #a80005;
+  --breadcrumbs-fg: #ffdfe0;
+  --breadcrumbs-link-fg: #ffffff;
+  --link-fg: #a80005;
+  --link-hover-color: #d40006;
+  --link-selected-fg: #d40006;
+  --button-bg: #18181b;
+  --button-hover-bg: #3a3a40;
+  --default-button-bg: #d40006;
+  --default-button-hover-bg: #a80005;
+  --object-tools-bg: #18181b;
+  --object-tools-hover-bg: #d40006;
+  --selected-row: #fff1f1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #a80005;
+    --secondary: #7a0004;
+    --header-bg: #000000;
+    --breadcrumbs-bg: #2a0002;
+    --link-fg: #ff8a8a;
+    --link-hover-color: #ffb3b3;
+    --link-selected-fg: #ff8a8a;
+    --selected-row: #3a0d0f;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #a80005;
+  --secondary: #7a0004;
+  --header-bg: #000000;
+  --breadcrumbs-bg: #2a0002;
+  --link-fg: #ff8a8a;
+  --link-hover-color: #ffb3b3;
+  --link-selected-fg: #ff8a8a;
+  --selected-row: #3a0d0f;
+}
+
+#header { border-bottom: 4px solid #d40006; }
+.lc-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+.lc-brand img { display: block; }
+#site-name a.lc-brand:link, #site-name a.lc-brand:visited { color: var(--header-branding-color); }
+
+/* Boutons et cartes plus affirmés */
+.button, input[type="submit"], input[type="button"], .submit-row input, a.button { border-radius: 8px; font-weight: 600; }
+.lc-card { border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease; }
+a.lc-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgb(0 0 0 / .08); filter: none; }
+.lc-card__value { font-size: 30px; }
+.lc-quick .button { padding: 10px 16px; }

@@ -1,0 +1,71 @@
+<section class="lc-dashboard" aria-label="Tableau de bord">
+  <div class="lc-quick">
+    {% if can_add_product %}<a class="button lc-button" href="{% url 'admin:catalog_product_add' %}">+ Ajouter un produit</a>{% endif %}
+    {% if can_orders %}<a class="button" href="{% url 'admin:orders_order_changelist' %}">Toutes les commandes</a>{% endif %}
+    {% if can_products %}<a class="button" href="{% url 'admin:catalog_product_changelist' %}">Produits et stock</a>{% endif %}
+    {% if site_url %}<a class="button" href="{{ site_url }}" target="_blank" rel="noopener">Voir le site</a>{% endif %}
+  </div>
+
+  {% if cards %}
+  <div class="lc-cards">
+    {% for card in cards %}
+    <a class="lc-card lc-card--{{ card.tone }}" href="{{ card.url }}">
+      <span class="lc-card__value">{{ card.value }}</span>
+      <span class="lc-card__label">{{ card.label }}</span>
+      <span class="lc-card__hint">{{ card.hint }}</span>
+    </a>
+    {% endfor %}
+    {% if revenue is not None %}
+    <div class="lc-card lc-card--calm">
+      <span class="lc-card__value">{{ revenue|floatformat:2 }} MAD</span>
+      <span class="lc-card__label">Encaissé ce mois-ci</span>
+      <span class="lc-card__hint">Commandes marquées payées</span>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="lc-panels">
+    {% if can_products %}
+    <div class="module lc-panel">
+      <h2>À réapprovisionner</h2>
+      {% if to_restock %}
+      <table>
+        <tbody>
+        {% for p in to_restock %}
+          <tr>
+            <td><a href="{% url 'admin:catalog_product_change' p.pk %}">{{ p.name }}</a></td>
+            <td><span class="lc-badge lc-badge--{{ p.stock_level }}">{% if p.stock %}{{ p.stock }} en stock{% else %}Rupture{% endif %}</span></td>
+            <td>{% if can_change_product %}<a class="lc-link" href="{% url 'admin:catalog_product_stock' p.pk %}">Ajuster</a>{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="lc-empty">Tous les produits sont au-dessus de leur seuil d'alerte.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if can_orders %}
+    <div class="module lc-panel">
+      <h2>Dernières commandes</h2>
+      {% if recent_orders %}
+      <table>
+        <tbody>
+        {% for o in recent_orders %}
+          <tr>
+            <td><a href="{% url 'admin:orders_order_change' o.pk %}">{{ o.number }}</a><br><span class="lc-muted">{{ o.full_name }} · {{ o.shipping_city }}</span></td>
+            <td>{{ o.total|floatformat:2 }} MAD</td>
+            <td><span class="lc-status lc-status--{{ o.status }}">{{ o.get_status_display }}</span></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="lc-empty">Aucune commande pour l'instant.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>

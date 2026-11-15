@@ -15,6 +15,9 @@ const BUSINESS_TYPES = [
 ] as const;
 
 type FieldErrors = Record<string, string[]>;
+
+/** Ordre d'affichage des champs, pour trouver la première erreur. */
+const FIELD_ORDER = ["full_name", "company_name", "email", "phone", "city", "business_type", "quantity", "message"];
 type Status = "idle" | "sending" | "success" | "error";
 
 type Props = {
@@ -41,13 +44,23 @@ export function QuoteForm({ product }: Props) {
         setStatus("success");
         return;
       }
-      if (res.status === 400) setErrors(await res.json());
-      else if (res.status === 429) setErrors({ form: ["Trop de demandes envoyées. Réessayez plus tard."] });
+      if (res.status === 400) {
+        const found: FieldErrors = await res.json();
+        setErrors(found);
+        focusFirstError(found);
+      } else if (res.status === 429) setErrors({ form: ["Trop de demandes envoyées. Réessayez plus tard."] });
       else setErrors({ form: [`Erreur serveur (${res.status}). Réessayez dans un instant.`] });
     } catch {
       setErrors({ form: ["Impossible de joindre le serveur. Vérifiez votre connexion."] });
     }
     setStatus("error");
+  }
+
+  /** Sur mobile, le bouton d'envoi est en bas : on ramène le visiteur sur le premier champ en erreur. */
+  function focusFirstError(found: FieldErrors) {
+    const first = FIELD_ORDER.find((name) => found[name]);
+    if (!first) return;
+    requestAnimationFrame(() => document.getElementById(first)?.focus());
   }
 
   if (status === "success") {
@@ -153,7 +166,11 @@ export function QuoteForm({ product }: Props) {
         {status === "sending" ? "Envoi en cours…" : "Envoyer ma demande"}
       </button>
       <p className="text-xs text-ink-500">
-        Vos informations servent uniquement à traiter votre demande de devis.
+        Vos informations servent uniquement à traiter votre demande de devis (loi n° 09-08). En savoir plus :{" "}
+        <Link href="/confidentialite" className="font-semibold underline underline-offset-2 hover:text-primary-600">
+          confidentialité
+        </Link>
+        .
       </p>
     </form>
   );

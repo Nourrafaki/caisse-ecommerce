@@ -8,6 +8,7 @@ from .health import health
 admin.site.site_header = "Leader Caisse — Administration"
 admin.site.site_title = "Leader Caisse"
 admin.site.index_title = "Gestion de la boutique"
+admin.site.site_url = settings.SITE_URL  # « Voir le site » ouvre la boutique (Next.js), pas l'API
 
 urlpatterns = [
     path("admin/", admin.site.urls),

@@ -75,6 +75,12 @@ class Product(TimeStampedModel):
         "ancien prix (MAD)", max_digits=10, decimal_places=2, null=True, blank=True
     )
     stock = models.PositiveIntegerField(default=0)
+    low_stock_threshold = models.PositiveIntegerField(
+        "seuil d'alerte",
+        default=3,
+        help_text="Quand le stock descend à ce niveau, le produit passe en « Stock faible » "
+        "et une alerte e-mail est envoyée à la boutique.",
+    )
     specifications = models.JSONField(
         "caractéristiques techniques",
         default=dict,
@@ -107,17 +113,33 @@ class Product(TimeStampedModel):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = unique_slug(self, self.name, "produit")
+        # Champ vidé dans l'admin : le formulaire envoie None, la base exige un objet.
+        if self.specifications is None:
+            self.specifications = {}
         super().save(*args, **kwargs)
 
     @property
     def in_stock(self):
         return self.stock > 0
 
+    @property
+    def stock_level(self):
+        """« out » (rupture), « low » (à réapprovisionner) ou « ok »."""
+        if self.stock == 0:
+            return "out"
+        if self.stock <= self.low_stock_threshold:
+            return "low"
+        return "ok"
+
 
 def validate_image_size(file):
     from django.conf import settings
     from django.core.exceptions import ValidationError
 
+    # Seule une nouvelle image est contrôlée : relire la taille d'une image déjà enregistrée
+    # échouerait si son fichier a disparu du disque, et bloquerait l'enregistrement du produit.
+    if getattr(file, "_committed", False):
+        return
     if file.size > settings.MAX_UPLOAD_SIZE:
         raise ValidationError(f"Image trop lourde : {file.size // 1024} Ko (5 Mo maximum).")
 

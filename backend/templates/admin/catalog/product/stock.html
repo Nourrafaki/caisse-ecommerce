@@ -1,0 +1,60 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Accueil</a>
+  &rsaquo; <a href="{% url 'admin:catalog_product_changelist' %}">Produits</a>
+  &rsaquo; <a href="{% url 'admin:catalog_product_change' original.pk %}">{{ original.name }}</a>
+  &rsaquo; Ajuster le stock
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main" class="lc-stock">
+  <p class="lc-stock__current">Stock actuel : {{ badge }} <span class="lc-muted">(seuil d'alerte : {{ original.low_stock_threshold }})</span></p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<p class="errornote">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+    <fieldset class="module aligned">
+      {% for field in form %}
+      <div class="form-row{% if field.errors %} errors{% endif %}">
+        {{ field.errors }}
+        <div class="flex-container">
+          <label class="required" for="{{ field.id_for_label }}">{{ field.label }} :</label>
+          {{ field }}
+        </div>
+        {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </fieldset>
+    <div class="submit-row">
+      <input type="submit" class="default" value="Enregistrer">
+      <input type="submit" name="_continue" value="Enregistrer et faire une autre opération">
+      <a href="{% url 'admin:catalog_product_changelist' %}" class="closelink">Annuler</a>
+    </div>
+  </form>
+
+  <h2>Derniers mouvements</h2>
+  {% if movements %}
+  <table class="lc-history">
+    <thead><tr><th>Date</th><th>Motif</th><th>Variation</th><th>Stock après</th><th>Référence</th><th>Par</th></tr></thead>
+    <tbody>
+    {% for m in movements %}
+      <tr>
+        <td>{{ m.created_at|date:"d/m/Y H:i" }}</td>
+        <td>{{ m.get_reason_display }}</td>
+        <td class="lc-qty lc-qty--{% if m.quantity > 0 %}in{% else %}out{% endif %}">{% if m.quantity > 0 %}+{% endif %}{{ m.quantity }}</td>
+        <td>{{ m.stock_after }}</td>
+        <td>{{ m.reference|default:"—" }}</td>
+        <td>{{ m.created_by|default:"Site (commande)" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="lc-muted">Aucun mouvement pour l'instant.</p>
+  {% endif %}
+</div>
+{% endblock %}

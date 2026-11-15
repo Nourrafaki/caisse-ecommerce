@@ -7,12 +7,16 @@ type Props = {
   fallbackAlt: string;
   sizes: string;
   preload?: boolean;
+  /** Format du cadre (classes Tailwind) ; carré par défaut. */
+  aspect?: string;
+  /** Ajustement de la photo dans le cadre ; recadrée (object-cover) par défaut. */
+  fit?: string;
 };
 
 /** Image produit carrée, avec un placeholder neutre si aucune image n'existe. */
-export function ProductImage({ image, fallbackAlt, sizes, preload }: Props) {
+export function ProductImage({ image, fallbackAlt, sizes, preload, aspect = "aspect-square", fit = "object-cover" }: Props) {
   return (
-    <div className="relative aspect-square overflow-hidden bg-ink-100">
+    <div className={`relative ${aspect} overflow-hidden bg-ink-100`}>
       {image ? (
         <Image
           src={image.image}
@@ -20,7 +24,7 @@ export function ProductImage({ image, fallbackAlt, sizes, preload }: Props) {
           fill
           sizes={sizes}
           preload={preload}
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className={`${fit} transition-transform duration-300 group-hover:scale-[1.03]`}
         />
       ) : (
         <div className="flex h-full items-center justify-center text-ink-400" role="img" aria-label={fallbackAlt}>

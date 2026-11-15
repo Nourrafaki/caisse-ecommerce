@@ -51,10 +51,10 @@ export function OrderConfirmationView() {
         <p className="mx-auto mt-4 max-w-md text-sm text-ink-700">
           {order ? (
             <>
-              Un e-mail de confirmation a été envoyé à <strong className="break-all">{order.email}</strong>.
+              Nous vous appelons au <strong className="whitespace-nowrap">{order.phone}</strong> pour confirmer votre commande.
             </>
           ) : (
-            "Le récapitulatif vous a été envoyé par e-mail."
+            "Nous vous appelons pour confirmer votre commande."
           )}{" "}
           Conservez ce numéro pour tout échange avec nous.
         </p>

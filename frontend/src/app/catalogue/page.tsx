@@ -234,18 +234,35 @@ async function CatalogResults({ searchParams }: { searchParams: SearchParams }) 
           </MobileFiltersSheet>
         }
       />
-      {activeCategory && (
-        <div className="-mt-2 mb-4 lg:hidden">
-          <Link
-            href={catalogueHref({ ...filterParams(filters), categorie: undefined })}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ink-950 py-2 pl-4 pr-3 text-sm font-medium text-white"
-            aria-label={`Retirer le filtre ${activeCategory.name}`}
-          >
-            {activeCategory.name}
-            <X className="h-4 w-4" aria-hidden />
-          </Link>
-        </div>
-      )}
+      {/* Mobile et tablette : puces de catégories qui défilent, la catégorie active en noir (un toucher la retire). */}
+      <nav aria-label="Catégories" className="-mx-4 -mt-1 mb-4 flex snap-x gap-2 overflow-x-auto scroll-px-4 px-4 pb-1 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:hidden [&::-webkit-scrollbar]:hidden">
+        <Link
+          href={catalogueHref({ ...filterParams(filters), categorie: undefined })}
+          aria-current={!activeCategory ? "page" : undefined}
+          className={`inline-flex min-h-10 shrink-0 snap-start items-center rounded-full border px-4 text-sm font-semibold ${
+            !activeCategory ? "border-ink-950 bg-ink-950 text-white" : "border-ink-200 bg-white text-ink-700"
+          }`}
+        >
+          Tous
+        </Link>
+        {categories.map((c) => {
+          const active = c.slug === category;
+          return (
+            <Link
+              key={c.slug}
+              href={catalogueHref({ ...filterParams(filters), categorie: active ? undefined : c.slug })}
+              aria-current={active ? "page" : undefined}
+              aria-label={active ? `Retirer le filtre ${c.name}` : undefined}
+              className={`inline-flex min-h-10 shrink-0 snap-start items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm font-semibold ${
+                active ? "border-ink-950 bg-ink-950 text-white" : "border-ink-200 bg-white text-ink-700"
+              }`}
+            >
+              {c.name}
+              {active && <X className="h-4 w-4" aria-hidden />}
+            </Link>
+          );
+        })}
+      </nav>
       {data.results.length > 0 ? (
         <ProductGrid products={data.results} />
       ) : (

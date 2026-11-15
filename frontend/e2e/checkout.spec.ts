@@ -85,10 +85,11 @@ test.describe("Commande (paiement à la livraison)", () => {
     // 10. Stock décrémenté de 3.
     expect(await productStock(page, slug)).toBe(stockBefore - 3);
 
-    // E-mails écrits localement (aucun envoi réel) : client + boutique.
+    // E-mails écrits localement (aucun envoi réel) : notification à la boutique uniquement,
+    // jamais d'e-mail au client (il est rappelé par téléphone).
     const sent = fs.readdirSync(EMAILS).map((f) => fs.readFileSync(path.join(EMAILS, f), "utf-8")).filter((c) => c.includes(number));
-    expect(sent.some((c) => c.includes(`To: ${email}`))).toBeTruthy();
     expect(sent.some((c) => c.includes("To: ventes-e2e@exemple.ma"))).toBeTruthy();
+    expect(sent.some((c) => c.includes(`To: ${email}`))).toBeFalsy();
   });
 
   test("champs obligatoires et téléphone non marocain refusés", async ({ page }) => {

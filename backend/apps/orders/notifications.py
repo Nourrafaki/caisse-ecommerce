@@ -1,6 +1,9 @@
-"""E-mails de commande et de devis, envoyés après validation de la transaction.
+"""Notifications internes (boutique) envoyées après validation de la transaction.
 
-Un échec d'envoi (SMTP indisponible) est journalisé mais n'annule jamais la commande.
+Aucun e-mail n'est envoyé au client : la boutique le rappelle par téléphone pour confirmer
+la commande. Les notifications internes ne partent que si SHOP_NOTIFICATION_EMAILS est
+renseigné ; sinon tout reste consultable dans l'admin. Un échec d'envoi (SMTP indisponible)
+est journalisé mais n'annule jamais la commande.
 """
 
 import logging
@@ -35,15 +38,14 @@ def _send(subject, template, context, to):
 
 def notify_order_placed(order):
     def send():
+        if not settings.SHOP_NOTIFICATION_EMAILS:
+            logger.info("SHOP_NOTIFICATION_EMAILS vide : commande %s consultable dans l'admin", order.number)
+            return
         context = {"order": order, "items": list(order.items.all())}
-        _send(f"{settings.SHOP_NAME} — Commande {order.number} reçue", "order_confirmation", context, [order.email])
-        if settings.SHOP_NOTIFICATION_EMAILS:
-            _send(
-                f"Nouvelle commande {order.number} — {order.total} MAD", "order_admin", context,
-                settings.SHOP_NOTIFICATION_EMAILS,
-            )
-        else:
-            logger.warning("SHOP_NOTIFICATION_EMAILS vide : pas de notification interne pour %s", order.number)
+        _send(
+            f"Nouvelle commande {order.number} — {order.total} MAD", "order_admin", context,
+            settings.SHOP_NOTIFICATION_EMAILS,
+        )
 
     transaction.on_commit(send)
 
@@ -54,6 +56,18 @@ def notify_quote_received(quote):
             logger.warning("SHOP_NOTIFICATION_EMAILS vide : pas de notification pour la demande de devis %s", quote.pk)
             return
         _send(f"Nouvelle demande de devis — {quote.full_name} ({quote.city})", "quote_admin", {"quote": quote},
+              settings.SHOP_NOTIFICATION_EMAILS)
+
+    transaction.on_commit(send)
+
+
+def notify_low_stock(product):
+    def send():
+        if not settings.SHOP_NOTIFICATION_EMAILS:
+            logger.warning("SHOP_NOTIFICATION_EMAILS vide : pas d'alerte de stock pour %s", product.sku)
+            return
+        state = "en rupture" if product.stock == 0 else f"plus que {product.stock} en stock"
+        _send(f"Alerte stock — {product.name} : {state}", "low_stock_admin", {"product": product, "state": state},
               settings.SHOP_NOTIFICATION_EMAILS)
 
     transaction.on_commit(send)

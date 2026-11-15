@@ -1,0 +1,7 @@
+{% autoescape off %}Alerte de stock : {{ product.name }} ({{ product.sku }}), {{ state }}.
+
+Stock actuel : {{ product.stock }}
+Seuil d'alerte : {{ product.low_stock_threshold }}
+
+Pensez à réapprovisionner : administration > Produits > {{ product.name }} > « Ajuster le stock ».
+{% endautoescape %}

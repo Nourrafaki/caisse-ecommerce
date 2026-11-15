@@ -29,6 +29,44 @@
   --color-danger-600: #b91c1c;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Titres : Montserrat, plus affirmée, pour un rendu commercial. */
+  --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-hero-progress: hero-progress linear forwards;
+
+  @keyframes hero-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  --animate-cart-bump: cart-bump 0.6s ease-out;
+  --animate-badge-pop: badge-pop 0.6s ease-out;
+
+  @keyframes cart-bump {
+    0%, 100% { transform: none; }
+    20% { transform: scale(1.25) rotate(-12deg); }
+    40% { transform: scale(1.1) rotate(10deg); }
+    60% { transform: scale(1.15) rotate(-6deg); }
+  }
+  @keyframes badge-pop {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.6); }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 body {
@@ -41,6 +79,18 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-cart-bump,
+  .animate-badge-pop {
+    animation: none;
+  }
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+}
+
 :focus-visible {
   outline: 2px solid var(--color-primary-600);
   outline-offset: 2px;
@@ -48,21 +98,33 @@ html {
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition duration-200 active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none motion-reduce:transition-none;
   }
-  /* Action principale (achat, envoi) : rouge. */
+  /* Action principale (achat, envoi) : rouge, en relief, se soulève au survol. */
   .btn-primary {
-    @apply bg-primary-600 text-white hover:bg-primary-700;
+    @apply bg-linear-to-b from-primary-600 to-primary-700 text-white shadow-lg shadow-primary-600/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary-600/35 disabled:hover:translate-y-0;
   }
   /* Action secondaire forte : noir. */
   .btn-dark {
-    @apply bg-ink-950 text-white hover:bg-ink-700;
+    @apply bg-ink-950 text-white shadow-lg shadow-ink-950/20 hover:-translate-y-0.5 hover:bg-ink-700;
   }
   .btn-outline {
-    @apply border border-ink-200 bg-white text-ink-900 hover:border-ink-950;
+    @apply border-2 border-ink-200 bg-white text-ink-900 hover:border-primary-600 hover:text-primary-700;
   }
   .btn-ghost-light {
-    @apply border border-white/30 text-white hover:bg-white/10;
+    @apply border-2 border-white/50 text-white backdrop-blur-sm hover:border-white hover:bg-white/10;
+  }
+  /* Bouton blanc sur fond sombre ou rouge. */
+  .btn-light {
+    @apply bg-white text-primary-700 shadow-lg shadow-black/20 hover:-translate-y-0.5 hover:bg-primary-50;
+  }
+  /* Titre de section souligné d'un trait rouge. */
+  .section-title {
+    @apply relative pb-2.5 text-[1.35rem] font-extrabold tracking-tight text-ink-950 after:absolute after:bottom-0 after:left-0 after:h-1 after:w-12 after:rounded-full after:bg-primary-600 sm:text-3xl;
+  }
+  /* Pastille d'icône : rouge clair, rouge plein au survol de la carte. */
+  .icon-tile {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600 transition duration-200 group-hover:bg-primary-600 group-hover:text-white;
   }
   /* 16 px sur mobile : en dessous, iOS zoome automatiquement sur le champ au focus. */
   .field {
@@ -70,5 +132,22 @@ html {
   }
   .label {
     @apply mb-1.5 block text-sm font-medium text-ink-700;
+  }
+}
+
+/* Tactile (iPhone, Android) : pas de halo bleu au toucher, pas de délai de 300 ms sur les boutons et liens,
+   défilement des panneaux sans « rebond » qui ferait défiler la page derrière. */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary {
+    touch-action: manipulation;
   }
 }

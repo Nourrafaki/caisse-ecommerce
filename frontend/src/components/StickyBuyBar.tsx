@@ -93,7 +93,10 @@ export function StickyBuyBar({ product, inStock }: Props) {
                   setAdded(true);
                 }}
               >
-                Ajouter<span className="hidden min-[360px]:inline">au panier</span>
+                {/* Un seul nœud texte : l'espacement « gap » du bouton ne s'intercale pas entre les mots. */}
+                <span>
+                  Ajouter<span className="hidden min-[360px]:inline"> au panier</span>
+                </span>
               </button>
             )
           ) : (

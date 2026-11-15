@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Montserrat } from "next/font/google";
 
 import { CartProvider } from "@/components/CartProvider";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { TopBar } from "@/components/TopBar";
 import { getCategories } from "@/lib/api";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -11,6 +12,12 @@ import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
+  display: "swap",
+  subsets: ["latin"],
+});
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   display: "swap",
   subsets: ["latin"],
 });
@@ -34,9 +41,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${inter.variable} h-full antialiased`}>
+    <html lang="fr" className={`${inter.variable} ${montserrat.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <CartProvider>
+          <TopBar />
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <Footer />

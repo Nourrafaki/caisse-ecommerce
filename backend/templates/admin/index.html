@@ -1,0 +1,7 @@
+{% extends "admin/index.html" %}
+{% load shop_dashboard %}
+
+{% block content %}
+{% shop_dashboard %}
+{{ block.super }}
+{% endblock %}

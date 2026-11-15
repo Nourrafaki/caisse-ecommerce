@@ -306,6 +306,17 @@ export function CheckoutView() {
         <button type="submit" className="btn btn-primary min-h-12 w-full text-base" disabled={sending || !preview || blocking}>
           {sending ? "Envoi en cours…" : "Confirmer la commande"}
         </button>
+        <p className="text-xs text-ink-500">
+          En confirmant, vous acceptez nos{" "}
+          <Link href="/cgv" className="font-semibold underline underline-offset-2 hover:text-primary-600">
+            conditions générales de vente
+          </Link>{" "}
+          et notre{" "}
+          <Link href="/confidentialite" className="font-semibold underline underline-offset-2 hover:text-primary-600">
+            politique de confidentialité
+          </Link>
+          .
+        </p>
         <p className="flex items-start gap-2 text-xs text-ink-500">
           <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
           Prix et frais de livraison calculés par nos serveurs. Vos informations servent uniquement au traitement de la commande.

@@ -13,6 +13,9 @@ const PAGES = [
   "/commande/confirmation?numero=CMD-A11Y0001",
   "/devis",
   "/contact",
+  "/mentions-legales",
+  "/cgv",
+  "/confidentialite",
   "/page-inexistante",
 ];
 // Panier rempli et commande de démonstration : le checkout et la confirmation sont analysés avec contenu.

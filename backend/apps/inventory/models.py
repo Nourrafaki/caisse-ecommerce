@@ -20,9 +20,9 @@ class StockMovement(models.Model):
     reference = models.CharField("référence", max_length=100, blank=True)
     stock_after = models.PositiveIntegerField("stock après mouvement")
     created_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, verbose_name="par"
     )
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField("date", auto_now_add=True)
 
     class Meta:
         verbose_name = "mouvement de stock"

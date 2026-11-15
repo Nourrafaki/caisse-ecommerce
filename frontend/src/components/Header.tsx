@@ -1,17 +1,25 @@
 "use client";
 
-import { ChevronDown, Menu, Phone, Search, ShoppingCart, X } from "lucide-react";
-import Form from "next/form";
+import { ChevronDown, Menu, MessageCircle, Phone, Search, ShoppingCart, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { CONTACT, NAV_LINKS, SITE_NAME, telHref } from "@/lib/site";
+import { CONTACT, NAV_LINKS, SITE_NAME, telHref, WHATSAPP_HREF } from "@/lib/site";
 import type { CategoryRef } from "@/lib/types";
 import { useModalDialog } from "@/lib/useModalDialog";
 
 import { useCart } from "./CartProvider";
+import { CategoriesMenu } from "./CategoriesMenu";
 import { Logo } from "./Logo";
 import { NavLinks } from "./NavLinks";
+import { SearchAutocomplete } from "./SearchAutocomplete";
+
+const NAV_LINK_CLASSES = {
+  className:
+    "relative whitespace-nowrap px-3 py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-3 after:-bottom-[13px] after:h-[3px] after:rounded-full after:bg-primary-600 after:transition-transform after:duration-200",
+  activeClassName: "text-primary-600 after:scale-x-100",
+  inactiveClassName: "text-ink-700 after:scale-x-0 hover:text-primary-600 hover:after:scale-x-100",
+};
 
 const ICON_BUTTON =
   "relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-700 transition-colors hover:bg-ink-100";
@@ -21,6 +29,8 @@ export function Header({ categories }: { categories: CategoryRef[] }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const dialog = useModalDialog(menuOpen);
+  const scrolled = useScrolled();
+  const bump = useBumpOnIncrease(ready ? itemCount : null);
 
   // Le panneau n'existe que sur mobile : on le ferme si l'écran s'élargit.
   useEffect(() => {
@@ -34,7 +44,11 @@ export function Header({ categories }: { categories: CategoryRef[] }) {
   const cartLabel = ready && itemCount > 0 ? `Panier, ${itemCount} article${itemCount > 1 ? "s" : ""}` : "Panier";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/95 pt-[env(safe-area-inset-top)] backdrop-blur">
+    <header
+      className={`sticky top-0 z-40 border-b pt-[env(safe-area-inset-top)] backdrop-blur transition-[background-color,box-shadow,border-color] duration-300 ${
+        scrolled ? "border-transparent bg-white/90 shadow-lg shadow-ink-900/10" : "border-ink-200 bg-white shadow-sm shadow-ink-900/5"
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-0.5 px-1.5 sm:gap-1 sm:px-6 md:gap-6">
         <button
           type="button"
@@ -53,19 +67,22 @@ export function Header({ categories }: { categories: CategoryRef[] }) {
           className="flex min-h-11 min-w-0 items-center gap-2 font-bold text-ink-950 md:gap-2.5"
           aria-label={`${SITE_NAME} — accueil`}
         >
-          <Logo transparent size={36} className="md:h-10 md:w-10" />
+          <Logo transparent size={36} className="transition-transform duration-300 hover:-rotate-6 hover:scale-110 md:h-10 md:w-10" />
           <span className="truncate text-[15px] tracking-tight min-[360px]:text-base sm:text-lg">{SITE_NAME}</span>
         </Link>
 
         <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label="Navigation principale">
-          <NavLinks
-            className="rounded-md px-3 py-2 text-sm font-medium transition-colors"
-            activeClassName="bg-ink-100 text-primary-600"
-            inactiveClassName="text-ink-700 hover:text-primary-600"
-          />
+          <NavLinks links={NAV_LINKS.slice(0, 1)} {...NAV_LINK_CLASSES} />
+          <CategoriesMenu categories={categories}>
+            <NavLinks links={NAV_LINKS.slice(1, 2)} {...NAV_LINK_CLASSES} />
+          </CategoriesMenu>
+          <NavLinks links={NAV_LINKS.slice(2)} {...NAV_LINK_CLASSES} />
         </nav>
 
         <div className="ml-auto flex items-center md:gap-2">
+          <div className="mr-2 hidden w-64 lg:block xl:w-80">
+            <SearchAutocomplete id="desktop-search" onSubmit={() => {}} />
+          </div>
           <button
             type="button"
             className={`${ICON_BUTTON} md:hidden`}
@@ -76,18 +93,23 @@ export function Header({ categories }: { categories: CategoryRef[] }) {
           >
             {searchOpen ? <X className="h-6 w-6" aria-hidden /> : <Search className="h-6 w-6" aria-hidden />}
           </button>
-          <Link href="/panier" className={ICON_BUTTON} aria-label={cartLabel}>
-            <ShoppingCart className="h-6 w-6" strokeWidth={1.8} aria-hidden />
+          <Link href="/panier" className={`${ICON_BUTTON} group`} aria-label={cartLabel}>
+            <ShoppingCart
+              className={`h-6 w-6 transition-transform group-hover:-rotate-6 group-hover:scale-110 ${bump ? "animate-cart-bump" : ""}`}
+              strokeWidth={1.8}
+              aria-hidden
+            />
             {ready && itemCount > 0 && (
               <span
-                className="absolute right-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary-600 px-1 text-xs font-bold text-white"
+                className={`absolute right-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary-600 px-1 text-xs font-bold text-white ring-2 ring-white ${bump ? "animate-badge-pop" : ""}`}
                 aria-hidden
               >
                 {itemCount > 99 ? "99+" : itemCount}
               </span>
             )}
           </Link>
-          <Link href="/devis" className="btn btn-primary hidden sm:inline-flex">
+          {/* Masqué sur tablette (768-1023 px) : la place manque et « Demande de devis » est déjà dans le menu. */}
+          <Link href="/devis" className="btn btn-primary ml-1 hidden whitespace-nowrap sm:inline-flex md:hidden lg:inline-flex">
             Devis gratuit
           </Link>
         </div>
@@ -95,7 +117,7 @@ export function Header({ categories }: { categories: CategoryRef[] }) {
 
       {searchOpen && (
         <div id="mobile-search" className="border-t border-ink-200 bg-white px-3 py-2.5 md:hidden">
-          <SearchForm onSubmit={() => setSearchOpen(false)} autoFocus />
+          <SearchAutocomplete id="header-search" onSubmit={() => setSearchOpen(false)} autoFocus />
         </div>
       )}
 
@@ -122,7 +144,7 @@ export function Header({ categories }: { categories: CategoryRef[] }) {
           </div>
 
           <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4">
-            <SearchForm onSubmit={close} />
+            <SearchAutocomplete id="menu-search" onSubmit={close} />
 
             <nav className="mt-4 flex flex-col" aria-label="Navigation mobile">
               <NavLinks
@@ -178,13 +200,24 @@ export function Header({ categories }: { categories: CategoryRef[] }) {
               Demander un devis gratuit
             </Link>
             {CONTACT.phone && (
-              <a
-                href={telHref(CONTACT.phone)}
-                className="flex min-h-11 items-center justify-center gap-2 text-sm font-medium text-ink-700"
-              >
-                <Phone className="h-4 w-4" aria-hidden />
-                {CONTACT.phone}
-              </a>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={telHref(CONTACT.phone)}
+                  className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ink-50 text-sm font-semibold text-ink-900"
+                >
+                  <Phone className="h-4 w-4" aria-hidden />
+                  Appeler
+                </a>
+                <a
+                  href={WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-success-600/10 text-sm font-semibold text-success-600"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden />
+                  WhatsApp
+                </a>
+              </div>
             )}
           </div>
         </div>
@@ -193,22 +226,32 @@ export function Header({ categories }: { categories: CategoryRef[] }) {
   );
 }
 
-function SearchForm({ onSubmit, autoFocus = false }: { onSubmit: () => void; autoFocus?: boolean }) {
-  return (
-    <Form action="/catalogue" role="search" onSubmit={onSubmit} className="relative">
-      <label htmlFor={autoFocus ? "header-search" : "menu-search"} className="sr-only">
-        Rechercher un produit
-      </label>
-      <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-400" aria-hidden />
-      <input
-        id={autoFocus ? "header-search" : "menu-search"}
-        name="q"
-        type="search"
-        enterKeyHint="search"
-        autoFocus={autoFocus}
-        placeholder="Imprimante, scanner, caisse…"
-        className="field h-11 pl-10"
-      />
-    </Form>
-  );
+/** Vrai dès que la page a défilé : la barre devient plus marquée. */
+function useScrolled() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return scrolled;
+}
+
+/**
+ * Vrai pendant 600 ms quand la valeur augmente (article ajouté au panier).
+ * null = panier pas encore relu : la 1re valeur connue ne déclenche pas d'animation.
+ */
+function useBumpOnIncrease(value: number | null) {
+  const previous = useRef(value);
+  const [bump, setBump] = useState(false);
+  useEffect(() => {
+    const increased = value !== null && previous.current !== null && value > previous.current;
+    previous.current = value;
+    if (!increased) return;
+    setBump(true);
+    const timer = window.setTimeout(() => setBump(false), 600);
+    return () => window.clearTimeout(timer);
+  }, [value]);
+  return bump;
 }

@@ -12,7 +12,7 @@ Le logiciel est prêt pour un lancement avec **paiement à la livraison** :
 - aucune vulnérabilité connue dans les dépendances de production ;
 - aucune violation d'accessibilité.
 
-La mise en ligne dépend d'éléments que **vous seul** pouvez fournir ou décider : le catalogue réel et ses prix, vos coordonnées, les mentions légales et CGV, le domaine, le VPS, l'adresse SMTP et votre mot de passe administrateur. **Je n'ai rien inventé à leur place.**
+La mise en ligne dépend d'éléments que **vous seul** pouvez fournir ou décider : le catalogue réel et ses prix, vos coordonnées, les mentions légales et CGV, le domaine, le VPS, l'éventuel SMTP (facultatif) et votre mot de passe administrateur. **Je n'ai rien inventé à leur place.**
 
 ---
 
@@ -31,7 +31,7 @@ La mise en ligne dépend d'éléments que **vous seul** pouvez fournir ou décid
 | Anti-doublon (double clic, renvoi réseau) : clé d'idempotence | ✅ | ✅ API concurrente (3 envois → 1 commande) + E2E double clic |
 | Numéro de commande unique `CMD-XXXXXXXX` | ✅ | ✅ |
 | Page de confirmation (numéro, articles, total, adresse, étapes suivantes) | ✅ | ✅ E2E + accessibilité + responsive |
-| E-mail de confirmation client (texte + HTML) | ✅ | ✅ API (contenu) + E2E (fichier écrit, aucun envoi réel) |
+| Aucun e-mail au client (retiré le 15/11/2026 à la demande du client : confirmation par téléphone) ; notification interne facultative | ✅ | ✅ API + E2E (fichier écrit, aucun envoi réel) |
 | Notification interne : nouvelle commande, nouvelle demande de devis | ✅ | ✅ API + E2E |
 | Un échec d'envoi d'e-mail n'annule pas la commande | ✅ | ✅ API |
 | **Admin commandes** : liste, recherche par numéro / e-mail / téléphone, fiche client, articles, historique | ✅ | ✅ API admin |
@@ -136,9 +136,9 @@ La mise en ligne dépend d'éléments que **vous seul** pouvez fournir ou décid
 | 1 | **Changer le mot de passe du compte `admin`** (ou créer un compte nominatif et désactiver `admin`) | Mot de passe faible confirmé | `backend\.venv\Scripts\python backend\manage.py changepassword admin` (local). En production : `createsuperuser` sur une base neuve. |
 | 2 | **Remplacer le catalogue de démonstration** | Les 12 produits (« Atlas Démo », « Ziz Démo »…), leurs prix et leurs stocks sont **fictifs** | Dans l'admin : vrais produits, vrais prix, vrais stocks, photos dont vous avez les droits. Je n'ai modifié aucun prix. |
 | 3 | **Fournir vos vraies coordonnées** | Elles ne sont plus affichées tant qu'elles sont inconnues | Téléphone, e-mail, adresse et horaires dans `NEXT_PUBLIC_SHOP_*`. Adresse des notifications internes dans `SHOP_NOTIFICATION_EMAILS`. |
-| 4 | **Mentions légales, CGV, politique de confidentialité** | Obligatoires pour vendre en ligne. Le site collecte des données personnelles (nom, téléphone, adresse) : la loi marocaine 09-08 et la CNDP encadrent ce traitement. | À rédiger ou faire valider par un professionnel. Je peux ensuite créer les pages. |
+| 4 | **Mentions légales, CGV, politique de confidentialité** | Pages créées le 11/11/2026 (`/mentions-legales`, `/cgv`, `/confidentialite`), liées depuis le pied de page, le checkout et le formulaire de devis. Textes alignés sur le fonctionnement réel (MAD TTC, paiement à la livraison, livraison gratuite, rétractation 7 jours loi 31-08, loi 09-08). | 1) Renseigner les variables `NEXT_PUBLIC_LEGAL_*` / `NEXT_PUBLIC_HOST_*` (raison sociale, RC, ICE, IF, patente, tribunal, CNDP, hébergeur) : absentes, elles sont masquées en ligne. 2) Faire la déclaration CNDP. 3) Faire relire les textes par un juriste. |
 | 5 | **Choisir et acheter le VPS et le nom de domaine** | Je n'achète rien | Voir le budget indicatif dans DEPLOYMENT.md (à vérifier chez les fournisseurs) |
-| 6 | **Compte SMTP** (e-mails de confirmation) | Sans lui, aucun e-mail n'est envoyé (les commandes restent enregistrées) | Identifiants dans `.env.production` uniquement |
+| 6 | **Compte SMTP (facultatif)** : uniquement pour recevoir une notification interne à chaque commande ou devis | Sans lui, rien n'est envoyé ; commandes et devis sont consultés dans l'admin | Identifiants dans `.env.production` uniquement |
 | 7 | **Tester sauvegarde et restauration sur le VPS** avant d'ouvrir le site | Scripts jamais exécutés | DEPLOYMENT.md, section 7 |
 
 **Facultatif** : décider du sort des 3 fichiers images inutilisés dans `backend/media/products/2026/10/`, dont l'image de Napoléon. Je ne les ai pas supprimés.
@@ -162,3 +162,33 @@ La mise en ligne dépend d'éléments que **vous seul** pouvez fournir ou décid
   - formulaire de devis anonyme (`credentials: "omit"`).
 - **Infrastructure** : Dockerfiles, `docker-compose.prod.yml`, Nginx, sauvegardes, `DEPLOYMENT.md`, `.gitattributes` (fins de ligne LF pour les scripts).
 - **Données de développement modifiées** : une seule, l'image du produit « Afficheur client VFD » (BUG-015). Aucune suppression.
+
+## Répétition de l'hébergement (11/11/2026)
+
+Pile de production complète (`docker-compose.prod.yml` : PostgreSQL, Django/Gunicorn, Next.js, Nginx, HTTPS)
+démarrée sur le poste de développement, isolée (projet Docker séparé, ports 8080/8443, certificat
+auto-signé, base et secrets de test générés puis supprimés). Aucune donnée réelle utilisée, rien mis en ligne.
+
+| Vérification | Résultat |
+|---|---|
+| Démarrage avec catalogue **vide** (1er déploiement) | ❌ puis ✅ : le build Next.js échouait (`generateStaticParams` vide) — **corrigé** |
+| Redirection HTTP → HTTPS, www → domaine | ✅ 301 |
+| 21 pages et points d'API, 404 réels | ✅ |
+| En-têtes de sécurité (HSTS, CSP, X-Frame-Options…) | ✅ |
+| Fichiers statiques et images (cache, protections /media/) | ✅ |
+| Parcours navigateur HTTPS : recherche, panier, commande, devis | ✅ |
+| Admin derrière Nginx : connexion (CSRF), tableau de bord, confirmation de commande, envoi de photo | ✅ |
+| Notification boutique générée, aucun e-mail client | ✅ (fichiers, aucun envoi réel) |
+| `backup.sh` réel (conteneur Linux) : dump chiffré + images + vérification | ❌ puis ✅ : le script « sourçait » `.env.production`, dont la ligne `DEFAULT_FROM_EMAIL=Leader Caisse <…>` n'est pas du shell valide — **corrigé** |
+| `restore.sh` réel après perte simulée (commandes supprimées, photo effacée) | ✅ données et photo restaurées |
+| Redémarrage complet de la pile | ✅ données conservées |
+
+### Point ouvert : photos produits via l'optimiseur d'images
+
+L'optimiseur de Next.js télécharge chaque photo depuis l'URL publique `https://DOMAINE/media/…`.
+En répétition locale (`localhost`) il refuse (adresse privée, protection anti-SSRF) : **non vérifiable ici**.
+Sur le VPS, cela fonctionne si le serveur peut joindre sa propre adresse publique (cas le plus courant).
+**Contrôle obligatoire après le 1er déploiement** : une fiche produit doit afficher sa photo
+(`curl -I "https://DOMAINE/_next/image?url=https%3A%2F%2FDOMAINE%2Fmedia%2F…&w=384&q=75"` → 200).
+Si ce n'est pas le cas : alias réseau interne du domaine vers Nginx + `images.dangerouslyAllowLocalIP`
+(limité par `remotePatterns`) — changement de sécurité à valider explicitement.

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -34,6 +34,9 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
   const [position, setPosition] = useState(1);
   const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
+  // Pause demandée avec le bouton (prioritaire sur le survol) : obligatoire pour un contenu qui défile seul.
+  const [stopped, setStopped] = useState(false);
+  const running = !paused && !stopped;
   const [dragOffset, setDragOffset] = useState(0);
   const dragStart = useRef<number | null>(null);
   const count = slides.length;
@@ -69,11 +72,11 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
   }, [animate]);
 
   useEffect(() => {
-    if (paused || count < 2) return;
+    if (!running || count < 2) return;
     if (reducedMotion()) return;
     const timer = window.setInterval(next, interval);
     return () => window.clearInterval(timer);
-  }, [paused, count, interval, next, position]);
+  }, [running, count, interval, next, position]);
 
   function onPointerDown(event: React.PointerEvent) {
     // Ne pas détourner les clics sur les liens et boutons du texte.
@@ -112,8 +115,10 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
     >
-      {/* Photos en plein fond de la bannière. */}
-      <div className="absolute inset-0 -z-20 overflow-hidden">
+      {/* Photos : en haut sur mobile (format 16:9 compact, texte en dessous) ; sur grand écran,
+          à droite, fondues dans le noir à gauche où se trouve le texte. Ainsi le texte ne
+          recouvre jamais les personnes ni les caisses. */}
+      <div className="relative -z-20 aspect-[16/10] w-full overflow-hidden sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[66%]">
         <div
           className={`absolute inset-0 flex ${animate && !dragOffset ? "transition-transform duration-700 ease-out motion-reduce:transition-none" : ""}`}
           style={{ transform: `translateX(calc(${-(count > 1 ? position : 0) * 100}% + ${dragOffset}px))` }}
@@ -128,51 +133,59 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
               aria-label={`${((i - 1 + count) % count) + 1} sur ${count}`}
               aria-hidden={i !== position}
             >
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                preload={i === (count > 1 ? 1 : 0)}
-                fetchPriority={i === (count > 1 ? 1 : 0) ? "high" : "low"}
-                sizes="100vw"
-                draggable={false}
-                className="object-cover"
-                style={{ objectPosition: slide.position ?? "center" }}
-              />
+              {/* Léger zoom lent sur la photo affichée (effet « Ken Burns »). */}
+              <div
+                className={`absolute inset-0 motion-reduce:transform-none motion-reduce:transition-none ${
+                  i === position ? "scale-[1.03] transition-transform ease-out" : "scale-100 transition-transform duration-700"
+                }`}
+                style={i === position ? { transitionDuration: `${interval + 1500}ms` } : undefined}
+              >
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  quality={90}
+                  preload={i === (count > 1 ? 1 : 0)}
+                  fetchPriority={i === (count > 1 ? 1 : 0) ? "high" : "low"}
+                  sizes="100vw"
+                  draggable={false}
+                  className="object-cover"
+                  style={{ objectPosition: slide.position ?? "center" }}
+                />
+              </div>
             </div>
           ))}
         </div>
+        {/* Fondu de la photo dans le noir : vers le bas sur mobile (texte en dessous),
+            vers la gauche sur grand écran (texte à gauche). La photo reste nette ailleurs. */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black to-transparent lg:inset-y-0 lg:left-0 lg:right-auto lg:h-full lg:w-2/5 lg:bg-linear-to-r"
+          aria-hidden
+        />
+        {/* Dégradé bas sur grand écran : points de navigation lisibles sur toutes les photos. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-24 bg-linear-to-t from-black/60 to-transparent lg:block" aria-hidden />
       </div>
-
-      {/* Voile léger : assombrit seulement la zone du texte pour qu'il reste lisible,
-          tout en laissant les photos bien visibles. */}
-      <div
-        className="absolute inset-0 -z-10 bg-black/45 lg:bg-transparent lg:bg-linear-to-r lg:from-black/70 lg:via-black/25 lg:to-transparent"
-        aria-hidden
-      />
 
       {children}
 
       {count > 1 && (
         <>
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="Photo précédente"
-            className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-primary-600 hover:ring-primary-600 sm:flex"
-          >
-            <ChevronLeft className="h-6 w-6" aria-hidden />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Photo suivante"
-            className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-primary-600 hover:ring-primary-600 sm:flex"
-          >
-            <ChevronRight className="h-6 w-6" aria-hidden />
-          </button>
-          {/* Zone tactile de 44 px autour de chaque point, le point visible reste petit. */}
-          <div className="absolute inset-x-0 bottom-1 flex justify-center">
+          {/* Barre de commandes en bas de la photo (mobile comme grand écran), jamais sur le texte :
+              flèches, compteur, points (zone tactile de 44 px, point visible plus petit) et pause. */}
+          <div className="absolute inset-x-0 top-[calc(62.5vw-2.9rem)] flex items-center justify-center sm:top-[calc(56.25vw-2.9rem)] lg:top-auto lg:bottom-2 lg:left-[34%]">
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Photo précédente"
+              className="group mr-1 flex h-11 w-11 items-center justify-center text-white"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/45 ring-1 ring-white/40 backdrop-blur transition group-hover:scale-110 group-hover:bg-primary-600 group-hover:ring-primary-600">
+                <ChevronLeft className="h-5 w-5" aria-hidden />
+              </span>
+            </button>
+            <span className="mr-2 hidden font-mono text-xs font-semibold tabular-nums text-white/85 sm:inline" aria-hidden>
+              {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+            </span>
             {slides.map((slide, i) => (
               <button
                 key={slide.src.src}
@@ -182,12 +195,40 @@ export function HeroSlideshow({ slides, children, interval = 6000 }: Props) {
                 aria-current={i === index}
                 className="group flex h-11 min-w-7 items-center justify-center px-1"
               >
-                <span
-                  className={`block h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-primary-600" : "w-2.5 bg-white/60 group-hover:bg-white"}`}
-                  aria-hidden
-                />
+                {i === index ? (
+                  // Point actif : jauge qui se remplit jusqu'à la photo suivante.
+                  <span className="relative block h-2.5 w-10 overflow-hidden rounded-full bg-white/35" aria-hidden>
+                    <span
+                      key={position}
+                      className="absolute inset-0 origin-left animate-hero-progress rounded-full bg-primary-600 motion-reduce:animate-none"
+                      style={{ animationDuration: `${interval}ms`, animationPlayState: running ? "running" : "paused" }}
+                    />
+                  </span>
+                ) : (
+                  <span className="block h-2.5 w-2.5 rounded-full bg-white/60 transition-all group-hover:scale-125 group-hover:bg-white" aria-hidden />
+                )}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => setStopped((value) => !value)}
+              aria-label={stopped ? "Reprendre le défilement des photos" : "Mettre le défilement en pause"}
+              className="group ml-1 flex h-11 w-11 items-center justify-center text-white/85 transition hover:text-white"
+            >
+              <span className="flex h-7 w-7 items-center justify-center rounded-full ring-1 ring-white/40 transition group-hover:bg-white/15 group-hover:ring-white">
+                {stopped ? <Play className="h-3.5 w-3.5 fill-current" aria-hidden /> : <Pause className="h-3.5 w-3.5 fill-current" aria-hidden />}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Photo suivante"
+              className="group flex h-11 w-11 items-center justify-center text-white"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/45 ring-1 ring-white/40 backdrop-blur transition group-hover:scale-110 group-hover:bg-primary-600 group-hover:ring-primary-600">
+                <ChevronRight className="h-5 w-5" aria-hidden />
+              </span>
+            </button>
           </div>
         </>
       )}

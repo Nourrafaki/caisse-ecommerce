@@ -26,7 +26,8 @@ test.describe("Demande de devis", () => {
 
   test("erreur serveur : message clair et saisie conservée", async ({ page }) => {
     await page.route("**/api/quotes/", (route) => route.fulfill({ status: 500, body: "boom" }));
-    await page.goto("/devis");
+    // Attendre la fin du chargement : saisir avant l'activation du formulaire (poste lent) effaçait le champ.
+    await page.goto("/devis", { waitUntil: "networkidle" });
     await page.getByLabel("Nom complet *").fill("Panne");
     await page.getByRole("button", { name: "Envoyer ma demande" }).click();
     await expect(page.getByRole("alert").filter({ hasText: "Erreur serveur" })).toContainText("Erreur serveur (500)");

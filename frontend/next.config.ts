@@ -41,6 +41,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     remotePatterns: [mediaPattern(apiUrl), mediaPattern(mediaUrl)],
+    // 75 : qualité par défaut ; 90 : photos plein écran du diaporama d'accueil.
+    qualities: [75, 90],
     // L'optimiseur d'images de Next refuse les adresses locales (protection SSRF) :
     // en local on sert donc les images Django telles quelles.
     unoptimized: isLocalApi,

@@ -75,6 +75,63 @@ test.describe("Navigation", () => {
     await expect(page.locator("main article:visible")).toHaveCount(2);
   });
 
+  test("menu des catégories : survol, clavier, Échap et navigation", async ({ page }, testInfo) => {
+    test.skip(isMobile(testInfo), "menu déroulant de la barre desktop");
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Navigation principale" });
+    const toggle = nav.getByRole("button", { name: "Catégories du catalogue" });
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+    await nav.getByRole("link", { name: "Catalogue" }).hover();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(nav.getByRole("link", { name: "Imprimantes thermiques" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toBeFocused();
+
+    await page.keyboard.press("Enter"); // ouverture au clavier
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await nav.getByRole("link", { name: "Terminaux POS" }).click();
+    await expect(page).toHaveURL(/\/catalogue\?categorie=terminaux-pos/);
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("recherche instantanée : suggestions, clavier et résultats complets", async ({ page }, testInfo) => {
+    await page.goto("/");
+    if (isMobile(testInfo)) await page.getByRole("button", { name: "Rechercher un produit" }).click();
+    const field = page.locator(isMobile(testInfo) ? "#header-search" : "#desktop-search");
+    await field.fill("tensift");
+    const options = page.getByRole("option");
+    await expect(options).toHaveCount(2);
+    await expect(field).toHaveAttribute("aria-expanded", "true");
+
+    await field.press("ArrowDown");
+    await field.press("ArrowDown");
+    await expect(options.nth(1)).toHaveAttribute("aria-selected", "true");
+    const name = (await options.nth(1).locator("span.block").first().textContent())!;
+    await field.press("Enter");
+    await expect(page).toHaveURL(/\/produits\//);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+
+    // Aucun résultat, puis « Voir tous les résultats ».
+    await page.goto("/");
+    if (isMobile(testInfo)) await page.getByRole("button", { name: "Rechercher un produit" }).click();
+    await field.fill("zzzz-introuvable");
+    await expect(page.getByText("Aucun produit ne correspond")).toBeVisible();
+    await field.fill("caisse");
+    await page.getByRole("link", { name: "Voir tous les résultats pour « caisse »" }).click();
+    await expect(page).toHaveURL(/\/catalogue\?q=caisse/);
+  });
+
+  test("panier de la barre : animation à l'ajout d'un article", async ({ page }) => {
+    await page.goto("/produits/caisse-compacte-rif-11");
+    const icon = page.getByRole("banner").locator("a[href='/panier'] svg");
+    await expect(icon).not.toHaveClass(/animate-cart-bump/);
+    await page.getByRole("main").getByRole("button", { name: "Ajouter au panier" }).click();
+    await expect(icon).toHaveClass(/animate-cart-bump/);
+    await expect(icon).not.toHaveClass(/animate-cart-bump/); // l'animation s'arrête
+  });
+
   test("pied de page : liens et coordonnées cliquables", async ({ page }) => {
     await page.goto("/");
     const footer = page.locator("footer");

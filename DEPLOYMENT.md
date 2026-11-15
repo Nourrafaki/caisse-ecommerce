@@ -35,7 +35,7 @@ Les ordres de grandeur ci-dessous sont **à vérifier sur le site de chaque four
 | Nom de domaine `.ma` (registrar agréé ANRT) | ~ 150 à 400 DH/an |
 | Certificat HTTPS (Let's Encrypt) | gratuit |
 | Stockage externe des sauvegardes (Backblaze B2, S3 compatible…) | quelques dirhams par mois pour quelques Go |
-| SMTP transactionnel (Brevo, Mailjet… ou l'hébergeur mail) | offres gratuites limitées ou petit forfait |
+| SMTP (facultatif, notifications internes uniquement : Brevo, Mailjet…) | 0 DH avec une offre gratuite, ou rien si désactivé |
 
 ## 3. Préparer le serveur (une fois)
 
@@ -107,7 +107,7 @@ curl -sI https://leadercaisse.ma/ | grep -i strict      # HSTS présent
 
 Contrôles manuels :
 - passer une commande de test, la retrouver dans `/admin/`, puis l'annuler (le stock revient) ;
-- vérifier la réception des e-mails, client et boutique.
+- si `SHOP_NOTIFICATION_EMAILS` est renseigné, vérifier la réception de la notification boutique (aucun e-mail n'est envoyé au client).
 
 ## 7. Sauvegardes chiffrées
 
